@@ -188,6 +188,35 @@
           <p class="description"><?php esc_html_e( 'Optional: allows external regeneration via REST API POST /wp-json/llmstxt/v1/regenerate', 'aiready-llms-txt-generator' ); ?></p>
         </div>
 
+        <hr class="llmstxt-hr">
+
+        <!-- URL exclusions -->
+        <h3><?php esc_html_e( 'URL Exclusions', 'aiready-llms-txt-generator' ); ?></h3>
+        <div class="llmstxt-field-group">
+          <label class="llmstxt-label" for="llmstxt_exclude_urls"><?php esc_html_e( 'Exclude URLs / Patterns', 'aiready-llms-txt-generator' ); ?></label>
+          <textarea id="llmstxt_exclude_urls" name="llmstxt_settings[exclude_urls]"
+                    rows="5" class="large-text"
+                    placeholder="/private/&#10;/intern/*&#10;/checkout/"><?php echo esc_textarea( $opts['exclude_urls'] ?? '' ); ?></textarea>
+          <p class="description"><?php esc_html_e( 'One URL path per line. Supports wildcards: /shop/* excludes all shop sub-pages. Lines starting with # are ignored.', 'aiready-llms-txt-generator' ); ?></p>
+        </div>
+
+        <div class="llmstxt-checkboxes" style="margin-top:12px">
+          <label>
+            <input type="checkbox" name="llmstxt_settings[respect_robots_txt]" value="1" <?php checked( $opts['respect_robots_txt'] ?? false ); ?>>
+            <?php esc_html_e( 'Respect robots.txt Disallow rules (automatically excludes blocked paths)', 'aiready-llms-txt-generator' ); ?>
+          </label>
+        </div>
+
+        <hr class="llmstxt-hr">
+
+        <!-- noindex info -->
+        <div class="llmstxt-field-group">
+          <p class="description">
+            <strong><?php esc_html_e( 'SEO plugin noindex detection:', 'aiready-llms-txt-generator' ); ?></strong>
+            <?php esc_html_e( 'Pages and posts marked as noindex in Yoast SEO, Rank Math, SEOPress, or All in One SEO are automatically excluded from llms.txt — no configuration needed.', 'aiready-llms-txt-generator' ); ?>
+          </p>
+        </div>
+
         <?php submit_button( __( 'Save Settings', 'aiready-llms-txt-generator' ) ); ?>
       </form>
 

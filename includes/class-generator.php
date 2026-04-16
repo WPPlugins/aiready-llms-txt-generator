@@ -21,6 +21,12 @@ class LLMSTXT_Generator {
 	/** @var string Site name, cached for title cleaning. */
 	private string $site_name;
 
+	/** @var array<string> Cached robots.txt Disallow paths. */
+	private array $robots_disallows = array();
+
+	/** @var bool Whether robots.txt has been loaded. */
+	private bool $robots_loaded = false;
+
 	public function __construct() {
 		$this->opts      = get_option( 'llmstxt_settings', array() );
 		$this->site_name = get_bloginfo( 'name' );
@@ -79,17 +85,10 @@ class LLMSTXT_Generator {
 	/**
 	 * Sanitise content returned by the Pro API.
 	 *
-	 * Removes site-name suffixes appended by the API to every markdown link
-	 * (e.g. "[Page Title – example.com](url)" → "[Page Title](url)") and
-	 * replaces non-standard Unicode separators with plain ASCII equivalents.
-	 *
 	 * @param string $content Raw API response content.
 	 * @return string Sanitised content.
 	 */
 	private function sanitize_api_content( string $content ): string {
-		// 1. Strip " – SiteName" / " — SiteName" suffix from markdown link labels.
-		//    Pattern: [Any text – suffix](url)  →  [Any text](url)
-		//    Matches en dash (U+2013) and em dash (U+2014).
 		$site_name = preg_quote( $this->site_name, '/' );
 		$content   = preg_replace(
 			'/\[([^\]]+?)\s*[\x{2013}\x{2014}]\s*' . $site_name . '\s*\]/u',
@@ -97,8 +96,6 @@ class LLMSTXT_Generator {
 			$content
 		) ?? $content;
 
-		// Also strip bare hostname suffix that the API sometimes appends
-		// (e.g. "[Title – example.com]" where site_name doesn't match).
 		$host    = wp_parse_url( home_url(), PHP_URL_HOST ) ?? '';
 		if ( $host && $host !== $this->site_name ) {
 			$host_q  = preg_quote( $host, '/' );
@@ -109,12 +106,7 @@ class LLMSTXT_Generator {
 			) ?? $content;
 		}
 
-		// 2. Replace middle dot (U+00B7) separator with plain ASCII " - ".
 		$content = str_replace( "\xC2\xB7", '-', $content );
-
-		// 3. Replace en dash (U+2013) and em dash (U+2014) that remain
-		//    outside of markdown link labels (e.g. in header/meta lines)
-		//    with a plain hyphen.
 		$content = str_replace( [ "\xE2\x80\x93", "\xE2\x80\x94" ], '-', $content );
 
 		return $content;
@@ -249,7 +241,7 @@ class LLMSTXT_Generator {
 				'post_status' => 'publish',
 				'number'      => 20,
 				'sort_column' => 'menu_order',
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- intentional: excludes WooCommerce system pages.
+				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
 				'exclude'     => $this->get_excluded_page_ids(),
 			)
 		);
@@ -260,10 +252,19 @@ class LLMSTXT_Generator {
 
 		$lines = array( '## Pages' );
 		foreach ( $pages as $page ) {
+			$url = get_permalink( $page );
+			// Skip noindexed and manually excluded URLs.
+			if ( $this->is_noindexed( $page->ID ) || $this->is_url_excluded( (string) $url ) ) {
+				continue;
+			}
 			$title   = $this->clean_title( $page->post_title );
-			$url     = get_permalink( $page );
 			$excerpt = $this->get_excerpt( $page );
 			$lines[] = "- [{$title}]({$url})" . ( $excerpt ? ": {$excerpt}" : '' );
+		}
+
+		// Return empty if only header.
+		if ( count( $lines ) <= 1 ) {
+			return '';
 		}
 
 		return implode( "\n", $lines );
@@ -290,8 +291,12 @@ class LLMSTXT_Generator {
 
 		$lines = array( '## Blog' );
 		foreach ( $posts as $post ) {
+			$url = get_permalink( $post );
+			// Skip noindexed and manually excluded URLs.
+			if ( $this->is_noindexed( $post->ID ) || $this->is_url_excluded( (string) $url ) ) {
+				continue;
+			}
 			$title   = $this->clean_title( $post->post_title );
-			$url     = get_permalink( $post );
 			$excerpt = $this->get_excerpt( $post );
 			$date    = get_the_date( 'Y-m-d', $post );
 			$line    = "- [{$title}]({$url}) ({$date})";
@@ -301,14 +306,201 @@ class LLMSTXT_Generator {
 			$lines[] = $line;
 		}
 
+		// Return empty if only header.
+		if ( count( $lines ) <= 1 ) {
+			return '';
+		}
+
 		return implode( "\n", $lines );
+	}
+
+	// ── noindex detection ─────────────────────────────────────────────────────
+
+	/**
+	 * Check whether a post is marked noindex by any supported SEO plugin
+	 * or by WordPress core.
+	 *
+	 * Supports: WordPress core, Yoast SEO, Rank Math, SEOPress, All in One SEO.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool True if the post should be excluded from llms.txt.
+	 */
+	private function is_noindexed( int $post_id ): bool {
+
+		// ── 1. WordPress core: "Discourage search engines" ─────────────────
+		if ( '0' === get_option( 'blog_public' ) ) {
+			return true;
+		}
+
+		// ── 2. Yoast SEO ───────────────────────────────────────────────────
+		if ( defined( 'WPSEO_VERSION' ) ) {
+			$robots = get_post_meta( $post_id, '_yoast_wpseo_meta-robots-noindex', true );
+			if ( '1' === (string) $robots ) {
+				return true;
+			}
+		}
+
+		// ── 3. Rank Math ───────────────────────────────────────────────────
+		if ( defined( 'RANK_MATH_VERSION' ) ) {
+			$robots = get_post_meta( $post_id, 'rank_math_robots', true );
+			if ( is_array( $robots ) && in_array( 'noindex', $robots, true ) ) {
+				return true;
+			}
+		}
+
+		// ── 4. SEOPress ────────────────────────────────────────────────────
+		if ( defined( 'SEOPRESS_VERSION' ) ) {
+			// Global noindex.
+			$global = get_post_meta( $post_id, '_seopress_robots_index', true );
+			if ( 'yes' === $global ) {
+				return true;
+			}
+			// Per-post noindex string (SEOPress Pro stores "noindex").
+			$str = get_post_meta( $post_id, '_seopress_robots_noindex', true );
+			if ( 'yes' === $str || '1' === (string) $str ) {
+				return true;
+			}
+		}
+
+		// ── 5. All in One SEO (AIOSEO) ─────────────────────────────────────
+		if ( defined( 'AIOSEO_VERSION' ) ) {
+			$robots = get_post_meta( $post_id, '_aioseo_robots_default', true );
+			// AIOSEO stores per-post override in _aioseo_robots_noindex.
+			$noindex = get_post_meta( $post_id, '_aioseo_robots_noindex', true );
+			if ( '1' === (string) $noindex || true === $noindex ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// ── URL exclusion (manual list + robots.txt) ──────────────────────────────
+
+	/**
+	 * Check whether a URL should be excluded based on the user's exclude list
+	 * or robots.txt Disallow rules.
+	 *
+	 * @param string $url Full URL of the page.
+	 * @return bool True if the URL should be excluded.
+	 */
+	private function is_url_excluded( string $url ): bool {
+		$path = wp_parse_url( $url, PHP_URL_PATH ) ?? '/';
+
+		// ── Manual exclude list ────────────────────────────────────────────
+		$raw = trim( $this->opts['exclude_urls'] ?? '' );
+		if ( $raw ) {
+			foreach ( preg_split( '/\r\n|\r|\n/', $raw ) as $pattern ) {
+				$pattern = trim( $pattern );
+				if ( '' === $pattern || str_starts_with( $pattern, '#' ) ) {
+					continue; // skip empty lines and comments
+				}
+				if ( $this->url_matches_pattern( $path, $pattern ) ) {
+					return true;
+				}
+			}
+		}
+
+		// ── robots.txt Disallow rules ──────────────────────────────────────
+		if ( ! empty( $this->opts['respect_robots_txt'] ) ) {
+			foreach ( $this->get_robots_disallows() as $disallow ) {
+				if ( '' !== $disallow && $this->url_matches_pattern( $path, $disallow ) ) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Match a URL path against a pattern that may contain a wildcard (*).
+	 *
+	 * @param string $path    URL path (e.g. /shop/product/).
+	 * @param string $pattern Pattern (e.g. /shop/*, /private/).
+	 * @return bool
+	 */
+	private function url_matches_pattern( string $path, string $pattern ): bool {
+		// Exact match.
+		if ( $path === $pattern ) {
+			return true;
+		}
+
+		// Prefix match: /shop/ matches /shop/anything.
+		if ( str_ends_with( $pattern, '/' ) && str_starts_with( $path, $pattern ) ) {
+			return true;
+		}
+
+		// Wildcard match: convert * to regex.
+		if ( str_contains( $pattern, '*' ) ) {
+			$regex = '#^' . str_replace( '\*', '.*', preg_quote( $pattern, '#' ) ) . '#';
+			if ( preg_match( $regex, $path ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Fetch and parse Disallow rules from the site's robots.txt.
+	 * Results are cached per request (not persisted).
+	 *
+	 * @return string[] Array of disallowed path patterns.
+	 */
+	private function get_robots_disallows(): array {
+		if ( $this->robots_loaded ) {
+			return $this->robots_disallows;
+		}
+
+		$this->robots_loaded    = true;
+		$this->robots_disallows = array();
+
+		$robots_url = home_url( '/robots.txt' );
+		$response   = wp_remote_get(
+			$robots_url,
+			array(
+				'timeout'    => 5,
+				'user-agent' => 'LLMsTxt-Generator/' . LLMSTXT_VERSION,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $this->robots_disallows;
+		}
+
+		$body = wp_remote_retrieve_body( $response );
+		if ( empty( $body ) ) {
+			return $this->robots_disallows;
+		}
+
+		$in_relevant_block = false; // track User-agent: * blocks
+		foreach ( preg_split( '/\r\n|\r|\n/', $body ) as $line ) {
+			$line = trim( $line );
+
+			// Detect User-agent: * block.
+			if ( stripos( $line, 'user-agent:' ) === 0 ) {
+				$agent             = trim( substr( $line, 11 ) );
+				$in_relevant_block = ( '*' === $agent );
+				continue;
+			}
+
+			// Only collect Disallow lines from User-agent: * blocks.
+			if ( $in_relevant_block && stripos( $line, 'disallow:' ) === 0 ) {
+				$path = trim( substr( $line, 9 ) );
+				if ( '' !== $path ) {
+					$this->robots_disallows[] = $path;
+				}
+			}
+		}
+
+		return $this->robots_disallows;
 	}
 
 	// ── Helpers ───────────────────────────────────────────────────────────────
 
 	/**
-	 * Strip site-name suffix appended by SEO plugins (e.g. "Page Title – Site Name").
-	 * Handles en dash (–), em dash (—), and hyphen (-) as separators.
+	 * Strip site-name suffix appended by SEO plugins.
 	 *
 	 * @param string $title Raw post_title from database.
 	 * @return string Cleaned title.
@@ -318,17 +510,13 @@ class LLMSTXT_Generator {
 			return trim( $title );
 		}
 
-		// Strip " – Site Name", " — Site Name", " - Site Name" suffix.
-		// Uses regex (primary) and explicit string replacement (fallback).
 		$escaped = preg_quote( $this->site_name, '/' );
 		$result  = preg_replace( '/\s*[\x{2013}\x{2014}\x{007C}\-]\s*' . $escaped . '\s*$/u', '', $title );
 
 		if ( null === $result ) {
-			// regex failed – use explicit replacements as fallback
 			$result = $title;
 		}
 
-		// Explicit fallback: strip common separator + site name combinations.
 		$separators = array( ' \xe2\x80\x93 ', ' \xe2\x80\x94 ', ' | ', ' - ' );
 		foreach ( $separators as $sep ) {
 			$suffix = $sep . $this->site_name;
@@ -349,12 +537,8 @@ class LLMSTXT_Generator {
 	 */
 	private function clean_text( string $text ): string {
 		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-
-		// Replace typographic separators (middle dot, bullet, pipe used as separators)
-		// that SEO plugins inject into taglines and excerpts.
 		$text = preg_replace( '/\s*[\x{00B7}\x{2022}\x{2019}]\s*/u', ' ', $text ) ?? $text;
 
-		// Strip site-name suffix from taglines too (e.g. "Tagline · Site Name").
 		if ( $this->site_name ) {
 			$escaped = preg_quote( $this->site_name, '/' );
 			$text    = preg_replace( '/\s*[\x{2013}\x{2014}\x{00B7}\x{007C}\-]\s*' . $escaped . '\s*$/u', '', $text ) ?? $text;
@@ -367,7 +551,6 @@ class LLMSTXT_Generator {
 	 * Find an "About" page and return its excerpt.
 	 */
 	private function get_about_page_excerpt(): string {
-		// Translated and common "About" page title candidates.
 		$candidates = array(
 			/* translators: Common title of an "About" page, used to auto-detect it. */
 			__( 'About', 'aiready-llms-txt-generator' ),
@@ -377,7 +560,6 @@ class LLMSTXT_Generator {
 		);
 
 		foreach ( $candidates as $title ) {
-			// get_page_by_title() was deprecated in WP 6.2 – use get_posts() instead.
 			$results = get_posts(
 				array(
 					'post_type'              => 'page',
@@ -395,7 +577,6 @@ class LLMSTXT_Generator {
 			}
 		}
 
-		// Fall back to the static front page.
 		$front_id = (int) get_option( 'page_on_front' );
 		if ( $front_id ) {
 			$front = get_post( $front_id );

@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,14 +111,17 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Screenshots ==
 
-1. Plugin dashboard — file status, generate button, and settings
-2. Generated llms.txt output preview
-3. Pro mode with API key entry and verification
-4. WooCommerce product section included in generated output
+1. Plugin-Dashboard (DE) — Dateistatus, Jetzt-generieren-Button und Einstellungen / Plugin dashboard (EN) — file status, generate button and settings
+2. Vorschau der generierten llms.txt-Datei mit Markdown-Struktur / Preview of the generated llms.txt file with Markdown structure
+3. Pro-Modus — Lizenzschlüssel eingeben und freischalten (keine echte Lizenznummer erforderlich) / Pro mode — enter and activate licence key (no real licence number shown)
+4. WooCommerce-Produktbereich im generierten Output — Preise, Lagerstatus und Beschreibungen automatisch einbezogen / WooCommerce product section in generated output — prices, stock status and descriptions included automatically
 
 == Changelog ==
 
-= 1.2.6 =
+= 1.2.7 =
+* Added: noindex detection — pages/posts marked noindex in Yoast SEO, Rank Math, SEOPress, or All in One SEO are automatically excluded from llms.txt
+* Added: URL exclusion list — manually exclude specific URLs or path patterns (supports wildcards, e.g. /shop/*)
+* Added: robots.txt Disallow respect — optionally exclude all paths blocked by robots.txt Disallow rules for User-agent: *
 * Fixed: Pro licence key is now automatically saved and settings reloaded after successful key verification — no separate "Save Settings" click required
 * Fixed: Plugin URLs corrected to non-www canonical (llmstxtgenerator.de/terms/ and llmstxtgenerator.de/privacy/)
 

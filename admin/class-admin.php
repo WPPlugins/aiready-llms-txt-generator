@@ -47,6 +47,8 @@ class LLMSTXT_Admin {
 
         $clean['custom_sections']  = sanitize_textarea_field( $input['custom_sections'] ?? '' );
         $clean['webhook_secret']   = sanitize_text_field( $input['webhook_secret'] ?? '' );
+        $clean['exclude_urls']     = sanitize_textarea_field( $input['exclude_urls'] ?? '' );
+        $clean['respect_robots_txt'] = ! empty( $input['respect_robots_txt'] );
         return $clean;
     }
 
