@@ -1,0 +1,256 @@
+# LLMs.txt Generator – German (DE) Translation
+# Copyright (C) 2026 LLMs.txt Generator
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: LLMs.txt Generator 1.1.0\n"
+"Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
+"POT-Creation-Date: 2026-03-06T00:00:00+01:00\n"
+"PO-Revision-Date: 2026-03-06T00:00:00+01:00\n"
+"Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
+"Language-Team: German <info@llmstxtgenerator.de>\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Manual\n"
+"X-Domain: aiready-llms-txt-generator\n"
+
+msgid "LLMs.txt Generator"
+msgstr "LLMs.txt Generator"
+
+msgid "Make your site visible to ChatGPT, Claude & Perplexity"
+msgstr "Machen Sie Ihre Website für ChatGPT, Claude & Perplexity sichtbar"
+
+msgid "Free → Upgrade to Pro"
+msgstr "Kostenlos → Auf Pro upgraden"
+
+msgid "Last error:"
+msgstr "Letzter Fehler:"
+
+msgid "File Status"
+msgstr "Dateistatus"
+
+msgid "llms.txt is live"
+msgstr "llms.txt ist aktiv"
+
+msgid "Last updated: %s"
+msgstr "Zuletzt aktualisiert: %s"
+
+msgid "%d lines"
+msgstr "%d Zeilen"
+
+msgid "View →"
+msgstr "Ansehen →"
+
+msgid "Not generated yet"
+msgstr "Noch nicht generiert"
+
+msgid "⚡ Generate Now"
+msgstr "⚡ Jetzt generieren"
+
+msgid "👁 Preview"
+msgstr "👁 Vorschau"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Free"
+msgstr "Kostenlos"
+
+msgid "Generates from your WordPress data locally"
+msgstr "Erstellt llms.txt lokal aus Ihren WordPress-Daten"
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Uses llmstxtgenerator.de API – product drill-down, intent routing, 5 formats"
+msgstr "Nutzt die llmstxtgenerator.de API – Produkt-Drill-Down, Intent-Routing, 5 Formate"
+
+msgid "Pro Licence Key"
+msgstr "Pro-Lizenzschlüssel"
+
+msgid "Verify"
+msgstr "Prüfen"
+
+msgid "Get your Pro key at %s"
+msgstr "Holen Sie sich Ihren Pro-Schlüssel auf %s"
+
+msgid "Content to include"
+msgstr "Einzubeziehende Inhalte"
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "Blog posts"
+msgstr "Blogbeiträge"
+
+msgid "Max:"
+msgstr "Max.:"
+
+msgid "WooCommerce products"
+msgstr "WooCommerce-Produkte"
+
+msgid "Custom sections"
+msgstr "Benutzerdefinierte Abschnitte"
+
+msgid "Add extra Markdown sections that will be appended to your llms.txt."
+msgstr "Fügen Sie zusätzliche Markdown-Abschnitte hinzu, die an Ihre llms.txt angehängt werden."
+
+msgid "Advanced"
+msgstr "Erweitert"
+
+msgid "Auto-regenerate when posts/products are updated"
+msgstr "Automatisch neu generieren, wenn Beiträge oder Produkte aktualisiert werden"
+
+msgid "Also write physical /llms.txt file to site root"
+msgstr "Auch eine physische /llms.txt-Datei in das Website-Stammverzeichnis schreiben"
+
+msgid "Required if you use a CDN or caching that bypasses WordPress. Server must have write permissions."
+msgstr "Erforderlich, wenn Sie ein CDN oder Caching verwenden, das WordPress umgeht. Der Server muss Schreibrechte haben."
+
+msgid "Webhook secret"
+msgstr "Webhook-Secret"
+
+msgid "Optional: allows external regeneration via REST API POST /wp-json/llmstxt/v1/regenerate"
+msgstr "Optional: ermöglicht externe Neugenerierung via REST API POST /wp-json/llmstxt/v1/regenerate"
+
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+msgid "Pro Active"
+msgstr "Pro aktiv"
+
+msgid "✅ Product Drill-Down"
+msgstr "✅ Produkt-Drill-Down"
+
+msgid "✅ Intent routing (26 question types)"
+msgstr "✅ Intent-Routing (26 Fragetypen)"
+
+msgid "✅ Competitor comparison tables"
+msgstr "✅ Wettbewerber-Vergleichstabellen"
+
+msgid "✅ 5 file formats (llms.txt, llms-full.txt, robots, JSON, CSV)"
+msgstr "✅ 5 Dateiformate (llms.txt, llms-full.txt, robots, JSON, CSV)"
+
+msgid "✅ Unlimited domains"
+msgstr "✅ Unbegrenzte Domains"
+
+msgid "Upgrade to Pro"
+msgstr "Auf Pro upgraden"
+
+msgid "The free version reads your site data. Pro uses our full crawler with:"
+msgstr "Die kostenlose Version liest Ihre Website-Daten. Pro nutzt unseren vollständigen Crawler mit:"
+
+msgid "Product Drill-Down (price, SKU, specs)"
+msgstr "Produkt-Drill-Down (Preis, SKU, Spezifikationen)"
+
+msgid "Intent routing (26 customer question types)"
+msgstr "Intent-Routing (26 Kundenfragetypen)"
+
+msgid "Competitor comparison tables"
+msgstr "Wettbewerber-Vergleichstabellen"
+
+msgid "5 file formats incl. llms-full.txt"
+msgstr "5 Dateiformate inkl. llms-full.txt"
+
+msgid "Auto-update on product changes"
+msgstr "Automatische Aktualisierung bei Produktänderungen"
+
+msgid "Get Pro – from €7.90/mo →"
+msgstr "Pro holen – ab 7,90 €/Monat →"
+
+msgid "Your llms.txt URLs"
+msgstr "Ihre llms.txt-URLs"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Link these in your robots.txt and site footer for maximum AI visibility."
+msgstr "Verlinken Sie diese in Ihrer robots.txt und im Footer für maximale KI-Sichtbarkeit."
+
+msgid "Documentation"
+msgstr "Dokumentation"
+
+msgid "📖 Setup guide (DE)"
+msgstr "📖 Einrichtungsanleitung (DE)"
+
+msgid "📖 Setup guide (EN)"
+msgstr "📖 Setup guide (EN)"
+
+msgid "🔌 API docs"
+msgstr "🔌 API-Dokumentation"
+
+msgid "✉️ Support"
+msgstr "✉️ Support"
+
+msgid "llms.txt generated successfully."
+msgstr "llms.txt erfolgreich generiert."
+
+msgid "Generation failed."
+msgstr "Generierung fehlgeschlagen."
+
+msgid "No key provided."
+msgstr "Kein Schlüssel angegeben."
+
+msgid "API unreachable"
+msgstr "API nicht erreichbar"
+
+msgid "Invalid or expired Pro key."
+msgstr "Ungültiger oder abgelaufener Pro-Schlüssel."
+
+msgid "Rate limit reached. Please try again later."
+msgstr "Ratenlimit erreicht. Bitte versuchen Sie es später erneut."
+
+msgid "Unknown API error."
+msgstr "Unbekannter API-Fehler."
+
+msgid "Generate now →"
+msgstr "Jetzt generieren →"
+
+msgid "🤖 LLMs.txt Generator: Your llms.txt hasn't been generated yet. %s"
+msgstr "🤖 LLMs.txt Generator: Ihre llms.txt wurde noch nicht generiert. %s"
+
+# JS strings (via wp_localize_script)
+msgid "Generating…"
+msgstr "Generierung läuft…"
+
+msgid "Loading…"
+msgstr "Lädt…"
+
+msgid "Verifying…"
+msgstr "Wird geprüft…"
+
+msgid "Done!"
+msgstr "Fertig!"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Network error"
+msgstr "Netzwerkfehler"
+
+msgid "Last updated:"
+msgstr "Zuletzt aktualisiert:"
+
+msgid "lines"
+msgstr "Zeilen"
+
+msgid "✅ Pro key valid"
+msgstr "✅ Pro-Schlüssel gültig"
+
+msgid "❌ Invalid key"
+msgstr "❌ Ungültiger Schlüssel"
+
+msgid "Please enter a key first."
+msgstr "Bitte zuerst einen Schlüssel eingeben."
