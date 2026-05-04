@@ -4,11 +4,11 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.2.7
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Generate and publish llms.txt for AI assistants like ChatGPT, Claude and Perplexity. Free standalone mode; Pro API mode adds WooCommerce drill-down.
+Auto-generate llms.txt from WordPress + WooCommerce for ChatGPT, Claude & Perplexity. Free local mode + Pro API tiers (Solo/Business/Agency).
 
 == Description ==
 
@@ -22,6 +22,7 @@ Most llms.txt plugins generate a static list of links. This plugin goes further:
 * **Dynamic serving via rewrite rules:** No physical file to manage. `/llms.txt` and `/llms-full.txt` are served directly through WordPress and cached for one hour
 * **Auto-regeneration:** Content updates trigger asynchronous regeneration via WP-Cron — zero manual maintenance
 * **REST API webhook:** External systems (CI/CD, cron, headless setups) can trigger regeneration via `POST /wp-json/llmstxt/v1/regenerate`
+* **Three Pro tiers:** Pick the size that matches your site — Solo for small sites, Business for shops, Agency for large operations
 * **Fully translatable:** Complete German (de_DE) and English support, all strings served via `wp_localize_script`
 
 = Free features =
@@ -31,6 +32,9 @@ Most llms.txt plugins generate a static list of links. This plugin goes further:
 * Auto-regenerates when posts or products are saved
 * Custom Markdown sections appended to output
 * Works with any WordPress theme
+* SEO plugin noindex detection (Yoast, Rank Math, SEOPress, AIOSEO) — noindexed pages excluded automatically
+* URL exclusion list with wildcard support
+* Optional respect for robots.txt Disallow rules
 * Full German (de_DE) and English translation support
 
 = Pro features (via llmstxtgenerator.de API) =
@@ -41,7 +45,15 @@ The Pro mode offloads generation to a dedicated crawling API. This enables featu
 * **Intent Routing:** 26 customer question types (price, comparison, availability, installation, warranty…) mapped to the correct pages on your site
 * **Competitor comparison tables:** Auto-generated from your product catalog so AI assistants can recommend your products in comparison queries
 * **5 file formats:** llms.txt, llms-full.txt, robots.txt snippet, JSON-LD, CSV — covering every AI integration scenario
-* **Unlimited domains** and priority support
+* **Priority email support**
+
+= Pro tiers — pick the right size =
+
+* **Pro Solo — €4.90/month** · up to 500 URLs per generation · 10 domains/month · ideal for small WordPress sites and single shops
+* **Pro Business — €9.90/month** · up to 2,000 URLs · unlimited domains · automatic cron updates · ideal for established shops
+* **Agency — €19.90/month** · up to 10,000 URLs · REST API access for automation · ideal for agencies managing multiple client sites
+
+The plugin auto-detects which tier your licence key belongs to and displays the active tier and URL limit in the admin sidebar after key verification.
 
 Get your Pro key at [llmstxtgenerator.de/pro/](https://llmstxtgenerator.de/pro/)
 
@@ -67,8 +79,8 @@ In **Pro mode**, this plugin connects to the llmstxtgenerator.de API to generate
 * **What data is sent:** Your public website URL and your Pro licence key. No personal data of your visitors is transmitted.
 * **When data is sent:** Only when you click "Generate Now" in Pro mode or when auto-regeneration is triggered by a content update (if enabled).
 * **Service provider:** llmstxtgenerator.de, operated by André Hülsmann, Steinstr. 13, D-37242 Bad Sooden-Allendorf, Germany.
-* **Terms of service:** https://llmstxtgenerator.de/terms/
-* **Privacy policy:** https://llmstxtgenerator.de/privacy/
+* **Terms of service:** https://llmstxtgenerator.de/agb/
+* **Privacy policy:** https://llmstxtgenerator.de/datenschutz/
 
 == Installation ==
 
@@ -76,7 +88,7 @@ In **Pro mode**, this plugin connects to the llmstxtgenerator.de API to generate
 2. Activate the plugin through **Plugins > Installed Plugins** in WordPress
 3. Click **LLMs.txt** in the admin sidebar
 4. Click **⚡ Generate Now** — your `/llms.txt` is live immediately
-5. Optional: switch to **Pro** mode and enter your licence key for enhanced output
+5. Optional: switch to **Pro** mode and enter your licence key (Solo, Business or Agency) for enhanced output
 
 = Minimum requirements =
 
@@ -97,6 +109,20 @@ Yes — it works with any WordPress site and includes pages and blog posts. WooC
 
 `llms.txt` is a concise summary optimised for most AI assistants. `llms-full.txt` contains extended descriptions and is intended for AI crawlers that fetch additional context. Both files are generated and served automatically.
 
+= Which Pro tier do I need? =
+
+It depends on your site size:
+
+* **Pro Solo (€4.90/month)** — small WordPress sites and single shops up to 500 URLs. Includes drill-down, intent routing and 10 domains/month.
+* **Pro Business (€9.90/month)** — established shops with up to 2,000 URLs. Adds unlimited domains and automatic cron updates.
+* **Agency (€19.90/month)** — large operations or agencies managing multiple client sites. Up to 10,000 URLs and REST API access.
+
+The plugin accepts all three key types and automatically detects which tier you bought.
+
+= How do I see which tier my key belongs to? =
+
+After clicking "Verify" with your Pro key, the admin sidebar shows your active tier (Pro Solo / Pro Business / Agency) and the URL limit per generation. The information comes directly from the licensing API.
+
 = Is the plugin GDPR-compliant? =
 
 Yes. In free mode, no data leaves your server. In Pro mode, only your public website URL is sent to the llmstxtgenerator.de API. The plugin stores no personal data.
@@ -111,19 +137,30 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Screenshots ==
 
-1. Plugin-Dashboard (DE) — Dateistatus, Jetzt-generieren-Button und Einstellungen / Plugin dashboard (EN) — file status, generate button and settings
+1. Plugin-Dashboard mit Pro-Tier-Erkennung (DE) — Dateistatus, Jetzt-generieren-Button, aktiver Tier (Pro Solo / Business / Agency) mit URL-Limit / Plugin dashboard with Pro tier detection (EN)
 2. Vorschau der generierten llms.txt-Datei mit Markdown-Struktur / Preview of the generated llms.txt file with Markdown structure
-3. Pro-Modus — Lizenzschlüssel eingeben und freischalten (keine echte Lizenznummer erforderlich) / Pro mode — enter and activate licence key (no real licence number shown)
-4. WooCommerce-Produktbereich im generierten Output — Preise, Lagerstatus und Beschreibungen automatisch einbezogen / WooCommerce product section in generated output — prices, stock status and descriptions included automatically
+3. Pro-Modus — Lizenzschlüssel eingeben, Tier wird automatisch erkannt (Solo / Business / Agency) / Pro mode — enter licence key, tier is auto-detected
+4. WooCommerce-Produktbereich im generierten Output — Preise, Lagerstatus und Beschreibungen automatisch einbezogen / WooCommerce product section in generated output
+5. Tier-Vergleich in der Sidebar — Solo, Business und Agency mit Preisen und URL-Limits / Tier comparison in the sidebar — Solo, Business and Agency with prices and URL limits
 
 == Changelog ==
+
+= 1.3.0 =
+* Added: Three Pro tiers (Solo €4.90, Business €9.90, Agency €19.90 per month) — plugin auto-detects which tier your licence belongs to
+* Added: Tier-aware admin sidebar — shows active tier name (Pro Solo / Pro Business / Agency) and URL limit per generation after key verification
+* Added: New options stored after Pro key verification (`pro_plan`, `pro_tier`, `pro_max_urls`, `pro_email_mask`, `pro_verified_at`) so the dashboard can render tier-specific UI without re-querying the API
+* Added: Tier overview card in upsell sidebar — visualises Solo/Business/Agency at a glance with prices and URL limits
+* Changed: Upgrade-CTA price updated from "from €7.90/mo" to "from €4.90/mo" (Solo entry tier)
+* Changed: Pro mode label clarifies that Solo, Business or Agency keys are all accepted
+* Improved: Existing customers with previous Pro/Agency keys (€7.90 / €29) continue to work unchanged — backward compatibility preserved at the licensing API
+* Internal: New localized strings (`tierSolo`, `tierBusiness`, `tierAgency`, `urlLimit`, `saving`) added to `wp_localize_script` for translators
 
 = 1.2.7 =
 * Added: noindex detection — pages/posts marked noindex in Yoast SEO, Rank Math, SEOPress, or All in One SEO are automatically excluded from llms.txt
 * Added: URL exclusion list — manually exclude specific URLs or path patterns (supports wildcards, e.g. /shop/*)
 * Added: robots.txt Disallow respect — optionally exclude all paths blocked by robots.txt Disallow rules for User-agent: *
 * Fixed: Pro licence key is now automatically saved and settings reloaded after successful key verification — no separate "Save Settings" click required
-* Fixed: Plugin URLs corrected to non-www canonical (llmstxtgenerator.de/terms/ and llmstxtgenerator.de/privacy/)
+* Fixed: Plugin URLs corrected to non-www canonical (llmstxtgenerator.de/agb/ and llmstxtgenerator.de/datenschutz/)
 
 = 1.2.5 =
 * Fixed: German umlauts and all non-ASCII characters now display correctly — Apache serves text/plain as ISO-8859-1 by default; plugin now inserts a FilesMatch rule into .htaccess on activation and on every generate to declare UTF-8 charset for llms.txt and llms-full.txt
@@ -166,6 +203,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Three Pro tiers (Solo €4.90, Business €9.90, Agency €19.90/mo) with tier-aware admin UI. Existing Pro/Agency keys continue to work — no action required for current users.
 
 = 1.1.0 =
 Fixes Pro mode generation error. Update recommended for all Pro users.

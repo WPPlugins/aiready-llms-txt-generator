@@ -100,7 +100,7 @@
               <input type="radio" name="llmstxt_settings[mode]" value="pro" <?php checked( ( $opts['mode'] ?? 'free' ), 'pro' ); ?>>
               <span class="llmstxt-radio__label">
                 <strong><?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?> ⚡</strong>
-                <small><?php esc_html_e( 'Uses llmstxtgenerator.de API – product drill-down, intent routing, 5 formats', 'aiready-llms-txt-generator' ); ?></small>
+                <small><?php esc_html_e( 'Uses llmstxtgenerator.de API – Solo, Business or Agency tier (drill-down, intent routing, 5 formats)', 'aiready-llms-txt-generator' ); ?></small>
               </span>
             </label>
           </div>
@@ -225,16 +225,41 @@
     <!-- ── Sidebar ── -->
     <div class="llmstxt-sidebar">
 
-      <?php if ( $mode === 'pro' ) : ?>
+      <?php if ( $mode === 'pro' ) :
+        $tier      = $opts['pro_tier']     ?? 'pro';
+        $max_urls  = (int) ( $opts['pro_max_urls'] ?? 0 );
+        $tier_name = $tier === 'solo'   ? __( 'Pro Solo Active',     'aiready-llms-txt-generator' )
+                   : ( $tier === 'agency' ? __( 'Agency Active',     'aiready-llms-txt-generator' )
+                                          : __( 'Pro Business Active', 'aiready-llms-txt-generator' ) );
+        $domain_limit = $tier === 'solo' ? __( '10 domains/month', 'aiready-llms-txt-generator' ) : __( 'Unlimited domains', 'aiready-llms-txt-generator' );
+      ?>
       <div class="llmstxt-card llmstxt-card--pro">
-        <h3>⚡ <?php esc_html_e( 'Pro Active', 'aiready-llms-txt-generator' ); ?></h3>
+        <h3>⚡ <?php echo esc_html( $tier_name ); ?></h3>
+        <?php if ( $max_urls ) : ?>
+          <p class="llmstxt-tier-meta">
+            <?php /* translators: %s: URL limit number, formatted with thousands separator */
+            printf( esc_html__( 'URL limit: %s per generation', 'aiready-llms-txt-generator' ),
+              '<strong>' . esc_html( number_format_i18n( $max_urls ) ) . '</strong>'
+            ); ?>
+          </p>
+        <?php endif; ?>
         <ul class="llmstxt-feature-list">
           <li><?php esc_html_e( '✅ Product Drill-Down', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( '✅ Intent routing (26 question types)', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( '✅ Competitor comparison tables', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( '✅ 5 file formats (llms.txt, llms-full.txt, robots, JSON, CSV)', 'aiready-llms-txt-generator' ); ?></li>
-          <li><?php esc_html_e( '✅ Unlimited domains', 'aiready-llms-txt-generator' ); ?></li>
+          <li><?php echo esc_html( '✅ ' . $domain_limit ); ?></li>
+          <?php if ( $tier === 'agency' ) : ?>
+            <li><?php esc_html_e( '✅ REST API access', 'aiready-llms-txt-generator' ); ?></li>
+          <?php endif; ?>
         </ul>
+        <?php if ( $tier === 'solo' ) : ?>
+          <p class="description" style="margin-top:12px">
+            <?php /* translators: %s: link to upgrade page */
+            printf( wp_kses( __( 'Need more? <a href="%s" target="_blank">Upgrade to Pro Business</a> (€9.90/mo, 2,000 URLs).', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true ] ] ),
+              esc_url( 'https://llmstxtgenerator.de/pro/' ) ); ?>
+          </p>
+        <?php endif; ?>
       </div>
       <?php else : ?>
       <div class="llmstxt-card llmstxt-card--upsell">
@@ -247,8 +272,13 @@
           <li><?php esc_html_e( '5 file formats incl. llms-full.txt', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( 'Auto-update on product changes', 'aiready-llms-txt-generator' ); ?></li>
         </ul>
+        <div class="llmstxt-tier-overview">
+          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Pro Solo',     'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '500 URLs',    'aiready-llms-txt-generator' ); ?> · <strong>€4.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
+          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Pro Business', 'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '2,000 URLs',  'aiready-llms-txt-generator' ); ?> · <strong>€9.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
+          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Agency',       'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '10,000 URLs', 'aiready-llms-txt-generator' ); ?> · <strong>€19.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
+        </div>
         <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="button button-primary llmstxt-upsell-btn">
-          <?php esc_html_e( 'Get Pro – from €7.90/mo →', 'aiready-llms-txt-generator' ); ?>
+          <?php esc_html_e( 'Get Pro – from €4.90/mo →', 'aiready-llms-txt-generator' ); ?>
         </a>
       </div>
       <?php endif; ?>

@@ -87,11 +87,30 @@
     $.post(cfg.ajaxUrl, { action: 'llmstxt_verify_key', nonce: cfg.nonce, key: key })
     .done(function (res) {
       if (res.success) {
-        const plan = res.data.plan || 'Pro';
-        $status.css('color', '#166534').text((s.keyValid || '✅ Pro key valid') + ' · Plan: ' + plan + ' · ' + (s.saving || 'Saving…'));
-        // Auto-save mode=pro + key, then reload so PHP renders Pro UI
-        $.post(cfg.ajaxUrl, { action: 'llmstxt_save_key', nonce: cfg.nonce, key: key, plan: plan })
-          .always(function () { location.reload(); });
+        const data     = res.data || {};
+        const plan     = data.plan || '';
+        const tier     = data.tier || 'pro';
+        const features = data.features || {};
+        const maxUrls  = features.maxUrls || 0;
+        const email    = data.email || '';
+
+        const tierLabel = tier === 'solo'   ? (s.tierSolo     || 'Pro Solo')
+                        : tier === 'agency' ? (s.tierAgency   || 'Agency')
+                        :                     (s.tierBusiness || 'Pro Business');
+        const urlLine = maxUrls ? ' · ' + (s.urlLimit || 'URL limit') + ': ' + maxUrls.toLocaleString() : '';
+
+        $status.css('color', '#166534').text(
+          (s.keyValid || '✅ Pro key valid') + ' · ' + tierLabel + urlLine + ' · ' + (s.saving || 'Saving…')
+        );
+        $.post(cfg.ajaxUrl, {
+          action:   'llmstxt_save_key',
+          nonce:    cfg.nonce,
+          key:      key,
+          plan:     plan,
+          tier:     tier,
+          max_urls: maxUrls,
+          email:    email,
+        }).always(function () { location.reload(); });
       } else {
         $status.css('color', '#991b1b').text((s.keyInvalid || '❌ Invalid key') + ': ' + res.data);
         $btn.prop('disabled', false).text(s.verifyBtn || 'Verify');

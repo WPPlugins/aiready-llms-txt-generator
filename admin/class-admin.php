@@ -49,6 +49,15 @@ class LLMSTXT_Admin {
         $clean['webhook_secret']   = sanitize_text_field( $input['webhook_secret'] ?? '' );
         $clean['exclude_urls']     = sanitize_textarea_field( $input['exclude_urls'] ?? '' );
         $clean['respect_robots_txt'] = ! empty( $input['respect_robots_txt'] );
+
+        // Preserve verified-tier metadata (set by ajax_save_key, not editable by user)
+        $existing = get_option( 'llmstxt_settings', [] );
+        $clean['pro_plan']        = $existing['pro_plan']        ?? '';
+        $clean['pro_tier']        = $existing['pro_tier']        ?? '';
+        $clean['pro_max_urls']    = (int) ( $existing['pro_max_urls']    ?? 0 );
+        $clean['pro_verified_at'] = $existing['pro_verified_at'] ?? '';
+        $clean['pro_email_mask']  = $existing['pro_email_mask']  ?? '';
+
         return $clean;
     }
 
@@ -75,6 +84,11 @@ class LLMSTXT_Admin {
                 'keyValid'       => __( '✅ Pro key valid',    'aiready-llms-txt-generator' ),
                 'keyInvalid'     => __( '❌ Invalid key',      'aiready-llms-txt-generator' ),
                 'enterKey'       => __( 'Please enter a key first.', 'aiready-llms-txt-generator' ),
+                'tierSolo'       => __( 'Pro Solo',            'aiready-llms-txt-generator' ),
+                'tierBusiness'   => __( 'Pro Business',        'aiready-llms-txt-generator' ),
+                'tierAgency'     => __( 'Agency',              'aiready-llms-txt-generator' ),
+                'urlLimit'       => __( 'URL limit',           'aiready-llms-txt-generator' ),
+                'saving'         => __( 'Saving…',             'aiready-llms-txt-generator' ),
             ],
         ] );
     }
@@ -157,14 +171,32 @@ class LLMSTXT_Admin {
     public static function ajax_save_key(): void {
         check_ajax_referer( 'llmstxt_nonce', 'nonce' );
         if ( ! current_user_can( 'manage_options' ) ) wp_send_json_error( 'Forbidden', 403 );
-        $key  = sanitize_text_field( wp_unslash( $_POST['key']  ?? '' ) );
-        $plan = sanitize_text_field( wp_unslash( $_POST['plan'] ?? 'pro' ) );
+        $key       = sanitize_text_field( wp_unslash( $_POST['key']        ?? '' ) );
+        $plan      = sanitize_text_field( wp_unslash( $_POST['plan']       ?? '' ) );
+        $tier      = sanitize_text_field( wp_unslash( $_POST['tier']       ?? '' ) );
+        $max_urls  = (int)               ( $_POST['max_urls']               ?? 0 );
+        $email     = sanitize_text_field( wp_unslash( $_POST['email']      ?? '' ) );
+
         if ( ! $key ) wp_send_json_error( 'No key.' );
-        $opts          = get_option( 'llmstxt_settings', [] );
-        $opts['mode']  = 'pro';
-        $opts['pro_key'] = $key;
+
+        // Whitelist tier values (defends against injection — the API is source of truth, but never trust raw POST)
+        $tier = in_array( $tier, [ 'solo', 'pro', 'agency' ], true ) ? $tier : 'pro';
+
+        $opts                    = get_option( 'llmstxt_settings', [] );
+        $opts['mode']            = 'pro';
+        $opts['pro_key']         = $key;
+        $opts['pro_plan']        = $plan;
+        $opts['pro_tier']        = $tier;
+        $opts['pro_max_urls']    = $max_urls;
+        $opts['pro_email_mask']  = $email;
+        $opts['pro_verified_at'] = current_time( 'mysql' );
         update_option( 'llmstxt_settings', $opts );
-        wp_send_json_success( [ 'plan' => $plan ] );
+
+        wp_send_json_success( [
+            'plan'     => $plan,
+            'tier'     => $tier,
+            'max_urls' => $max_urls,
+        ] );
     }
 
 }
