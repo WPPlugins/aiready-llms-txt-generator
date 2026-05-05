@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 5. Tier-Vergleich in der Sidebar — Solo, Business und Agency mit Preisen und URL-Limits / Tier comparison in the sidebar — Solo, Business and Agency with prices and URL limits
 
 == Changelog ==
+
+= 1.4.1 =
+* **Hotfix**: Fixed PHP fatal error on the AI Visibility Score card. The template called a helper function before its conditional declaration, causing a critical-error notice on first render. The helper now uses the existing static class method.
 
 = 1.4.0 =
 * **NEW**: AI Visibility Score — Lighthouse-style 0-100 score with 5 sub-scores (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality, noindex Compliance)

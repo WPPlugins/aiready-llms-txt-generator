@@ -85,7 +85,7 @@ $sev_color = [ 'high' => '#f87171', 'medium' => '#f59e0b', 'low' => '#60a5fa' ];
 				$score_v  = $sub['score'] ?? null;
 				$is_pro   = $key === 'contentQuality' && $score_v === null;
 				$bar_w    = $score_v === null ? 0 : (int) $score_v;
-				$bar_col  = $score_v === null ? '#cbd2db' : self_color( (int) $score_v );
+				$bar_col  = $score_v === null ? '#cbd2db' : LLMSTXT_Visibility_Score::tier_color( (int) $score_v );
 				?>
 				<li class="lvc-sub<?php echo $is_pro ? ' lvc-sub-pro' : ''; ?>" data-key="<?php echo esc_attr( $key ); ?>">
 					<span class="lvc-sub-label"><?php echo esc_html( $meta['label'] ); ?> <em><?php echo esc_html( $meta['weight'] ); ?></em></span>
@@ -162,14 +162,3 @@ $sev_color = [ 'high' => '#f87171', 'medium' => '#f59e0b', 'low' => '#60a5fa' ];
 		</small>
 	</div>
 </div>
-
-<?php
-// Helper: pick bar color by score (function defined inline because templates can be loaded multiple times).
-if ( ! function_exists( 'self_color' ) ) {
-	function self_color( int $score ): string {
-		if ( $score >= 90 ) return '#34d399';
-		if ( $score >= 70 ) return '#f59e0b';
-		if ( $score >= 40 ) return '#fb923c';
-		return '#f87171';
-	}
-}
