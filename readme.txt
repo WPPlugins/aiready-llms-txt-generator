@@ -4,11 +4,11 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Auto-generate llms.txt from WordPress + WooCommerce for ChatGPT, Claude & Perplexity. Free local mode + Pro API tiers (Solo/Business/Agency).
+Generate and publish llms.txt for AI assistants like ChatGPT, Claude and Perplexity. Free standalone mode; Pro API mode (Solo, Business, Agency) adds WooCommerce drill-down.
 
 == Description ==
 
@@ -56,6 +56,16 @@ The Pro mode offloads generation to a dedicated crawling API. This enables featu
 The plugin auto-detects which tier your licence key belongs to and displays the active tier and URL limit in the admin sidebar after key verification.
 
 Get your Pro key at [llmstxtgenerator.de/pro/](https://llmstxtgenerator.de/pro/)
+
+= AI Visibility Score (NEW in 1.4.0) =
+
+* **Lighthouse-style 0-100 score** with 5 weighted sub-scores
+* **Schema.org Coverage** (30%) — checks Product schema on WooCommerce products
+* **llms.txt Health** (25%) — file exists, has sections, fresh, has llms-full.txt
+* **AI Crawler Access** (15%) — robots.txt allows GPTBot, ClaudeBot, PerplexityBot etc.
+* **Content Quality** (15%, Pro) — title length, meta-description, H1, alt-tags, OG-tags
+* **noindex Compliance** (15%) — Yoast/RankMath/AIOSEO noindex pages excluded from llms.txt
+* **Smart Recommendations** — top 3 actionable fixes with one-click buttons
 
 = What is llms.txt? =
 
@@ -144,6 +154,15 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 5. Tier-Vergleich in der Sidebar — Solo, Business und Agency mit Preisen und URL-Limits / Tier comparison in the sidebar — Solo, Business and Agency with prices and URL limits
 
 == Changelog ==
+
+= 1.4.0 =
+* **NEW**: AI Visibility Score — Lighthouse-style 0-100 score with 5 sub-scores (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality, noindex Compliance)
+* **NEW**: Smart Recommendations — top 3 actionable fixes with one-click action buttons (re-generate, copy robots.txt snippet, etc.)
+* **NEW**: Multi-SEO-plugin noindex detection — recognises Yoast, RankMath, AIOSEO and excludes flagged pages from llms.txt
+* **NEW**: WooCommerce Schema.org sampling — checks up to 10 products for valid Product schema with price
+* **NEW**: Pro mode calls llmstxtgenerator.de API for full Content Quality crawl (10 sample pages: titles, meta, H1, alt-tags, OG-tags)
+* Improved: Score is cached for 6 hours; manual refresh button bypasses cache
+* Improved: Free mode delivers a real local score (no paywall) — re-distributes Pro-only weight across other sub-scores
 
 = 1.3.0 =
 * Added: Three Pro tiers (Solo €4.90, Business €9.90, Agency €19.90 per month) — plugin auto-detects which tier your licence belongs to

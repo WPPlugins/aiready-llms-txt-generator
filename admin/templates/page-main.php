@@ -15,6 +15,13 @@
     </div>
     <div>
       <h1 class="llmstxt-header__title">LLMs.txt Generator</h1>
+
+	<?php
+	// AI Visibility Score Card (v1.4.0)
+	$score = LLMSTXT_Visibility_Score::get();
+	include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
+	?>
+
       <p class="llmstxt-header__sub"><?php esc_html_e( 'Make your site visible to ChatGPT, Claude & Perplexity', 'aiready-llms-txt-generator' ); ?></p>
     </div>
     <?php if ( $mode === 'pro' && empty( $last_err ) ) : ?>

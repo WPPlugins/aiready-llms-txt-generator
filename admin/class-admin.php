@@ -12,6 +12,7 @@ class LLMSTXT_Admin {
         add_action( 'wp_ajax_llmstxt_preview',        [ __CLASS__, 'ajax_preview' ] );
         add_action( 'wp_ajax_llmstxt_dismiss_notice', [ __CLASS__, 'ajax_dismiss_notice' ] );
         add_action( 'wp_ajax_llmstxt_save_key',       [ __CLASS__, 'ajax_save_key' ] );
+        add_action( 'wp_ajax_llmstxt_refresh_score',  [ __CLASS__, 'ajax_refresh_score' ] );
         add_filter( 'plugin_action_links_' . plugin_basename( LLMSTXT_FILE ), [ __CLASS__, 'plugin_links' ] );
         add_action( 'admin_notices', [ __CLASS__, 'maybe_show_notice' ] );
     }
@@ -64,7 +65,9 @@ class LLMSTXT_Admin {
     public static function enqueue( string $hook ): void {
         if ( ! str_contains( $hook, 'aiready-llms-txt-generator' ) ) return;
         wp_enqueue_style( 'llmstxt-admin', LLMSTXT_URL . 'admin/admin.css', [], LLMSTXT_VERSION );
+        wp_enqueue_style( 'llmstxt-vscore', LLMSTXT_URL . 'admin/visibility-score.css', [ 'llmstxt-admin' ], LLMSTXT_VERSION );
         wp_enqueue_script( 'llmstxt-admin', LLMSTXT_URL . 'admin/admin.js', [ 'jquery' ], LLMSTXT_VERSION, true );
+        wp_enqueue_script( 'llmstxt-vscore', LLMSTXT_URL . 'admin/visibility-score.js', [ 'jquery', 'llmstxt-admin' ], LLMSTXT_VERSION, true );
         wp_localize_script( 'llmstxt-admin', 'llmstxtAdmin', [
             'nonce'   => wp_create_nonce( 'llmstxt_nonce' ),
             'ajaxUrl' => admin_url( 'admin-ajax.php' ),
@@ -199,4 +202,20 @@ class LLMSTXT_Admin {
         ] );
     }
 
+/**
+     * AJAX: Refresh visibility score (force recompute).
+     *
+     * @since 1.4.0
+     */
+    public static function ajax_refresh_score(): void {
+        check_ajax_referer( 'llmstxt_nonce', '_nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied.', 'aiready-llms-txt-generator' ) ], 403 );
+        }
+        $score = LLMSTXT_Visibility_Score::get( true );
+        ob_start();
+        include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
+        $html = ob_get_clean();
+        wp_send_json_success( [ 'html' => $html, 'score' => $score ] );
+    }
 }
