@@ -33,12 +33,6 @@
     <!-- ── Main column ── -->
     <div class="llmstxt-main">
 
-      <?php
-      // AI Visibility Score — main card (spec-conform, v1.4.6)
-      $score = LLMSTXT_Visibility_Score::get();
-      include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
-      ?>
-
       <!-- Status card -->
       <div class="llmstxt-card" id="llmstxt-status-card">
         <h2><?php esc_html_e( 'File Status', 'aiready-llms-txt-generator' ); ?></h2>
@@ -226,6 +220,12 @@
         <?php submit_button( __( 'Save Settings', 'aiready-llms-txt-generator' ) ); ?>
       </form>
 
+
+      <?php
+      // AI Visibility Score — additional card at end of main column (v1.4.7)
+      $score = LLMSTXT_Visibility_Score::get();
+      include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
+      ?>
     </div>
 
     <!-- ── Sidebar ── -->
