@@ -6,7 +6,7 @@
 	'use strict';
 
 	$( function () {
-		const $card = $( '.llmstxt-vscore' );
+		const $card = $( '.llmstxt-vscore-sidebar' );
 		if ( ! $card.length ) return;
 
 		const ajaxUrl = ( window.llmstxtAdmin && window.llmstxtAdmin.ajaxUrl ) || ajaxurl;

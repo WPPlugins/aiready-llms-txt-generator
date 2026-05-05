@@ -24,12 +24,6 @@
     <?php endif; ?>
   </div>
 
-  <?php
-  // AI Visibility Score Card (v1.4.0 - separate section, not inside header)
-  $score = LLMSTXT_Visibility_Score::get();
-  include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
-  ?>
-
   <?php if ( $last_err ) : ?>
     <div class="notice notice-error"><p><strong><?php esc_html_e( 'Last error:', 'aiready-llms-txt-generator' ); ?></strong> <?php echo esc_html( $last_err ); ?></p></div>
   <?php endif; ?>
@@ -303,6 +297,12 @@
         </div>
         <p class="description" style="margin-top:8px"><?php esc_html_e( 'Link these in your robots.txt and site footer for maximum AI visibility.', 'aiready-llms-txt-generator' ); ?></p>
       </div>
+
+      <?php
+      // AI Visibility Score (small sidebar widget — v1.4.5)
+      $score = LLMSTXT_Visibility_Score::get();
+      include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
+      ?>
 
       <div class="llmstxt-card">
         <h3><?php esc_html_e( 'Documentation', 'aiready-llms-txt-generator' ); ?></h3>

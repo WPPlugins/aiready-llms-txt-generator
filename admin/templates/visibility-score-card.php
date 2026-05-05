@@ -1,11 +1,13 @@
 <?php
 /**
- * Visibility Score card — spec-konform v1.4.0:
- * Tacho links, Sub-Score-Bars rechts, Top-3 Recommendations unten.
- * Kompakt formatiert (max ~340px hoch), damit Generator-Inhalt direkt darunter sichtbar ist.
+ * Visibility Score — small sidebar widget.
+ *
+ * Renders as one of the sidebar cards (like "Your llms.txt URLs", "Documentation").
+ * Shows: score number, tier pill, top recommendation, link to full report.
+ * No big dial, no sub-score bars — those are in the (future) full report page.
  *
  * @package aiready-llms-txt-generator
- * @since   1.4.0  (compact spec layout 1.4.4)
+ * @since   1.4.5
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -13,7 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 $total       = (int) ( $score['total'] ?? 0 );
 $tier        = $score['tier']  ?? 'critical';
 $color       = $score['color'] ?? '#f87171';
-$subs        = $score['subScores'] ?? [];
 $recs        = $score['recommendations'] ?? [];
 $source      = $score['source'] ?? 'local';
 $computed_at = (int) ( $score['computed_at'] ?? time() );
@@ -25,115 +26,49 @@ $tier_label = [
 	'critical'        => __( 'Critical', 'aiready-llms-txt-generator' ),
 ][ $tier ] ?? '';
 
-$sub_meta = [
-	'schemaOrg'         => [ 'label' => __( 'Schema.org Coverage', 'aiready-llms-txt-generator' ),  'weight' => '30%' ],
-	'llmsTxtHealth'     => [ 'label' => __( 'llms.txt Health', 'aiready-llms-txt-generator' ),     'weight' => '25%' ],
-	'crawlerAccess'     => [ 'label' => __( 'AI Crawler Access', 'aiready-llms-txt-generator' ),   'weight' => '15%' ],
-	'contentQuality'    => [ 'label' => __( 'Content Quality', 'aiready-llms-txt-generator' ),     'weight' => '15%' ],
-	'noindexCompliance' => [ 'label' => __( 'noindex Compliance', 'aiready-llms-txt-generator' ), 'weight' => '15%' ],
-];
-
-$sev_color = [ 'high' => '#f87171', 'medium' => '#f59e0b', 'low' => '#60a5fa' ];
-
-// Tacho-Geometrie: kompakter Halbkreis 140×80, Radius 50
-$radius          = 50;
-$circumference   = pi() * $radius;
-$progress_length = $circumference * ( $total / 100 );
-$dasharray       = sprintf( '%.2f %.2f', $progress_length, $circumference );
-
 $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
+$top_rec     = $recs[0] ?? null;
 ?>
 
-<div class="llmstxt-vscore" data-source="<?php echo esc_attr( $source ); ?>">
-
-	<div class="lvc-head">
-		<h2><?php esc_html_e( 'AI Visibility Score', 'aiready-llms-txt-generator' ); ?></h2>
-		<button type="button" class="button button-link lvc-refresh" id="lvc-refresh-btn" title="<?php esc_attr_e( 'Refresh score', 'aiready-llms-txt-generator' ); ?>">
+<div class="llmstxt-card llmstxt-vscore-sidebar" data-source="<?php echo esc_attr( $source ); ?>">
+	<h3>
+		<?php esc_html_e( 'AI Visibility Score', 'aiready-llms-txt-generator' ); ?>
+		<button type="button" class="lvc-refresh" id="lvc-refresh-btn" title="<?php esc_attr_e( 'Refresh score', 'aiready-llms-txt-generator' ); ?>">
 			<span class="dashicons dashicons-update"></span>
 			<span class="screen-reader-text"><?php esc_html_e( 'Refresh', 'aiready-llms-txt-generator' ); ?></span>
 		</button>
+	</h3>
+
+	<div class="lvc-score-line">
+		<span class="lvc-score-num" style="color:<?php echo esc_attr( $color ); ?>"><?php echo esc_html( $total ); ?></span>
+		<span class="lvc-score-max">/ 100</span>
+		<span class="lvc-tier lvc-tier-<?php echo esc_attr( $tier ); ?>"><?php echo esc_html( $tier_label ); ?></span>
 	</div>
 
-	<div class="lvc-body">
-		<!-- Tacho links -->
-		<div class="lvc-dial">
-			<svg viewBox="0 0 140 80" width="140" height="80" role="img" aria-label="<?php echo esc_attr( sprintf( __( 'Visibility score %d of 100', 'aiready-llms-txt-generator' ), $total ) ); ?>">
-				<defs>
-					<linearGradient id="lvc-grad-<?php echo esc_attr( $tier ); ?>" x1="0%" y1="0%" x2="100%" y2="0%">
-						<stop offset="0%" stop-color="<?php echo esc_attr( $color ); ?>" stop-opacity="0.6"/>
-						<stop offset="100%" stop-color="<?php echo esc_attr( $color ); ?>"/>
-					</linearGradient>
-				</defs>
-				<path d="M 20 70 A 50 50 0 0 1 120 70" fill="none" stroke="#e2e4e8" stroke-width="10" stroke-linecap="round"/>
-				<path d="M 20 70 A 50 50 0 0 1 120 70"
-					fill="none"
-					stroke="url(#lvc-grad-<?php echo esc_attr( $tier ); ?>)"
-					stroke-width="10"
-					stroke-linecap="round"
-					stroke-dasharray="<?php echo esc_attr( $dasharray ); ?>"
-					style="transition: stroke-dasharray 1s ease"/>
-			</svg>
-			<div class="lvc-dial-num"><?php echo esc_html( $total ); ?><span>/100</span></div>
-			<span class="lvc-tier lvc-tier-<?php echo esc_attr( $tier ); ?>"><?php echo esc_html( $tier_label ); ?></span>
+	<?php if ( $top_rec ) :
+		$sev = $top_rec['severity'] ?? 'low';
+		$action = $top_rec['action'] ?? [];
+		?>
+		<div class="lvc-top-rec lvc-rec-<?php echo esc_attr( $sev ); ?>">
+			<p class="lvc-top-rec-title">💡 <?php echo esc_html( $top_rec['title'] ?? '' ); ?></p>
+			<?php if ( ! empty( $action['type'] ) ) :
+				$btn_text = $action['text'] ?? __( 'Fix', 'aiready-llms-txt-generator' );
+				if ( $action['type'] === 'link' ) : ?>
+					<a class="button button-secondary button-small" href="<?php echo esc_url( $action['href'] ?? '#' ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $btn_text ); ?> →</a>
+				<?php elseif ( $action['type'] === 'plugin-action' ) : ?>
+					<button type="button" class="button button-primary button-small lvc-action" data-method="<?php echo esc_attr( $action['method'] ?? '' ); ?>"><?php echo esc_html( $btn_text ); ?></button>
+				<?php elseif ( $action['type'] === 'show-snippet' ) : ?>
+					<button type="button" class="button button-secondary button-small lvc-snippet" data-snippet="<?php echo esc_attr( $action['snippet'] ?? '' ); ?>"><?php echo esc_html( $btn_text ); ?></button>
+				<?php endif;
+			endif; ?>
 		</div>
-
-		<!-- Sub-Scores rechts -->
-		<ul class="lvc-subs">
-			<?php foreach ( $sub_meta as $key => $meta ) :
-				$sub      = $subs[ $key ] ?? [];
-				$score_v  = $sub['score'] ?? null;
-				$is_pro   = $key === 'contentQuality' && $score_v === null;
-				$bar_w    = $score_v === null ? 0 : (int) $score_v;
-				$bar_col  = $score_v === null ? '#cbd2db' : LLMSTXT_Visibility_Score::tier_color( (int) $score_v );
-				?>
-				<li class="lvc-sub<?php echo $is_pro ? ' lvc-sub-pro' : ''; ?>" data-key="<?php echo esc_attr( $key ); ?>">
-					<span class="lvc-sub-label"><?php echo esc_html( $meta['label'] ); ?> <em><?php echo esc_html( $meta['weight'] ); ?></em></span>
-					<span class="lvc-sub-bar-wrap">
-						<span class="lvc-sub-bar" style="width:<?php echo esc_attr( $bar_w ); ?>%; background:<?php echo esc_attr( $bar_col ); ?>"></span>
-					</span>
-					<span class="lvc-sub-num">
-						<?php if ( $is_pro ) : ?>
-							<span class="lvc-pro-badge"><?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?></span>
-						<?php else : ?>
-							<?php echo esc_html( (int) $score_v ); ?>
-						<?php endif; ?>
-					</span>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
-
-	<?php if ( ! empty( $recs ) ) : ?>
-		<ul class="lvc-recs">
-			<?php foreach ( array_slice( $recs, 0, 3 ) as $rec ) :
-				$sev = $rec['severity'] ?? 'low';
-				$action = $rec['action'] ?? [];
-				?>
-				<li class="lvc-rec lvc-rec-<?php echo esc_attr( $sev ); ?>">
-					<span class="lvc-rec-text"><?php echo esc_html( $rec['title'] ?? '' ); ?></span>
-					<?php if ( ! empty( $action['type'] ) ) :
-						$btn_text = $action['text'] ?? __( 'Fix', 'aiready-llms-txt-generator' );
-						if ( $action['type'] === 'link' ) : ?>
-							<a class="button button-secondary" href="<?php echo esc_url( $action['href'] ?? '#' ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $btn_text ); ?> →</a>
-						<?php elseif ( $action['type'] === 'plugin-action' ) : ?>
-							<button type="button" class="button button-primary lvc-action" data-method="<?php echo esc_attr( $action['method'] ?? '' ); ?>"><?php echo esc_html( $btn_text ); ?></button>
-						<?php elseif ( $action['type'] === 'show-snippet' ) : ?>
-							<button type="button" class="button button-secondary lvc-snippet" data-snippet="<?php echo esc_attr( $action['snippet'] ?? '' ); ?>"><?php echo esc_html( $btn_text ); ?></button>
-						<?php endif;
-					endif; ?>
-				</li>
-			<?php endforeach; ?>
-		</ul>
 	<?php endif; ?>
 
-	<div class="lvc-foot">
-		<small>
-			<?php
-			/* translators: %d = minutes */
-			printf( esc_html( _n( 'Updated %d minute ago', 'Updated %d minutes ago', $age_minutes, 'aiready-llms-txt-generator' ) ), (int) $age_minutes );
-			?>
-			· <?php echo $source === 'api' ? esc_html__( 'Pro API', 'aiready-llms-txt-generator' ) : esc_html__( 'local check', 'aiready-llms-txt-generator' ); ?>
-			· <a href="https://llmstxtgenerator.de/wissen/ai-visibility-score/" target="_blank" rel="noopener"><?php esc_html_e( 'How is this calculated?', 'aiready-llms-txt-generator' ); ?></a>
-		</small>
-	</div>
+	<p class="lvc-foot">
+		<?php
+		/* translators: %d = minutes since last update */
+		printf( esc_html( _n( 'Updated %d minute ago', 'Updated %d minutes ago', $age_minutes, 'aiready-llms-txt-generator' ) ), (int) $age_minutes );
+		?>
+		· <a href="https://llmstxtgenerator.de/wissen/ai-visibility-score/" target="_blank" rel="noopener"><?php esc_html_e( 'Learn more', 'aiready-llms-txt-generator' ); ?></a>
+	</p>
 </div>
