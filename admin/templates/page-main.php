@@ -15,13 +15,6 @@
     </div>
     <div>
       <h1 class="llmstxt-header__title">LLMs.txt Generator</h1>
-
-	<?php
-	// AI Visibility Score Card (v1.4.0)
-	$score = LLMSTXT_Visibility_Score::get();
-	include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
-	?>
-
       <p class="llmstxt-header__sub"><?php esc_html_e( 'Make your site visible to ChatGPT, Claude & Perplexity', 'aiready-llms-txt-generator' ); ?></p>
     </div>
     <?php if ( $mode === 'pro' && empty( $last_err ) ) : ?>
@@ -30,6 +23,12 @@
       <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="llmstxt-badge llmstxt-badge--free"><?php esc_html_e( 'Free → Upgrade to Pro', 'aiready-llms-txt-generator' ); ?></a>
     <?php endif; ?>
   </div>
+
+  <?php
+  // AI Visibility Score Card (v1.4.0 - separate section, not inside header)
+  $score = LLMSTXT_Visibility_Score::get();
+  include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
+  ?>
 
   <?php if ( $last_err ) : ?>
     <div class="notice notice-error"><p><strong><?php esc_html_e( 'Last error:', 'aiready-llms-txt-generator' ); ?></strong> <?php echo esc_html( $last_err ); ?></p></div>

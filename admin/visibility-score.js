@@ -21,7 +21,7 @@
 
 			$.post( ajaxUrl, {
 				action:  'llmstxt_refresh_score',
-				_nonce:  nonce,
+				nonce:   nonce,
 			} )
 				.done( function ( resp ) {
 					if ( resp && resp.success && resp.data && resp.data.html ) {
@@ -50,7 +50,7 @@
 
 			$.post( ajaxUrl, {
 				action: 'llmstxt_generate',
-				_nonce: nonce,
+				nonce:  nonce,
 			} )
 				.done( function ( resp ) {
 					if ( resp && resp.success ) {

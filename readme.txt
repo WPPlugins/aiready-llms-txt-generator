@@ -4,11 +4,11 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Generate and publish llms.txt for AI assistants like ChatGPT, Claude and Perplexity. Free standalone mode; Pro API mode (Solo, Business, Agency) adds WooCommerce drill-down.
+Auto-generate llms.txt for ChatGPT, Claude & Perplexity. Free local mode; Pro tiers (Solo/Business/Agency) add WooCommerce drill-down.
 
 == Description ==
 
@@ -154,6 +154,10 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 5. Tier-Vergleich in der Sidebar — Solo, Business und Agency mit Preisen und URL-Limits / Tier comparison in the sidebar — Solo, Business and Agency with prices and URL limits
 
 == Changelog ==
+
+= 1.4.2 =
+* **Layout fix**: AI Visibility Score card was rendered inside the page header flex container, which pushed file status, generator form and llms.txt sections below the visible area. The card is now a standalone section between header and main layout — all existing plugin features (llms.txt status, generator, Pro key, WooCommerce integration) are visible again.
+* **AJAX fix**: Re-generate / Generate-now buttons in the Visibility Score recommendations returned "Network error". The button JS sent the security nonce under the wrong parameter name (_nonce instead of nonce), causing WordPress to reject the request with 403. Aligned the Visibility Score JS and the refresh-score handler with the plugin nonce convention.
 
 = 1.4.1 =
 * **Hotfix**: Fixed PHP fatal error on the AI Visibility Score card. The template called a helper function before its conditional declaration, causing a critical-error notice on first render. The helper now uses the existing static class method.

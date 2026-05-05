@@ -208,7 +208,7 @@ class LLMSTXT_Admin {
      * @since 1.4.0
      */
     public static function ajax_refresh_score(): void {
-        check_ajax_referer( 'llmstxt_nonce', '_nonce' );
+        check_ajax_referer( 'llmstxt_nonce', 'nonce' );
         if ( ! current_user_can( 'manage_options' ) ) {
             wp_send_json_error( [ 'message' => __( 'Permission denied.', 'aiready-llms-txt-generator' ) ], 403 );
         }
