@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,10 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 5. Tier-Vergleich in der Sidebar — Solo, Business und Agency mit Preisen und URL-Limits / Tier comparison in the sidebar — Solo, Business and Agency with prices and URL limits
 
 == Changelog ==
+
+= 1.4.4 =
+* **Spec-conform layout**: Visibility Score card now matches the original spec — half-circle dial on the left, five sub-score bars on the right, and the top three recommendations as one-line items below. Card height kept compact (around 320px) so the file status, generator form, llms.txt and llms-full.txt sections stay visible above the fold without scrolling.
+* Removed the v1.4.3 "Show details" toggle — full content is shown immediately, in a smaller and tighter format. Sub-score bars are 6px high, recommendation rows are single-line with truncation.
 
 = 1.4.3 =
 * **UX rebuild**: AI Visibility Score card now opens in a compact single-row view (score, tier, recommendation count, refresh, "Show details"). The full sub-scores and recommendations only appear after the user clicks "Show details". This puts the file status, generator form, llms.txt and llms-full.txt sections back at the top of the screen where users expect them.

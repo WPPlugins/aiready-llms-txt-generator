@@ -1,6 +1,6 @@
 /**
- * Visibility Score interactions: refresh, expand/collapse, snippet modal, plugin-action buttons.
- * @since 1.4.0 (compact toggle introduced 1.4.3)
+ * Visibility Score interactions: refresh, snippet modal, plugin-action buttons.
+ * @since 1.4.0 (cleaned up 1.4.4 — no more toggle, card always shows full content)
  */
 ( function ( $ ) {
 	'use strict';
@@ -11,15 +11,6 @@
 
 		const ajaxUrl = ( window.llmstxtAdmin && window.llmstxtAdmin.ajaxUrl ) || ajaxurl;
 		const nonce   = ( window.llmstxtAdmin && window.llmstxtAdmin.nonce )   || '';
-
-		// Expand / collapse toggle
-		$card.on( 'click', '.lvc-toggle', function ( e ) {
-			e.preventDefault();
-			const $c = $( this ).closest( '.llmstxt-vscore' );
-			const expanded = $c.attr( 'data-expanded' ) === '1';
-			$c.attr( 'data-expanded', expanded ? '0' : '1' );
-			$( this ).attr( 'aria-expanded', expanded ? 'false' : 'true' );
-		} );
 
 		// Refresh button
 		$card.on( 'click', '#lvc-refresh-btn', function ( e ) {
@@ -68,7 +59,7 @@
 				} );
 		} );
 
-		// Snippet modal for robots.txt
+		// Snippet modal
 		$card.on( 'click', '.lvc-snippet', function ( e ) {
 			e.preventDefault();
 			showSnippetModal( $( this ).data( 'snippet' ) || '' );
