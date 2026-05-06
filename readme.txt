@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -147,13 +147,16 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Screenshots ==
 
-1. Plugin-Dashboard mit Pro-Tier-Erkennung (DE) — Dateistatus, Jetzt-generieren-Button, aktiver Tier (Pro Solo / Business / Agency) mit URL-Limit / Plugin dashboard with Pro tier detection (EN)
-2. Vorschau der generierten llms.txt-Datei mit Markdown-Struktur / Preview of the generated llms.txt file with Markdown structure
-3. Pro-Modus — Lizenzschlüssel eingeben, Tier wird automatisch erkannt (Solo / Business / Agency) / Pro mode — enter licence key, tier is auto-detected
-4. WooCommerce-Produktbereich im generierten Output — Preise, Lagerstatus und Beschreibungen automatisch einbezogen / WooCommerce product section in generated output
-5. Tier-Vergleich in der Sidebar — Solo, Business und Agency mit Preisen und URL-Limits / Tier comparison in the sidebar — Solo, Business and Agency with prices and URL limits
+1. Plugin-Dashboard mit Pro Business Active — Dateistatus, Jetzt-generieren-Button, Modus-Wahl Free/Pro, Tier-Erkennung mit aktiven Features in der Sidebar / Plugin dashboard with Pro Business active — file status, generate-now button, Free/Pro mode selection, tier detection with active features in the sidebar
+2. Einstellungen — einzubeziehende Inhalte (Seiten, Posts, WooCommerce-Produkte), benutzerdefinierte Markdown-Sektionen, Auto-Regenerate, Webhook-Secret und URL-Exclusions mit Wildcard-Support / Settings — included content (pages, posts, WooCommerce products), custom Markdown sections, auto-regenerate, webhook secret, and URL exclusions with wildcard support
+3. AI Visibility Score (NEU in 1.4.0) — Lighthouse-artiger Score 0–100 mit Sub-Scores für Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality und noindex Compliance plus Top-Recommendations / AI Visibility Score (NEW in 1.4.0) — Lighthouse-style 0–100 score with sub-scores for Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality and noindex Compliance plus top recommendations
 
 == Changelog ==
+
+= 1.4.8 =
+* Updated screenshots to reflect v1.4.7+ UI: Pro Business active dashboard, settings panel with custom sections and URL exclusions, and the new AI Visibility Score introduced in 1.4.0.
+* Removed outdated WooCommerce-section and tier-comparison screenshots — both are now covered by the main dashboard view.
+* Removed orphaned screenshot-5 reference that had no corresponding image file.
 
 = 1.4.7 =
 * Layout fix: AI Visibility Score card moved to END of main column (after generator settings) — llms.txt generator is the primary feature, score is supplementary.
