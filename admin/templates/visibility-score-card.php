@@ -11,6 +11,9 @@
  * Total card height ~380–420px so file status, generator form and llms.txt URL list
  * remain visible in the same viewport.
  *
+ * v1.5.0: Sub-score bars are now clickable — they jump to the detail page
+ * with ?focus=... so the user lands on the right drilldown section.
+ *
  * @package aiready-llms-txt-generator
  * @since   1.4.6
  */
@@ -40,6 +43,9 @@ $sub_meta = [
 	'noindexCompliance' => [ 'label' => __( 'noindex Compliance', 'aiready-llms-txt-generator' ), 'weight' => '15%' ],
 ];
 
+// Detail-page base URL for clickable sub-bars (v1.5.0)
+$detail_base = admin_url( 'admin.php?page=aiready-llms-txt-generator-score' );
+
 // SVG half-circle: viewBox 180×100, radius 70, center at (90, 85)
 $radius          = 70;
 $circumference   = pi() * $radius;
@@ -54,6 +60,9 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 	<div class="lvc-head">
 		<h2><?php esc_html_e( 'AI Visibility Score', 'aiready-llms-txt-generator' ); ?></h2>
 		<span class="lvc-tier lvc-tier-<?php echo esc_attr( $tier ); ?>"><?php echo esc_html( $tier_label ); ?></span>
+		<a href="<?php echo esc_url( $detail_base ); ?>" class="lvc-detail-link" title="<?php esc_attr_e( 'Open detail page', 'aiready-llms-txt-generator' ); ?>">
+			<?php esc_html_e( 'Details →', 'aiready-llms-txt-generator' ); ?>
+		</a>
 		<button type="button" class="lvc-refresh" id="lvc-refresh-btn" title="<?php esc_attr_e( 'Refresh score', 'aiready-llms-txt-generator' ); ?>">
 			<span class="dashicons dashicons-update"></span>
 			<span class="screen-reader-text"><?php esc_html_e( 'Refresh', 'aiready-llms-txt-generator' ); ?></span>
@@ -82,7 +91,7 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 			<div class="lvc-dial-num"><?php echo esc_html( $total ); ?><span>/100</span></div>
 		</div>
 
-		<!-- Sub-score bars right -->
+		<!-- Sub-score bars right (clickable since v1.5.0) -->
 		<ul class="lvc-subs">
 			<?php foreach ( $sub_meta as $key => $meta ) :
 				$sub      = $subs[ $key ] ?? [];
@@ -90,20 +99,26 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 				$is_pro   = $key === 'contentQuality' && $score_v === null;
 				$bar_w    = $score_v === null ? 0 : (int) $score_v;
 				$bar_col  = $score_v === null ? '#cbd2db' : LLMSTXT_Visibility_Score::tier_color( (int) $score_v );
+				$href     = esc_url( $detail_base . '&focus=' . $key );
 				?>
 				<li class="lvc-sub<?php echo $is_pro ? ' lvc-sub-pro' : ''; ?>" data-key="<?php echo esc_attr( $key ); ?>">
-					<span class="lvc-sub-label"><?php echo esc_html( $meta['label'] ); ?></span>
-					<span class="lvc-sub-weight"><?php echo esc_html( $meta['weight'] ); ?></span>
-					<span class="lvc-sub-bar-wrap">
-						<span class="lvc-sub-bar" style="width:<?php echo esc_attr( $bar_w ); ?>%; background:<?php echo esc_attr( $bar_col ); ?>"></span>
-					</span>
-					<span class="lvc-sub-num">
-						<?php if ( $is_pro ) : ?>
-							<span class="lvc-pro-badge"><?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?></span>
-						<?php else : ?>
-							<?php echo esc_html( (int) $score_v ); ?>
-						<?php endif; ?>
-					</span>
+					<a class="lvc-sub-link" href="<?php echo $href; ?>" title="<?php
+						/* translators: %s = sub-score label */
+						echo esc_attr( sprintf( __( 'View %s details →', 'aiready-llms-txt-generator' ), $meta['label'] ) );
+					?>">
+						<span class="lvc-sub-label"><?php echo esc_html( $meta['label'] ); ?></span>
+						<span class="lvc-sub-weight"><?php echo esc_html( $meta['weight'] ); ?></span>
+						<span class="lvc-sub-bar-wrap">
+							<span class="lvc-sub-bar" style="width:<?php echo esc_attr( $bar_w ); ?>%; background:<?php echo esc_attr( $bar_col ); ?>"></span>
+						</span>
+						<span class="lvc-sub-num">
+							<?php if ( $is_pro ) : ?>
+								<span class="lvc-pro-badge"><?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?></span>
+							<?php else : ?>
+								<?php echo esc_html( (int) $score_v ); ?>
+							<?php endif; ?>
+						</span>
+					</a>
 				</li>
 			<?php endforeach; ?>
 		</ul>
@@ -141,6 +156,6 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 		printf( esc_html( _n( 'Updated %d minute ago', 'Updated %d minutes ago', $age_minutes, 'aiready-llms-txt-generator' ) ), (int) $age_minutes );
 		?>
 		· <?php echo $source === 'api' ? esc_html__( 'Pro API', 'aiready-llms-txt-generator' ) : esc_html__( 'local check', 'aiready-llms-txt-generator' ); ?>
-		· <a href="https://llmstxtgenerator.de/wissen/ai-visibility-score/" target="_blank" rel="noopener"><?php esc_html_e( 'How is this calculated?', 'aiready-llms-txt-generator' ); ?></a>
+		· <a href="<?php echo esc_url( $detail_base ); ?>"><?php esc_html_e( 'Open detail page →', 'aiready-llms-txt-generator' ); ?></a>
 	</div>
 </div>

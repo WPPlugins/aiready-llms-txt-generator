@@ -3,10 +3,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.1.0\n"
+"Project-Id-Version: LLMs.txt Generator 1.5.0\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
-"POT-Creation-Date: 2026-03-06T00:00:00+01:00\n"
-"PO-Revision-Date: 2026-03-06T00:00:00+01:00\n"
+"POT-Creation-Date: 2026-05-06T08:00:00+02:00\n"
+"PO-Revision-Date: 2026-05-06T08:00:00+02:00\n"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -16,6 +16,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Manual\n"
 "X-Domain: aiready-llms-txt-generator\n"
+
+# ─── Original strings (1.0–1.4.x) ─────────────────────────────────────────────
 
 msgid "LLMs.txt Generator"
 msgstr "LLMs.txt Generator"
@@ -254,3 +256,423 @@ msgstr "❌ Ungültiger Schlüssel"
 
 msgid "Please enter a key first."
 msgstr "Bitte zuerst einen Schlüssel eingeben."
+
+# 1.3.0 — tier labels & sidebar
+msgid "Pro Solo"
+msgstr "Pro Solo"
+
+msgid "Pro Business"
+msgstr "Pro Business"
+
+msgid "Agency"
+msgstr "Agency"
+
+msgid "URL limit"
+msgstr "URL-Limit"
+
+msgid "Saving…"
+msgstr "Wird gespeichert…"
+
+# 1.4.0 — Visibility Score (main card strings already in v1.4.x)
+msgid "AI Visibility Score"
+msgstr "KI-Sichtbarkeitsscore"
+
+msgid "Excellent AI visibility"
+msgstr "Hervorragende KI-Sichtbarkeit"
+
+msgid "Good — quick wins available"
+msgstr "Gut — schnelle Verbesserungen möglich"
+
+msgid "Needs attention"
+msgstr "Verbesserungen empfohlen"
+
+msgid "Critical issues"
+msgstr "Kritische Probleme"
+
+msgid "Schema.org Coverage"
+msgstr "Schema.org-Abdeckung"
+
+msgid "llms.txt Health"
+msgstr "llms.txt-Gesundheit"
+
+msgid "AI Crawler Access"
+msgstr "KI-Crawler-Zugang"
+
+msgid "Content Quality"
+msgstr "Content-Qualität"
+
+msgid "noindex Compliance"
+msgstr "noindex-Compliance"
+
+msgid "Top recommendations"
+msgstr "Top-Empfehlungen"
+
+msgid "How is this calculated?"
+msgstr "Wie wird das berechnet?"
+
+msgid "Refresh score"
+msgstr "Score aktualisieren"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "local check"
+msgstr "lokale Prüfung"
+
+msgid "Pro API"
+msgstr "Pro-API"
+
+msgid "Visibility score %d of 100"
+msgstr "Sichtbarkeitsscore %d von 100"
+
+msgid "Updated %d minute ago"
+msgid_plural "Updated %d minutes ago"
+msgstr[0] "Vor %d Minute aktualisiert"
+msgstr[1] "Vor %d Minuten aktualisiert"
+
+msgid "Re-generate now"
+msgstr "Jetzt neu generieren"
+
+msgid "Generate now"
+msgstr "Jetzt generieren"
+
+msgid "Read guide"
+msgstr "Anleitung lesen"
+
+msgid "Show snippet"
+msgstr "Snippet anzeigen"
+
+msgid "Permission denied."
+msgstr "Zugriff verweigert."
+
+# ─── 1.5.0 — Score Detail Page ────────────────────────────────────────────────
+
+# Sub-menu / page title
+msgid "AI Visibility Score (Detail)"
+msgstr "KI-Sichtbarkeitsscore (Detail)"
+
+msgid "Open detail page"
+msgstr "Detailseite öffnen"
+
+msgid "Open detail page →"
+msgstr "Detailseite öffnen →"
+
+msgid "Details →"
+msgstr "Details →"
+
+msgid "View %s details →"
+msgstr "%s-Details ansehen →"
+
+msgid "LLMs.txt Settings"
+msgstr "LLMs.txt-Einstellungen"
+
+# Header buttons
+msgid "Export JSON"
+msgstr "Export als JSON"
+
+msgid "Export CSV (ZIP)"
+msgstr "Export als CSV (ZIP)"
+
+msgid "Re-Crawl now"
+msgstr "Jetzt erneut crawlen"
+
+msgid "Re-Crawl (Pro)"
+msgstr "Re-Crawl (Pro)"
+
+msgid "Re-Crawl is a Pro feature"
+msgstr "Re-Crawl ist ein Pro-Feature"
+
+msgid "Re-Crawl is a Pro feature."
+msgstr "Re-Crawl ist ein Pro-Feature."
+
+msgid "Available in %d min"
+msgstr "Verfügbar in %d Min."
+
+msgid "Available in %s min"
+msgstr "Verfügbar in %s Min."
+
+msgid "Re-crawling…"
+msgstr "Crawle erneut…"
+
+msgid "Cooldown active. Please wait before re-crawling again."
+msgstr "Cooldown aktiv. Bitte warten Sie, bevor Sie erneut crawlen."
+
+msgid "Copied!"
+msgstr "Kopiert!"
+
+msgid "Preparing export…"
+msgstr "Export wird vorbereitet…"
+
+msgid "PHP ZipArchive extension is not available. Please use JSON export instead."
+msgstr "PHP-ZipArchive-Erweiterung ist nicht verfügbar. Bitte nutzen Sie stattdessen den JSON-Export."
+
+msgid "Could not create ZIP archive."
+msgstr "ZIP-Archiv konnte nicht erstellt werden."
+
+# Schema.org section
+msgid "WooCommerce is not active. We checked the homepage for any JSON-LD instead."
+msgstr "WooCommerce ist nicht aktiv. Wir haben stattdessen die Startseite auf JSON-LD geprüft."
+
+msgid "No published products found in WooCommerce."
+msgstr "Keine veröffentlichten WooCommerce-Produkte gefunden."
+
+msgid "%1$d of %2$d sampled products have valid Product schema with @type and price."
+msgstr "%1$d von %2$d geprüften Produkten haben ein gültiges Product-Schema mit @type und price."
+
+msgid "Product"
+msgstr "Produkt"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Edit →"
+msgstr "Bearbeiten →"
+
+msgid "Add Schema.org Product markup to %d product."
+msgid_plural "Add Schema.org Product markup to %d products."
+msgstr[0] "Schema.org-Product-Markup zu %d Produkt hinzufügen."
+msgstr[1] "Schema.org-Product-Markup zu %d Produkten hinzufügen."
+
+msgid "Read guide →"
+msgstr "Anleitung lesen →"
+
+# llms.txt section
+msgid "File exists"
+msgstr "Datei vorhanden"
+
+msgid "/llms.txt is reachable on the site root."
+msgstr "/llms.txt ist im Site-Root erreichbar."
+
+msgid "Has title"
+msgstr "Hat Titel"
+
+msgid "The file starts with a level-1 heading (#)."
+msgstr "Die Datei beginnt mit einer Überschrift Level 1 (#)."
+
+msgid "Has sections"
+msgstr "Hat Abschnitte"
+
+msgid "Contains structured ## sections (Pages, Documentation, Products)."
+msgstr "Enthält strukturierte ##-Abschnitte (Pages, Documentation, Products)."
+
+msgid "Has enough entries"
+msgstr "Genügend Einträge"
+
+msgid "At least 5 link entries are listed."
+msgstr "Mindestens 5 Link-Einträge sind aufgeführt."
+
+msgid "Fresh"
+msgstr "Aktuell"
+
+msgid "Last-Modified header indicates the file is younger than 7 days."
+msgstr "Last-Modified-Header zeigt, dass die Datei jünger als 7 Tage ist."
+
+msgid "Has llms-full.txt"
+msgstr "Hat llms-full.txt"
+
+msgid "Extended version /llms-full.txt is also present."
+msgstr "Erweiterte Version /llms-full.txt ist ebenfalls vorhanden."
+
+msgid "No /llms.txt found on the site root. Generate one to start ranking with AI assistants."
+msgstr "Keine /llms.txt im Site-Root gefunden. Generieren Sie eine, um bei KI-Assistenten zu erscheinen."
+
+msgid "/llms.txt is live with %1$d link entries."
+msgstr "/llms.txt ist aktiv mit %1$d Link-Einträgen."
+
+msgid "Last updated %d day ago."
+msgid_plural "Last updated %d days ago."
+msgstr[0] "Vor %d Tag aktualisiert."
+msgstr[1] "Vor %d Tagen aktualisiert."
+
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d Tag"
+msgstr[1] "%d Tage"
+
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d Eintrag"
+msgstr[1] "%d Einträge"
+
+msgid "Generate your llms.txt now to get AI-discoverable."
+msgstr "Generieren Sie jetzt Ihre llms.txt, um für KI auffindbar zu werden."
+
+msgid "Re-generate to refresh the file with your latest content."
+msgstr "Neu generieren, um die Datei mit dem aktuellen Inhalt zu aktualisieren."
+
+# Crawler section
+msgid "%1$d of %2$d known AI crawlers are allowed in your robots.txt."
+msgstr "%1$d von %2$d bekannten KI-Crawlern sind in Ihrer robots.txt zugelassen."
+
+msgid "Bonus: explicit Allow: /llms.txt detected (+10)."
+msgstr "Bonus: explizites Allow: /llms.txt erkannt (+10)."
+
+msgid "Crawler"
+msgstr "Crawler"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Notes"
+msgstr "Hinweise"
+
+msgid "Allowed"
+msgstr "Erlaubt"
+
+msgid "Blocked"
+msgstr "Blockiert"
+
+msgid "No Disallow rule for this bot."
+msgstr "Keine Disallow-Regel für diesen Bot."
+
+msgid "robots.txt has Disallow: / for this User-agent."
+msgstr "robots.txt enthält Disallow: / für diesen User-agent."
+
+msgid "Add this to your robots.txt to fix the issues above:"
+msgstr "Fügen Sie dies zu Ihrer robots.txt hinzu, um die obigen Probleme zu beheben:"
+
+msgid "Copy snippet"
+msgstr "Snippet kopieren"
+
+# Content Quality section
+msgid "Upgrade to Pro to see Content Quality details"
+msgstr "Auf Pro upgraden, um Content-Qualitäts-Details zu sehen"
+
+msgid "Pro mode crawls 10–50 sample pages and scores titles, meta descriptions, H1 tags, alt-tag coverage and Open Graph tags per page."
+msgstr "Pro-Modus crawlt 10–50 Stichproben-Seiten und bewertet Titel, Meta-Description, H1-Tags, Alt-Tag-Abdeckung und Open-Graph-Tags pro Seite."
+
+msgid "See Pro plans →"
+msgstr "Pro-Pläne ansehen →"
+
+msgid "Content Quality details are temporarily unavailable. The Pro API did not return per-page data on the last crawl. Use the Re-Crawl button at the top of the page to try again."
+msgstr "Content-Qualitäts-Details sind aktuell nicht verfügbar. Die Pro-API hat beim letzten Crawl keine Per-Page-Daten geliefert. Nutzen Sie den Re-Crawl-Button oben auf der Seite, um es erneut zu versuchen."
+
+msgid "Crawled %1$d of %2$d sample pages."
+msgstr "%1$d von %2$d Stichproben-Seiten gecrawlt."
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Meta"
+msgstr "Meta"
+
+msgid "H1"
+msgstr "H1"
+
+msgid "Alt-Tags"
+msgstr "Alt-Tags"
+
+msgid "OG-Tags"
+msgstr "OG-Tags"
+
+msgid "Title is too short (below 30 chars)"
+msgstr "Titel ist zu kurz (unter 30 Zeichen)"
+
+msgid "Title is too long (above 60 chars)"
+msgstr "Titel ist zu lang (über 60 Zeichen)"
+
+msgid "Meta description is too short (below 120 chars)"
+msgstr "Meta-Description ist zu kurz (unter 120 Zeichen)"
+
+msgid "Meta description is too long (above 160 chars)"
+msgstr "Meta-Description ist zu lang (über 160 Zeichen)"
+
+msgid "short"
+msgstr "kurz"
+
+msgid "long"
+msgstr "lang"
+
+msgid "No images on this page"
+msgstr "Keine Bilder auf dieser Seite"
+
+msgid "Number of H1 tags found"
+msgstr "Anzahl der gefundenen H1-Tags"
+
+# noindex section
+msgid "No noindex pages detected. Nothing to clean up."
+msgstr "Keine noindex-Seiten gefunden. Nichts zu bereinigen."
+
+msgid "Found %1$d page(s) flagged noindex by an SEO plugin or by WooCommerce. %2$d of those still appear in your llms.txt."
+msgstr "%1$d Seite(n) als noindex markiert (durch SEO-Plugin oder WooCommerce). %2$d davon erscheinen aktuell in Ihrer llms.txt."
+
+msgid "noindex Source"
+msgstr "noindex-Quelle"
+
+msgid "In llms.txt?"
+msgstr "In llms.txt?"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Re-generate now removes any newly noindexed pages from llms.txt."
+msgstr "Erneutes Generieren entfernt neu auf noindex gesetzte Seiten aus der llms.txt."
+
+# History section
+msgid "Score History"
+msgstr "Score-Verlauf"
+
+msgid "last %d days"
+msgstr "letzte %d Tage"
+
+msgid "Upgrade to Pro to track score history"
+msgstr "Auf Pro upgraden, um den Score-Verlauf zu verfolgen"
+
+msgid "Pro displays a 30-day sparkline of your visibility score so you can monitor improvements over time. Snapshots are recorded automatically — no manual action needed."
+msgstr "Pro zeigt eine 30-Tage-Sparkline Ihres Sichtbarkeitsscores, sodass Sie Verbesserungen über die Zeit verfolgen können. Snapshots werden automatisch erfasst — keine manuelle Aktion nötig."
+
+msgid "Not enough history yet. Snapshots are recorded automatically every time your score is computed (every 6 hours). Come back tomorrow to see the trend."
+msgstr "Noch nicht genügend Historie. Snapshots werden automatisch bei jeder Score-Berechnung (alle 6 Stunden) erfasst. Schauen Sie morgen wieder vorbei, um den Trend zu sehen."
+
+msgid "Score history over the last 30 days"
+msgstr "Score-Verlauf der letzten 30 Tage"
+
+msgid "Latest: %d"
+msgstr "Aktuell: %d"
+
+msgid "%s vs 7 days ago"
+msgstr "%s vs. vor 7 Tagen"
+
+# Recommendations (some new)
+msgid "AI assistants need Schema.org Product markup with price to recommend your products."
+msgstr "KI-Assistenten benötigen Schema.org-Product-Markup mit Preis, um Ihre Produkte zu empfehlen."
+
+msgid "A fresh llms.txt helps AI crawlers index your latest content."
+msgstr "Eine aktuelle llms.txt hilft KI-Crawlern, Ihren neuesten Inhalt zu indexieren."
+
+msgid "Re-generate your llms.txt — last update %d days ago"
+msgstr "llms.txt neu generieren — letzte Aktualisierung vor %d Tagen"
+
+msgid "Generate your llms.txt now"
+msgstr "llms.txt jetzt generieren"
+
+msgid "Allow %d AI crawler in robots.txt"
+msgid_plural "Allow %d AI crawlers in robots.txt"
+msgstr[0] "%d KI-Crawler in robots.txt zulassen"
+msgstr[1] "%d KI-Crawler in robots.txt zulassen"
+
+msgid "Currently blocked: "
+msgstr "Aktuell blockiert: "
+
+msgid "%d noindex page still appears in llms.txt"
+msgid_plural "%d noindex pages still appear in llms.txt"
+msgstr[0] "%d noindex-Seite erscheint noch in der llms.txt"
+msgstr[1] "%d noindex-Seiten erscheinen noch in der llms.txt"
+
+msgid "Pages flagged noindex should be excluded from llms.txt to avoid mixed signals."
+msgstr "Als noindex markierte Seiten sollten aus der llms.txt ausgeschlossen werden, um keine widersprüchlichen Signale zu senden."
+
+msgid "Pro mode crawls 10 sample pages and scores titles, meta, H1 and OG-tags."
+msgstr "Pro-Modus crawlt 10 Stichproben-Seiten und bewertet Titel, Meta, H1 und OG-Tags."
+
+msgid "See Pro plans"
+msgstr "Pro-Pläne ansehen"
+
+msgid "Fix"
+msgstr "Beheben"

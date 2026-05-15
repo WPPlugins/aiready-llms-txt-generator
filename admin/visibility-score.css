@@ -1,4 +1,4 @@
-/**
+﻿/**
  * AI Visibility Score — main card (spec-conform).
  * Dial left, sub-score bars right, top-3 recommendations below.
  * @since 1.4.6
@@ -97,13 +97,26 @@
 	gap: 6px;
 }
 .lvc-sub {
+	min-height: 20px;
+}
+.lvc-sub-link {
 	display: grid;
 	grid-template-columns: minmax(140px, 1.4fr) 32px 1.6fr 32px;
 	gap: 10px;
 	align-items: center;
 	font-size: 0.85rem;
 	min-height: 20px;
+	text-decoration: none;
+	color: inherit;
+	padding: 4px 6px;
+	margin: -4px -6px;
+	border-radius: 4px;
+	transition: background 0.15s ease;
 }
+.lvc-sub-link:hover { background: #f6f7f7; color: inherit; }
+.lvc-sub-link:hover .lvc-sub-label { color: #2271b1; }
+.lvc-sub-link:hover .lvc-sub-bar { filter: brightness(1.1); }
+.lvc-sub-link:focus { outline: 2px solid #60a5fa; outline-offset: 1px; }
 .lvc-sub-label { color: #1d2327; font-weight: 500; }
 .lvc-sub-weight { color: #8c8f94; font-size: 0.75rem; text-align: right; }
 .lvc-sub-bar-wrap { background: #f0f0f1; border-radius: 4px; height: 7px; overflow: hidden; }
@@ -170,6 +183,11 @@
 }
 .lvc-foot a { color: #2271b1; text-decoration: none; }
 .lvc-foot a:hover { text-decoration: underline; }
+
+/* v1.5.0: detail-page link in header */
+.lvc-detail-link { margin-left: auto; margin-right: 8px; font-size: 0.8rem; color: #2271b1; text-decoration: none; font-weight: 500; }
+.lvc-detail-link:hover { color: #135e96; text-decoration: underline; }
+.lvc-head .lvc-refresh { margin-left: 0; }
 
 /* Snippet modal */
 .lvc-snippet-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 100000; padding: 20px; }

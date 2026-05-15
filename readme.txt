@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.4.8
+Stable tag: 1.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +57,7 @@ The plugin auto-detects which tier your licence key belongs to and displays the 
 
 Get your Pro key at [llmstxtgenerator.de/pro/](https://llmstxtgenerator.de/pro/)
 
-= AI Visibility Score (NEW in 1.4.0) =
+= AI Visibility Score (overview card, since 1.4.0) =
 
 * **Lighthouse-style 0-100 score** with 5 weighted sub-scores
 * **Schema.org Coverage** (30%) — checks Product schema on WooCommerce products
@@ -66,6 +66,20 @@ Get your Pro key at [llmstxtgenerator.de/pro/](https://llmstxtgenerator.de/pro/)
 * **Content Quality** (15%, Pro) — title length, meta-description, H1, alt-tags, OG-tags
 * **noindex Compliance** (15%) — Yoast/RankMath/AIOSEO noindex pages excluded from llms.txt
 * **Smart Recommendations** — top 3 actionable fixes with one-click buttons
+
+= AI Visibility Score Detail Page (NEW in 1.5.0) =
+
+A dedicated drill-down page accessible via **LLMs.txt → AI Visibility Score**:
+
+* **Schema.org drill-down** — table of every sampled product with @type / price / offers status, plus direct edit links for products with missing markup
+* **llms.txt diagnostic grid** — every health check (exists, hasTitle, hasSections, hasEnoughPages, fresh, hasFullVersion) with raw values and tooltip explanations
+* **Crawler matrix** — six AI bots (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, CCBot) with allow/block status, plus an auto-generated robots.txt snippet for the blocked ones, with one-click copy
+* **Content Quality breakdown (Pro)** — 10/25/50 sample pages (Solo / Business / Agency) × 5 checks each (title length, meta description, H1, alt-tag ratio, Open-Graph tags) — every cell shows the precise value, not just pass/fail
+* **noindex conflicts** — every page flagged noindex by Yoast / Rank Math / AIOSEO / SEOPress / WooCommerce, with source badge and a flag whether the page still appears in your llms.txt
+* **30-day score history (Pro)** — SVG sparkline of your visibility score with daily snapshots, 7-day delta, and tier-coloured data points
+* **Export** — JSON dump of the full audit, or a ZIP archive containing five separate CSVs (one per sub-score) for sharing with clients, agencies, or your reporting pipeline
+* **Re-Crawl now (Pro)** — force a fresh Pro-API crawl with a 30-minute cooldown
+* **Clickable sub-score bars** on the main page jump directly to the matching drill-down section
 
 = What is llms.txt? =
 
@@ -83,11 +97,11 @@ In free mode, no data leaves your server. In Pro mode, only your public website 
 
 In **free mode**, this plugin operates entirely on your own server. No data is sent to any external service.
 
-In **Pro mode**, this plugin connects to the llmstxtgenerator.de API to generate an AI-optimised llms.txt file for your site.
+In **Pro mode**, this plugin connects to the llmstxtgenerator.de API to generate an AI-optimised llms.txt file for your site, and (since 1.5.0) to fetch detailed Content Quality data for the AI Visibility Score detail page.
 
-* **What the service does:** Crawls your public website and generates a structured llms.txt output with product drill-down, intent routing, and comparison tables.
+* **What the service does:** Crawls your public website and generates a structured llms.txt output with product drill-down, intent routing, and comparison tables. For the score detail page, it crawls 10–50 sample pages (depending on your tier) to score titles, meta-descriptions, H1, alt-tags and OG-tags per page.
 * **What data is sent:** Your public website URL and your Pro licence key. No personal data of your visitors is transmitted.
-* **When data is sent:** Only when you click "Generate Now" in Pro mode or when auto-regeneration is triggered by a content update (if enabled).
+* **When data is sent:** Only when you click "Generate Now" or "Re-Crawl now" in Pro mode, or when auto-regeneration is triggered by a content update (if enabled).
 * **Service provider:** llmstxtgenerator.de, operated by André Hülsmann, Steinstr. 13, D-37242 Bad Sooden-Allendorf, Germany.
 * **Terms of service:** https://llmstxtgenerator.de/agb/
 * **Privacy policy:** https://llmstxtgenerator.de/datenschutz/
@@ -119,6 +133,10 @@ Yes — it works with any WordPress site and includes pages and blog posts. WooC
 
 `llms.txt` is a concise summary optimised for most AI assistants. `llms-full.txt` contains extended descriptions and is intended for AI crawlers that fetch additional context. Both files are generated and served automatically.
 
+= How does the AI Visibility Score detail page work? =
+
+The detail page (added in 1.5.0) is a separate sub-menu under LLMs.txt. The main settings page keeps the score as a compact card; the detail page lets you drill down into each sub-score individually — every product, every check, every blocked crawler is visible with the underlying value, not just a percentage. Re-Crawl on demand (Pro), export the audit as JSON or as a ZIP of five CSVs, and watch the 30-day history sparkline build up automatically (snapshots are recorded with every score computation, every 6 hours).
+
 = Which Pro tier do I need? =
 
 It depends on your site size:
@@ -149,9 +167,28 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 1. Plugin-Dashboard mit Pro Business Active — Dateistatus, Jetzt-generieren-Button, Modus-Wahl Free/Pro, Tier-Erkennung mit aktiven Features in der Sidebar / Plugin dashboard with Pro Business active — file status, generate-now button, Free/Pro mode selection, tier detection with active features in the sidebar
 2. Einstellungen — einzubeziehende Inhalte (Seiten, Posts, WooCommerce-Produkte), benutzerdefinierte Markdown-Sektionen, Auto-Regenerate, Webhook-Secret und URL-Exclusions mit Wildcard-Support / Settings — included content (pages, posts, WooCommerce products), custom Markdown sections, auto-regenerate, webhook secret, and URL exclusions with wildcard support
-3. AI Visibility Score (NEU in 1.4.0) — Lighthouse-artiger Score 0–100 mit Sub-Scores für Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality und noindex Compliance plus Top-Recommendations / AI Visibility Score (NEW in 1.4.0) — Lighthouse-style 0–100 score with sub-scores for Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality and noindex Compliance plus top recommendations
+3. AI Visibility Score Übersichtskarte — Lighthouse-artiger Halbkreis-Dial 0–100 mit fünf klickbaren Sub-Score-Bars (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality Pro, noindex Compliance) und den Top-3-Empfehlungen / AI Visibility Score overview card — Lighthouse-style half-circle dial 0–100 with five clickable sub-score bars (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality Pro, noindex Compliance) and the top three recommendations
+4. AI Visibility Score Detail-Seite (NEU in 1.5.0) — Header mit größerem Dial, Tier-Label und Action-Buttons (Export JSON, Export CSV als ZIP, Re-Crawl Pro), darunter alle fünf Drilldown-Sektionen mit Tabellen, Check-Grids und Snippet-Box / AI Visibility Score detail page (NEW in 1.5.0) — header with larger dial, tier label and action buttons (Export JSON, Export CSV ZIP, Re-Crawl Pro), followed by all five drilldown sections with tables, check grids and snippet box
+5. Schema.org-Drilldown — Produkttabelle mit @type / price / offers Status pro Produkt und Edit-Buttons für unvollständige Markups, plus AI-Crawler-Access-Sektion mit Bot-Liste und automatisch generiertem robots.txt-Snippet zum Kopieren / Schema.org drilldown — product table with @type / price / offers status per product and edit buttons for incomplete markups, plus AI Crawler Access section with bot list and auto-generated robots.txt snippet for copying
+6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.5.0 =
+* **NEW: AI Visibility Score detail page** — dedicated sub-menu under LLMs.txt → AI Visibility Score with full drill-down for every sub-score
+* **NEW: Schema.org product table** — every sampled product listed with @type / price / offers status and direct WordPress edit links for products with missing markup
+* **NEW: llms.txt diagnostic grid** — six health checks visualised individually (exists, hasTitle, hasSections, hasEnoughPages, fresh, hasFullVersion) with tooltip explanations
+* **NEW: Crawler matrix with snippet generator** — six AI bots listed with allow/block status; for blocked bots, a copy-paste-ready robots.txt snippet is generated automatically
+* **NEW: Content Quality breakdown (Pro)** — 10/25/50 sample pages by tier (Solo/Business/Agency) × 5 per-page checks (title length, meta description, H1, alt-tag ratio, Open-Graph tags); each cell shows the actual value, not just pass/fail
+* **NEW: noindex conflicts table** — every noindex-flagged page (Yoast, Rank Math, AIOSEO, SEOPress, WooCommerce) listed with source badge and a flag whether it currently appears in llms.txt
+* **NEW: 30-day score history sparkline (Pro)** — SVG chart with daily snapshots, tier-coloured data points, and delta vs. 7 days ago
+* **NEW: Export JSON / Export CSV (ZIP)** — full audit downloadable as a single JSON file or as a ZIP archive containing five separate CSVs, one per sub-score
+* **NEW: Re-Crawl now button (Pro)** — force a fresh Pro-API crawl with a 30-minute cooldown to prevent abuse
+* **NEW: Clickable sub-score bars on the main card** — jump from the overview directly to the matching drilldown section via auto-scroll and focus highlight
+* Improved: Score history is now recorded automatically for all users (Free and Pro). Free users do not see the chart but their data is preserved if they upgrade later.
+* Improved: Detail-page cache TTL is shorter than the main card (15 min vs. 6 h) so debugging remains responsive.
+* Internal: New backend API endpoint `visibility-score-details.php` for Pro Content Quality crawls.
+* Internal: 25+ new translation strings added to `de_DE.po` (full DE coverage of detail page).
 
 = 1.4.8 =
 * Updated screenshots to reflect v1.4.7+ UI: Pro Business active dashboard, settings panel with custom sections and URL exclusions, and the new AI Visibility Score introduced in 1.4.0.
@@ -252,6 +289,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Major feature release: AI Visibility Score detail page with drill-down for every sub-score, 30-day score history (Pro), JSON/CSV-ZIP export, and Re-Crawl button (Pro). No breaking changes.
 
 = 1.3.0 =
 Three Pro tiers (Solo €4.90, Business €9.90, Agency €19.90/mo) with tier-aware admin UI. Existing Pro/Agency keys continue to work — no action required for current users.

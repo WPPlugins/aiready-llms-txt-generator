@@ -6,13 +6,16 @@ class LLMSTXT_Admin {
     public static function init(): void {
         add_action( 'admin_menu',            [ __CLASS__, 'add_menu' ] );
         add_action( 'admin_init',            [ __CLASS__, 'register_settings' ] );
+        add_action( 'admin_init',            [ __CLASS__, 'handle_export' ] );
         add_action( 'admin_enqueue_scripts', [ __CLASS__, 'enqueue' ] );
-        add_action( 'wp_ajax_llmstxt_generate',       [ __CLASS__, 'ajax_generate' ] );
-        add_action( 'wp_ajax_llmstxt_verify_key',     [ __CLASS__, 'ajax_verify_key' ] );
-        add_action( 'wp_ajax_llmstxt_preview',        [ __CLASS__, 'ajax_preview' ] );
-        add_action( 'wp_ajax_llmstxt_dismiss_notice', [ __CLASS__, 'ajax_dismiss_notice' ] );
-        add_action( 'wp_ajax_llmstxt_save_key',       [ __CLASS__, 'ajax_save_key' ] );
-        add_action( 'wp_ajax_llmstxt_refresh_score',  [ __CLASS__, 'ajax_refresh_score' ] );
+        add_action( 'wp_ajax_llmstxt_generate',           [ __CLASS__, 'ajax_generate' ] );
+        add_action( 'wp_ajax_llmstxt_verify_key',         [ __CLASS__, 'ajax_verify_key' ] );
+        add_action( 'wp_ajax_llmstxt_preview',            [ __CLASS__, 'ajax_preview' ] );
+        add_action( 'wp_ajax_llmstxt_dismiss_notice',     [ __CLASS__, 'ajax_dismiss_notice' ] );
+        add_action( 'wp_ajax_llmstxt_save_key',           [ __CLASS__, 'ajax_save_key' ] );
+        add_action( 'wp_ajax_llmstxt_refresh_score',      [ __CLASS__, 'ajax_refresh_score' ] );
+        add_action( 'wp_ajax_llmstxt_refresh_score_details', [ __CLASS__, 'ajax_refresh_score_details' ] );
+        add_action( 'wp_ajax_llmstxt_force_recrawl',      [ __CLASS__, 'ajax_force_recrawl' ] );
         add_filter( 'plugin_action_links_' . plugin_basename( LLMSTXT_FILE ), [ __CLASS__, 'plugin_links' ] );
         add_action( 'admin_notices', [ __CLASS__, 'maybe_show_notice' ] );
     }
@@ -26,6 +29,15 @@ class LLMSTXT_Admin {
             [ __CLASS__, 'render_page' ],
             'dashicons-media-text',
             80
+        );
+        // Sub-menu: AI Visibility Score detail page (NEW in 1.5.0)
+        add_submenu_page(
+            'aiready-llms-txt-generator',
+            __( 'AI Visibility Score', 'aiready-llms-txt-generator' ),
+            __( 'AI Visibility Score', 'aiready-llms-txt-generator' ),
+            'manage_options',
+            'aiready-llms-txt-generator-score',
+            [ __CLASS__, 'render_score_page' ]
         );
     }
 
@@ -68,6 +80,24 @@ class LLMSTXT_Admin {
         wp_enqueue_style( 'llmstxt-vscore', LLMSTXT_URL . 'admin/visibility-score.css', [ 'llmstxt-admin' ], LLMSTXT_VERSION );
         wp_enqueue_script( 'llmstxt-admin', LLMSTXT_URL . 'admin/admin.js', [ 'jquery' ], LLMSTXT_VERSION, true );
         wp_enqueue_script( 'llmstxt-vscore', LLMSTXT_URL . 'admin/visibility-score.js', [ 'jquery', 'llmstxt-admin' ], LLMSTXT_VERSION, true );
+
+        // Score detail page assets (NEW in 1.5.0) — load only on the detail page
+        if ( str_contains( $hook, 'aiready-llms-txt-generator-score' ) ) {
+            wp_enqueue_style(
+                'llmstxt-score-detail',
+                LLMSTXT_URL . 'admin/score-detail.css',
+                [ 'llmstxt-admin', 'llmstxt-vscore' ],
+                LLMSTXT_VERSION
+            );
+            wp_enqueue_script(
+                'llmstxt-score-detail',
+                LLMSTXT_URL . 'admin/score-detail.js',
+                [ 'jquery', 'llmstxt-admin' ],
+                LLMSTXT_VERSION,
+                true
+            );
+        }
+
         wp_localize_script( 'llmstxt-admin', 'llmstxtAdmin', [
             'nonce'   => wp_create_nonce( 'llmstxt_nonce' ),
             'ajaxUrl' => admin_url( 'admin-ajax.php' ),
@@ -92,6 +122,12 @@ class LLMSTXT_Admin {
                 'tierAgency'     => __( 'Agency',              'aiready-llms-txt-generator' ),
                 'urlLimit'       => __( 'URL limit',           'aiready-llms-txt-generator' ),
                 'saving'         => __( 'Saving…',             'aiready-llms-txt-generator' ),
+                // v1.5.0 detail-page strings
+                'recrawling'     => __( 'Re-crawling…',        'aiready-llms-txt-generator' ),
+                'recrawlReady'   => __( 'Re-Crawl now',        'aiready-llms-txt-generator' ),
+                'cooldownLeft'   => __( 'Available in %s min', 'aiready-llms-txt-generator' ),
+                'copied'         => __( 'Copied!',             'aiready-llms-txt-generator' ),
+                'exporting'      => __( 'Preparing export…',   'aiready-llms-txt-generator' ),
             ],
         ] );
     }
@@ -103,6 +139,28 @@ class LLMSTXT_Admin {
         $mode      = $opts['mode'] ?? 'free';
         $site_url  = home_url( '/llms.txt' );
         include LLMSTXT_DIR . 'admin/templates/page-main.php';
+    }
+
+    /**
+     * Render the AI Visibility Score detail page (NEW in 1.5.0).
+     */
+    public static function render_score_page(): void {
+        $opts    = get_option( 'llmstxt_settings', [] );
+        $mode    = $opts['mode'] ?? 'free';
+        $details = LLMSTXT_Visibility_Score::get_details();
+        $history = LLMSTXT_Visibility_Score::get_history();
+        $recrawl = LLMSTXT_Visibility_Score::can_recrawl();
+        $focus   = sanitize_key( $_GET['focus'] ?? '' );
+        $main_page_url  = admin_url( 'admin.php?page=aiready-llms-txt-generator' );
+        $export_json_url = wp_nonce_url(
+            admin_url( 'admin.php?page=aiready-llms-txt-generator-score&action=export&format=json' ),
+            'llmstxt_score_export'
+        );
+        $export_csv_url = wp_nonce_url(
+            admin_url( 'admin.php?page=aiready-llms-txt-generator-score&action=export&format=csv' ),
+            'llmstxt_score_export'
+        );
+        include LLMSTXT_DIR . 'admin/templates/score-detail-page.php';
     }
 
     public static function ajax_generate(): void {
@@ -217,5 +275,230 @@ class LLMSTXT_Admin {
         include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
         $html = ob_get_clean();
         wp_send_json_success( [ 'html' => $html, 'score' => $score ] );
+    }
+
+    /**
+     * AJAX: Refresh score detail page (force recompute, return JSON).
+     *
+     * @since 1.5.0
+     */
+    public static function ajax_refresh_score_details(): void {
+        check_ajax_referer( 'llmstxt_nonce', 'nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied.', 'aiready-llms-txt-generator' ) ], 403 );
+        }
+        $details = LLMSTXT_Visibility_Score::get_details( true );
+        wp_send_json_success( $details );
+    }
+
+    /**
+     * AJAX: Force re-crawl (Pro only, with 30 min cooldown).
+     *
+     * @since 1.5.0
+     */
+    public static function ajax_force_recrawl(): void {
+        check_ajax_referer( 'llmstxt_nonce', 'nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied.', 'aiready-llms-txt-generator' ) ], 403 );
+        }
+        $opts = get_option( 'llmstxt_settings', [] );
+        if ( ( $opts['mode'] ?? 'free' ) !== 'pro' || empty( $opts['pro_key'] ) ) {
+            wp_send_json_error( [ 'message' => __( 'Re-Crawl is a Pro feature.', 'aiready-llms-txt-generator' ) ], 403 );
+        }
+        $status = LLMSTXT_Visibility_Score::can_recrawl();
+        if ( ! $status['can_recrawl'] ) {
+            wp_send_json_error( [
+                'message'           => __( 'Cooldown active. Please wait before re-crawling again.', 'aiready-llms-txt-generator' ),
+                'seconds_remaining' => $status['seconds_remaining'],
+            ], 429 );
+        }
+        LLMSTXT_Visibility_Score::record_recrawl();
+        $details = LLMSTXT_Visibility_Score::get_details( true );
+        wp_send_json_success( $details );
+    }
+
+    /**
+     * Handle export downloads (JSON or ZIP-of-CSVs).
+     * Hooked to admin_init so we can stream the response before any output.
+     *
+     * @since 1.5.0
+     */
+    public static function handle_export(): void {
+        if ( empty( $_GET['page'] ) || $_GET['page'] !== 'aiready-llms-txt-generator-score' ) return;
+        if ( empty( $_GET['action'] ) || $_GET['action'] !== 'export' ) return;
+        if ( ! current_user_can( 'manage_options' ) ) wp_die( 'Forbidden', 'Forbidden', [ 'response' => 403 ] );
+        check_admin_referer( 'llmstxt_score_export' );
+
+        // Clean output buffers + remove default WP headers (text/html etc.)
+        // WP-Admin's admin.php may have already set Content-Type: text/html.
+        while ( ob_get_level() > 0 ) {
+            ob_end_clean();
+        }
+        if ( ! headers_sent() ) {
+            header_remove();
+            header( 'X-Frame-Options: SAMEORIGIN' );
+            header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+            status_header( 200 );
+        }
+
+        $format  = sanitize_key( $_GET['format'] ?? 'json' );
+        $details = LLMSTXT_Visibility_Score::get_details();
+        $stamp   = current_time( 'Y-m-d_His' );
+
+        if ( 'csv' === $format ) {
+            self::stream_csv_zip( $details, $stamp );
+        } else {
+            self::stream_json( $details, $stamp );
+        }
+        exit;
+    }
+
+    /**
+     * Stream a JSON file with full details payload.
+     *
+     * @since 1.5.0
+     */
+    private static function stream_json( array $details, string $stamp ): void {
+        $filename = "visibility-score_{$stamp}.json";
+        header( 'Content-Type: application/json; charset=UTF-8' );
+        header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+        header( 'Cache-Control: no-store, no-cache, must-revalidate' );
+        echo wp_json_encode( $details, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+    }
+
+    /**
+     * Stream a ZIP archive containing 5 separate CSVs (one per sub-score)
+     * plus a top-level summary.csv.
+     *
+     * @since 1.5.0
+     */
+    private static function stream_csv_zip( array $details, string $stamp ): void {
+        if ( ! class_exists( 'ZipArchive' ) ) {
+            wp_die(
+                esc_html__( 'PHP ZipArchive extension is not available. Please use JSON export instead.', 'aiready-llms-txt-generator' ),
+                'ZipArchive missing',
+                [ 'response' => 500 ]
+            );
+        }
+
+        $tmp_zip = wp_tempnam( "vscore_{$stamp}.zip" );
+        $zip     = new ZipArchive();
+        if ( $zip->open( $tmp_zip, ZipArchive::CREATE | ZipArchive::OVERWRITE ) !== true ) {
+            wp_die( esc_html__( 'Could not create ZIP archive.', 'aiready-llms-txt-generator' ), '', [ 'response' => 500 ] );
+        }
+
+        // 1. summary.csv
+        $sub_scores = $details['subScores'] ?? [];
+        $rows       = [ [ 'sub_score', 'score', 'weight_percent', 'note' ] ];
+        $weights    = [
+            'schemaOrg'         => 30,
+            'llmsTxtHealth'     => 25,
+            'crawlerAccess'     => 15,
+            'contentQuality'    => 15,
+            'noindexCompliance' => 15,
+        ];
+        foreach ( $weights as $k => $w ) {
+            $score = $sub_scores[ $k ]['score'] ?? null;
+            $note  = $sub_scores[ $k ]['note']  ?? '';
+            $rows[] = [ $k, $score === null ? 'n/a' : (string) $score, (string) $w, $note ];
+        }
+        $rows[] = [];
+        $rows[] = [ 'total', (string) ( $details['total'] ?? 0 ), '100', $details['tier'] ?? '' ];
+        $zip->addFromString( 'summary.csv', self::array_to_csv( $rows ) );
+
+        $det = $details['details'] ?? [];
+
+        // 2. schema-org.csv
+        $rows = [ [ 'product_id', 'name', 'permalink', 'has_type', 'has_price', 'has_offers', 'is_complete' ] ];
+        foreach ( (array) ( $det['schemaOrg'] ?? [] ) as $r ) {
+            $rows[] = [
+                (string) ( $r['id']       ?? '' ),
+                (string) ( $r['name']     ?? '' ),
+                (string) ( $r['permalink']?? '' ),
+                ( ! empty( $r['has_type'] ) )    ? '1' : '0',
+                ( ! empty( $r['has_price'] ) )   ? '1' : '0',
+                ( ! empty( $r['has_offers'] ) )  ? '1' : '0',
+                ( ! empty( $r['is_complete'] ) ) ? '1' : '0',
+            ];
+        }
+        $zip->addFromString( 'schema-org.csv', self::array_to_csv( $rows ) );
+
+        // 3. llms-txt.csv
+        $llms = $det['llmsTxtHealth'] ?? [];
+        $rows = [ [ 'check', 'value' ] ];
+        foreach ( [ 'exists', 'hasTitle', 'hasSections', 'hasEnoughPages', 'pageCount', 'fresh', 'ageDays', 'hasFullVersion' ] as $check ) {
+            $val = $llms[ $check ] ?? null;
+            if ( is_bool( $val ) ) $val = $val ? '1' : '0';
+            $rows[] = [ $check, (string) ( $val ?? '' ) ];
+        }
+        $zip->addFromString( 'llms-txt.csv', self::array_to_csv( $rows ) );
+
+        // 4. crawler-access.csv
+        $cr   = $det['crawlerAccess'] ?? [];
+        $rows = [ [ 'bot', 'allowed' ] ];
+        foreach ( (array) ( $cr['bots'] ?? [] ) as $bot => $allowed ) {
+            $rows[] = [ $bot, $allowed ? '1' : '0' ];
+        }
+        $rows[] = [];
+        $rows[] = [ 'has_llms_allow', ! empty( $cr['hasLlmsAllow'] ) ? '1' : '0' ];
+        $zip->addFromString( 'crawler-access.csv', self::array_to_csv( $rows ) );
+
+        // 5. content-quality.csv (Pro)
+        $cq   = $det['contentQuality'] ?? null;
+        $rows = [ [ 'page', 'title_length', 'meta_length', 'has_h1', 'alt_tags_ratio', 'has_og_tags' ] ];
+        if ( is_array( $cq ) && ! empty( $cq['pages'] ) ) {
+            foreach ( $cq['pages'] as $p ) {
+                $rows[] = [
+                    (string) ( $p['url']            ?? '' ),
+                    (string) ( $p['title_length']   ?? '' ),
+                    (string) ( $p['meta_length']    ?? '' ),
+                    ( ! empty( $p['has_h1'] ) )      ? '1' : '0',
+                    (string) ( $p['alt_tags_ratio'] ?? '' ),
+                    ( ! empty( $p['has_og_tags'] ) ) ? '1' : '0',
+                ];
+            }
+        } else {
+            $rows[] = [ 'Content Quality is a Pro feature — no data available.', '', '', '', '', '' ];
+        }
+        $zip->addFromString( 'content-quality.csv', self::array_to_csv( $rows ) );
+
+        // 6. noindex-compliance.csv
+        $rows = [ [ 'page_id', 'name', 'permalink', 'source', 'in_llms_txt' ] ];
+        foreach ( (array) ( $det['noindexCompliance'] ?? [] ) as $r ) {
+            $rows[] = [
+                (string) ( $r['id']        ?? '' ),
+                (string) ( $r['name']      ?? '' ),
+                (string) ( $r['permalink'] ?? '' ),
+                (string) ( $r['source']    ?? '' ),
+                ( ! empty( $r['in_llms_txt'] ) ) ? '1' : '0',
+            ];
+        }
+        $zip->addFromString( 'noindex-compliance.csv', self::array_to_csv( $rows ) );
+
+        $zip->close();
+
+        $filename = "visibility-score_{$stamp}.zip";
+        header( 'Content-Type: application/zip' );
+        header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+        header( 'Content-Length: ' . filesize( $tmp_zip ) );
+        header( 'Cache-Control: no-store, no-cache, must-revalidate' );
+        readfile( $tmp_zip );
+        @unlink( $tmp_zip );
+    }
+
+    /**
+     * Convert a 2D array to CSV string (RFC 4180).
+     *
+     * @since 1.5.0
+     */
+    private static function array_to_csv( array $rows ): string {
+        $fh = fopen( 'php://temp', 'r+' );
+        foreach ( $rows as $row ) {
+            fputcsv( $fh, $row, ',', '"', '\\' );
+        }
+        rewind( $fh );
+        $csv = stream_get_contents( $fh );
+        fclose( $fh );
+        return (string) $csv;
     }
 }

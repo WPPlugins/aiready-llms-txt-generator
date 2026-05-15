@@ -13,8 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class LLMSTXT_Visibility_Score {
 
-	const CACHE_KEY = 'llmstxt_visibility_score';
-	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
+	const CACHE_KEY         = 'llmstxt_visibility_score';
+	const CACHE_TTL         = 6 * HOUR_IN_SECONDS;
+	const DETAILS_CACHE_KEY = 'llmstxt_visibility_score_details';
+	const DETAILS_CACHE_TTL = 15 * MINUTE_IN_SECONDS;
+	const HISTORY_KEY       = 'llmstxt_score_history';
+	const HISTORY_MAX_DAYS  = 30;
+	const RECRAWL_KEY       = 'llmstxt_last_recrawl';
+	const RECRAWL_COOLDOWN  = 30 * MINUTE_IN_SECONDS;
 
 	/**
 	 * Get cached score or compute fresh.
@@ -48,6 +54,7 @@ class LLMSTXT_Visibility_Score {
 				$api_result['computed_at'] = time();
 				$api_result['source']      = 'api';
 				update_option( self::CACHE_KEY, $api_result );
+				self::append_snapshot( (int) $api_result['total'], $api_result['tier'] ?? 'critical' );
 				return $api_result;
 			}
 			// Fall through to local on API error.
@@ -59,6 +66,7 @@ class LLMSTXT_Visibility_Score {
 		$result['source']      = 'local';
 		$result['plan']        = $plan;
 		update_option( self::CACHE_KEY, $result );
+		self::append_snapshot( (int) $result['total'], $result['tier'] ?? 'critical' );
 		return $result;
 	}
 
@@ -485,5 +493,359 @@ class LLMSTXT_Visibility_Score {
 			'needs-attention' => '#fb923c',
 			'critical'        => '#f87171',
 		][ self::tier( $score ) ];
+	}
+
+	// ─────────────────────────────────────────────────────────────────────────
+	// v1.5.0 — Detail page methods
+	// ─────────────────────────────────────────────────────────────────────────
+
+	/**
+	 * Get detailed per-item breakdown for the detail page.
+	 * Returns same struct as get() PLUS a 'details' key per sub-score.
+	 *
+	 * @since 1.5.0
+	 */
+	public static function get_details( bool $force_refresh = false ): array {
+		if ( ! $force_refresh ) {
+			$cached = get_option( self::DETAILS_CACHE_KEY );
+			if ( is_array( $cached ) && isset( $cached['computed_at'] )
+				&& ( time() - $cached['computed_at'] ) < self::DETAILS_CACHE_TTL ) {
+				return $cached;
+			}
+		}
+		return self::compute_details();
+	}
+
+	/**
+	 * Compute fresh detail data. Always runs the base score first to ensure
+	 * the aggregate is in sync with the per-item details.
+	 *
+	 * @since 1.5.0
+	 */
+	public static function compute_details(): array {
+		$base = self::compute(); // updates main cache + history snapshot
+
+		$opts = get_option( 'llmstxt_settings', [] );
+		$mode = $opts['mode'] ?? 'free';
+		$key  = $opts['pro_key'] ?? '';
+		$tier = $opts['pro_tier'] ?? 'free';
+
+		$details = [
+			'schemaOrg'         => self::detail_schema_org( $tier ),
+			'llmsTxtHealth'     => self::detail_llms_txt(),
+			'crawlerAccess'     => self::detail_crawler(),
+			'contentQuality'    => null, // filled below for Pro
+			'noindexCompliance' => self::detail_noindex(),
+		];
+
+		if ( $mode === 'pro' && $key ) {
+			$details['contentQuality'] = self::detail_content_quality( $key, $tier );
+		}
+
+		$result = array_merge( $base, [
+			'details'     => $details,
+			'computed_at' => time(),
+		] );
+
+		update_option( self::DETAILS_CACHE_KEY, $result );
+		return $result;
+	}
+
+	/**
+	 * Schema.org details: per-product schema status.
+	 *
+	 * Sample size by tier:
+	 *  - free / solo : 10 products
+	 *  - business    : 25
+	 *  - agency      : 50
+	 *
+	 * @since 1.5.0
+	 * @return array<int, array>
+	 */
+	private static function detail_schema_org( string $tier ): array {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return [];
+		}
+		$limit = self::sample_size_for_tier( $tier );
+
+		$products = wc_get_products( [
+			'limit'  => $limit,
+			'status' => 'publish',
+			'return' => 'ids',
+		] );
+
+		if ( empty( $products ) ) return [];
+
+		$rows = [];
+		foreach ( $products as $pid ) {
+			$pid    = (int) $pid;
+			$plink  = get_permalink( $pid );
+			$name   = get_the_title( $pid );
+			$body   = $plink ? self::fetch( $plink ) : '';
+
+			$has_type   = (bool) preg_match( '/"@type":\s*"Product"/i', $body );
+			$has_price  = (bool) preg_match( '/"price"/i', $body );
+			$has_offers = (bool) preg_match( '/"offers"/i', $body );
+
+			$rows[] = [
+				'id'         => $pid,
+				'name'       => $name,
+				'permalink'  => (string) $plink,
+				'edit_link'  => get_edit_post_link( $pid, 'raw' ),
+				'has_type'   => $has_type,
+				'has_price'  => $has_price,
+				'has_offers' => $has_offers,
+				'is_complete' => $has_type && $has_price && $has_offers,
+			];
+		}
+		return $rows;
+	}
+
+	/**
+	 * llms.txt details: 6 raw checks (re-uses sub_llms_txt_health output).
+	 *
+	 * @since 1.5.0
+	 */
+	private static function detail_llms_txt(): array {
+		$sub    = self::sub_llms_txt_health( home_url() );
+		$checks = $sub['checks'] ?? [];
+		return [
+			'exists'         => (bool) ( $checks['exists']         ?? false ),
+			'hasTitle'       => (bool) ( $checks['hasTitle']       ?? false ),
+			'hasSections'    => (bool) ( $checks['hasSections']    ?? false ),
+			'hasEnoughPages' => (bool) ( $checks['hasEnoughPages'] ?? false ),
+			'pageCount'      => (int)  ( $checks['pageCount']      ?? 0 ),
+			'fresh'          => (bool) ( $checks['fresh']          ?? false ),
+			'ageDays'        => $checks['ageDays'] ?? null,
+			'hasFullVersion' => (bool) ( $checks['hasFullVersion'] ?? false ),
+		];
+	}
+
+	/**
+	 * Crawler details: 6 bots × allow-status + bonus indicator.
+	 *
+	 * @since 1.5.0
+	 */
+	private static function detail_crawler(): array {
+		$sub = self::sub_crawler_access( home_url() );
+		// Re-fetch robots once for the bonus check (sub returned only score+bots).
+		$robots         = self::fetch( rtrim( home_url(), '/' ) . '/robots.txt' );
+		$has_llms_allow = (bool) preg_match( '/Allow:\s*\/llms\.txt/i', $robots );
+
+		$blocked = array_keys( array_filter( $sub['bots'] ?? [], fn( $v ) => ! $v ) );
+
+		// Build snippet for the blocked bots only.
+		$snippet_lines = [];
+		foreach ( $blocked as $bot ) {
+			$snippet_lines[] = "User-agent: $bot";
+			$snippet_lines[] = 'Allow: /';
+			$snippet_lines[] = '';
+		}
+		if ( ! $has_llms_allow ) {
+			$snippet_lines[] = 'User-agent: *';
+			$snippet_lines[] = 'Allow: /llms.txt';
+		}
+
+		return [
+			'bots'           => $sub['bots'] ?? [],
+			'allowedCount'   => $sub['allowedCount'] ?? 0,
+			'totalBots'      => $sub['totalBots']    ?? 6,
+			'hasLlmsAllow'   => $has_llms_allow,
+			'blocked'        => $blocked,
+			'snippet'        => trim( implode( "\n", $snippet_lines ) ),
+		];
+	}
+
+	/**
+	 * Content Quality details (Pro only). Calls API endpoint
+	 * visibility-score-details.php on llmstxtgenerator.de.
+	 *
+	 * @since 1.5.0
+	 * @return array|null  null if API unavailable or non-Pro
+	 */
+	private static function detail_content_quality( string $key, string $tier ): ?array {
+		$response = wp_remote_post( LLMSTXT_API_URL . 'visibility-score-details.php', [
+			'timeout' => 45,
+			'headers' => [ 'Content-Type' => 'application/json' ],
+			'body'    => wp_json_encode( [
+				'url'              => home_url(),
+				'key'              => $key,
+				'mode'             => 'pro',
+				'tier'             => $tier,
+				'sample_size'      => self::sample_size_for_tier( $tier ),
+				'include_details'  => true,
+			] ),
+		] );
+		if ( is_wp_error( $response ) ) return null;
+		if ( wp_remote_retrieve_response_code( $response ) !== 200 ) return null;
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( ! is_array( $body ) ) return null;
+		return $body['details']['contentQuality'] ?? null;
+	}
+
+	/**
+	 * noindex details: list of noindex-flagged pages with SEO-plugin source
+	 * and whether they currently appear in llms.txt.
+	 *
+	 * @since 1.5.0
+	 */
+	private static function detail_noindex(): array {
+		global $wpdb;
+		$llms_content = self::fetch( rtrim( home_url(), '/' ) . '/llms.txt' );
+
+		$plugin_meta = [
+			'_yoast_wpseo_meta-robots-noindex' => 'Yoast SEO',
+			'rank_math_robots'                 => 'Rank Math',
+			'_aioseo_noindex'                  => 'All in One SEO',
+			'_seopress_robots_noindex'         => 'SEOPress',
+		];
+
+		$rows = [];
+		foreach ( $plugin_meta as $key => $source ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$ids = $wpdb->get_col( $wpdb->prepare(
+				"SELECT DISTINCT pm.post_id FROM {$wpdb->postmeta} pm
+				 INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+				 WHERE pm.meta_key = %s
+				 AND pm.meta_value != '' AND pm.meta_value != '0'
+				 AND p.post_status = 'publish'
+				 LIMIT 100",
+				$key
+			) );
+			foreach ( (array) $ids as $id ) {
+				$id   = (int) $id;
+				$link = get_permalink( $id );
+				if ( ! $link ) continue;
+				$rows[] = [
+					'id'          => $id,
+					'name'        => get_the_title( $id ),
+					'permalink'   => $link,
+					'edit_link'   => get_edit_post_link( $id, 'raw' ),
+					'source'      => $source,
+					'in_llms_txt' => $llms_content && stripos( $llms_content, untrailingslashit( $link ) ) !== false,
+				];
+			}
+		}
+
+		// WooCommerce system pages (always excluded by plugin, listed for transparency).
+		$wc_pages = [];
+		if ( class_exists( 'WooCommerce' ) ) {
+			$wc_keys = [
+				'woocommerce_cart_page_id'      => 'WooCommerce Cart',
+				'woocommerce_checkout_page_id'  => 'WooCommerce Checkout',
+				'woocommerce_myaccount_page_id' => 'WooCommerce My Account',
+			];
+			foreach ( $wc_keys as $opt => $label ) {
+				$id = (int) get_option( $opt, 0 );
+				if ( $id <= 0 ) continue;
+				$link = get_permalink( $id );
+				if ( ! $link ) continue;
+				$wc_pages[] = [
+					'id'          => $id,
+					'name'        => $label,
+					'permalink'   => $link,
+					'edit_link'   => get_edit_post_link( $id, 'raw' ),
+					'source'      => 'WC system',
+					'in_llms_txt' => $llms_content && stripos( $llms_content, untrailingslashit( $link ) ) !== false,
+				];
+			}
+		}
+
+		return array_merge( $wc_pages, $rows );
+	}
+
+	/**
+	 * Sample size for Content Quality crawl per tier.
+	 *
+	 * @since 1.5.0
+	 */
+	private static function sample_size_for_tier( string $tier ): int {
+		return match ( $tier ) {
+			'agency'   => 50,
+			'business',
+			'pro'      => 25,
+			default    => 10,
+		};
+	}
+
+	// ─────────────────────────────────────────────────────────────────────────
+	// v1.5.0 — Score history (always tracked, only Pro displays it)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	/**
+	 * Append today's snapshot to score history.
+	 * Stores last 30 days. One entry per day (overwritten if same date).
+	 *
+	 * @since 1.5.0
+	 */
+	public static function append_snapshot( int $total, string $tier ): void {
+		$history = (array) get_option( self::HISTORY_KEY, [] );
+		$today   = current_time( 'Y-m-d' );
+
+		// Remove any entry from today (we overwrite)
+		$history = array_filter( $history, fn( $e ) => ( $e['date'] ?? '' ) !== $today );
+
+		// Append today's snapshot
+		$history[] = [
+			'date'  => $today,
+			'total' => $total,
+			'tier'  => $tier,
+		];
+
+		// Drop entries older than HISTORY_MAX_DAYS
+		$cutoff = strtotime( "-" . self::HISTORY_MAX_DAYS . " days" );
+		$history = array_filter(
+			$history,
+			fn( $e ) => isset( $e['date'] ) && strtotime( $e['date'] ) >= $cutoff
+		);
+
+		// Sort ascending by date
+		usort( $history, fn( $a, $b ) => strcmp( $a['date'] ?? '', $b['date'] ?? '' ) );
+
+		// Re-index for clean JSON output
+		$history = array_values( $history );
+
+		update_option( self::HISTORY_KEY, $history );
+	}
+
+	/**
+	 * Get score history (last 30 days).
+	 *
+	 * @since 1.5.0
+	 * @return array<int, array{date:string,total:int,tier:string}>
+	 */
+	public static function get_history(): array {
+		return (array) get_option( self::HISTORY_KEY, [] );
+	}
+
+	// ─────────────────────────────────────────────────────────────────────────
+	// v1.5.0 — Re-Crawl cooldown helpers (Pro only)
+	// ─────────────────────────────────────────────────────────────────────────
+
+	/**
+	 * Check whether the user can trigger a fresh re-crawl right now.
+	 * Cooldown: 30 minutes between forced re-crawls.
+	 *
+	 * @since 1.5.0
+	 * @return array{can_recrawl:bool, seconds_remaining:int}
+	 */
+	public static function can_recrawl(): array {
+		$last       = (int) get_option( self::RECRAWL_KEY, 0 );
+		$elapsed    = time() - $last;
+		$remaining  = max( 0, self::RECRAWL_COOLDOWN - $elapsed );
+		return [
+			'can_recrawl'       => $remaining === 0,
+			'seconds_remaining' => $remaining,
+		];
+	}
+
+	/**
+	 * Record a forced re-crawl. Caller is responsible for verifying can_recrawl()
+	 * before invoking the actual crawl.
+	 *
+	 * @since 1.5.0
+	 */
+	public static function record_recrawl(): void {
+		update_option( self::RECRAWL_KEY, time() );
 	}
 }
