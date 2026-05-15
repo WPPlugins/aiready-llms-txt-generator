@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,11 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.5.1 =
+* **UX-Fix — AI Visibility Score now top of main column**: Score card moved from bottom of main column (below Settings form) to the very top, directly under the plugin header. The feature was hard to find — users had to scroll past File Status, Settings, Content selection, Custom Sections, Advanced, URL Exclusions and Save Settings before the score appeared. It is now the first thing visible.
+* **Fix — stale "Last error" banner removed**: A red "Last error: ..." notice could persist at the top of the page from stale `llmstxt_last_error` option values left behind by earlier versions, even when the licence was valid and no error had occurred. The option is now cleaned up on every page render and no longer displayed.
+* Internal: `\$last_err` variable kept in template scope for backward compatibility but is now always empty (the plugin never sets the underlying option).
+
 = 1.5.0 =
 * **NEW: AI Visibility Score detail page** — dedicated sub-menu under LLMs.txt → AI Visibility Score with full drill-down for every sub-score
 * **NEW: Schema.org product table** — every sampled product listed with @type / price / offers status and direct WordPress edit links for products with missing markup
@@ -289,6 +294,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+UX cleanup: AI Visibility Score is now the first card on the plugin page (was hidden below settings). Stale "Last error" banner from old installs is removed.
 
 = 1.5.0 =
 Major feature release: AI Visibility Score detail page with drill-down for every sub-score, 30-day score history (Pro), JSON/CSV-ZIP export, and Re-Crawl button (Pro). No breaking changes.

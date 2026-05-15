@@ -133,9 +133,14 @@ class LLMSTXT_Admin {
     }
 
     public static function render_page(): void {
+        // v1.5.1: Cleanup stale 'llmstxt_last_error' option from previous versions.
+        // The plugin never sets this option — but old installs may have it lingering.
+        if ( get_option( 'llmstxt_last_error', null ) !== null ) {
+            delete_option( 'llmstxt_last_error' );
+        }
         $opts      = get_option( 'llmstxt_settings', [] );
         $file_info = get_option( 'llmstxt_file_info', [] );
-        $last_err  = get_option( 'llmstxt_last_error', '' );
+        $last_err  = ''; // Kept for template compat; never populated since v1.5.1
         $mode      = $opts['mode'] ?? 'free';
         $site_url  = home_url( '/llms.txt' );
         include LLMSTXT_DIR . 'admin/templates/page-main.php';

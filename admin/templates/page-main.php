@@ -17,21 +17,24 @@
       <h1 class="llmstxt-header__title">LLMs.txt Generator</h1>
       <p class="llmstxt-header__sub"><?php esc_html_e( 'Make your site visible to ChatGPT, Claude & Perplexity', 'aiready-llms-txt-generator' ); ?></p>
     </div>
-    <?php if ( $mode === 'pro' && empty( $last_err ) ) : ?>
+    <?php if ( $mode === 'pro' ) : ?>
       <span class="llmstxt-badge llmstxt-badge--pro">⚡ <?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?></span>
     <?php else : ?>
       <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="llmstxt-badge llmstxt-badge--free"><?php esc_html_e( 'Free → Upgrade to Pro', 'aiready-llms-txt-generator' ); ?></a>
     <?php endif; ?>
   </div>
 
-  <?php if ( $last_err ) : ?>
-    <div class="notice notice-error"><p><strong><?php esc_html_e( 'Last error:', 'aiready-llms-txt-generator' ); ?></strong> <?php echo esc_html( $last_err ); ?></p></div>
-  <?php endif; ?>
 
   <div class="llmstxt-layout">
 
     <!-- ── Main column ── -->
     <div class="llmstxt-main">
+
+      <?php
+      // AI Visibility Score — primary feature, top of main column (v1.5.1 — moved up for findability)
+      $score = LLMSTXT_Visibility_Score::get();
+      include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
+      ?>
 
       <!-- Status card -->
       <div class="llmstxt-card" id="llmstxt-status-card">
@@ -221,11 +224,6 @@
       </form>
 
 
-      <?php
-      // AI Visibility Score — additional card at end of main column (v1.4.7)
-      $score = LLMSTXT_Visibility_Score::get();
-      include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
-      ?>
     </div>
 
     <!-- ── Sidebar ── -->
