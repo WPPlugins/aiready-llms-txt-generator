@@ -62,7 +62,17 @@ class LLMSTXT_API_Client {
         $body = json_decode( wp_remote_retrieve_body( $response ), true );
 
         if ( $code === 401 ) {
-            return new WP_Error( 'invalid_key', __( 'Invalid or expired Pro key.', 'aiready-llms-txt-generator' ) );
+            // v1.5.2: surface the actual server error message instead of a generic string
+            // so users can see "Missing X-LLMSTXT-Key header" vs "Key not found" vs "Domain not authorized"
+            $server_msg = is_array( $body ) && ! empty( $body['error'] ) ? (string) $body['error'] : '';
+            $msg = $server_msg
+                ? sprintf(
+                    /* translators: %s: server-provided error detail */
+                    __( 'Invalid or expired Pro key (%s). Please re-verify your key in plugin settings.', 'aiready-llms-txt-generator' ),
+                    $server_msg
+                )
+                : __( 'Invalid or expired Pro key. Please re-verify your key in plugin settings.', 'aiready-llms-txt-generator' );
+            return new WP_Error( 'invalid_key', $msg );
         }
         if ( $code === 429 ) {
             return new WP_Error( 'rate_limit', __( 'Rate limit reached. Please try again later.', 'aiready-llms-txt-generator' ) );

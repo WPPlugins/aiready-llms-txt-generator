@@ -49,7 +49,8 @@ class LLMSTXT_Admin {
 
     public static function sanitize_settings( array $input ): array {
         $clean = [];
-        $clean['mode']             = in_array( $input['mode'] ?? '', [ 'free', 'pro' ] ) ? $input['mode'] : 'free';
+        // v1.5.2: strict comparison to defend against PHP 7 loose-comparison quirks (0 == 'free' bug)
+        $clean['mode']             = in_array( $input['mode'] ?? '', [ 'free', 'pro' ], true ) ? $input['mode'] : 'free';
         $clean['pro_key']          = sanitize_text_field( $input['pro_key'] ?? '' );
         $clean['auto_update']      = ! empty( $input['auto_update'] );
         $clean['include_products'] = ! empty( $input['include_products'] );
@@ -63,13 +64,21 @@ class LLMSTXT_Admin {
         $clean['exclude_urls']     = sanitize_textarea_field( $input['exclude_urls'] ?? '' );
         $clean['respect_robots_txt'] = ! empty( $input['respect_robots_txt'] );
 
-        // Preserve verified-tier metadata (set by ajax_save_key, not editable by user)
+        // v1.5.2 CRITICAL BUGFIX: WP 4.7+ calls this sanitize_callback also when update_option()
+        // is invoked directly from ajax_save_key. The previous code read pro_* values from
+        // get_option() (= the OLD DB state BEFORE this update), which wiped the freshly-set
+        // tier metadata and left pro_verified_at empty \u2014 the plugin then sent a stale/empty
+        // pro_key on Generate and the API returned "Pro or Agency licence required".
+        // Fix: accept pro_* from $input first (= the values ajax_save_key just wrote),
+        // fall back to $existing only when $input is missing them (= normal Settings-form save).
         $existing = get_option( 'llmstxt_settings', [] );
-        $clean['pro_plan']        = $existing['pro_plan']        ?? '';
-        $clean['pro_tier']        = $existing['pro_tier']        ?? '';
-        $clean['pro_max_urls']    = (int) ( $existing['pro_max_urls']    ?? 0 );
-        $clean['pro_verified_at'] = $existing['pro_verified_at'] ?? '';
-        $clean['pro_email_mask']  = $existing['pro_email_mask']  ?? '';
+        $clean['pro_plan']        = sanitize_text_field( $input['pro_plan']        ?? $existing['pro_plan']        ?? '' );
+        $clean['pro_tier']        = in_array( $input['pro_tier'] ?? '', [ 'solo', 'pro', 'business', 'agency' ], true )
+                                    ? $input['pro_tier']
+                                    : ( $existing['pro_tier'] ?? '' );
+        $clean['pro_max_urls']    = (int)               ( $input['pro_max_urls']    ?? $existing['pro_max_urls']    ?? 0 );
+        $clean['pro_verified_at'] = sanitize_text_field( $input['pro_verified_at'] ?? $existing['pro_verified_at'] ?? '' );
+        $clean['pro_email_mask']  = sanitize_text_field( $input['pro_email_mask']  ?? $existing['pro_email_mask']  ?? '' );
 
         return $clean;
     }
@@ -246,7 +255,9 @@ class LLMSTXT_Admin {
         if ( ! $key ) wp_send_json_error( 'No key.' );
 
         // Whitelist tier values (defends against injection — the API is source of truth, but never trust raw POST)
-        $tier = in_array( $tier, [ 'solo', 'pro', 'agency' ], true ) ? $tier : 'pro';
+        // v1.5.2: include 'business' — the license API returns 'business' for Pro Business plans,
+        // which was previously silently downgraded to 'pro' causing UI inconsistencies.
+        $tier = in_array( $tier, [ 'solo', 'pro', 'business', 'agency' ], true ) ? $tier : 'pro';
 
         $opts                    = get_option( 'llmstxt_settings', [] );
         $opts['mode']            = 'pro';
