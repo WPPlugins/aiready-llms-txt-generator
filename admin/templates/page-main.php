@@ -30,14 +30,8 @@
     <!-- ── Main column ── -->
     <div class="llmstxt-main">
 
-      <?php
-      // AI Visibility Score — primary feature, top of main column (v1.5.1 — moved up for findability)
-      $score = LLMSTXT_Visibility_Score::get();
-      include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
-      ?>
-
-      <!-- Status card -->
-      <div class="llmstxt-card" id="llmstxt-status-card">
+      <!-- v1.5.3: Generator-Hero card moved to TOP (primary plugin function = llms.txt generation) -->
+      <div class="llmstxt-card llmstxt-card--hero" id="llmstxt-status-card">
         <h2><?php esc_html_e( 'File Status', 'aiready-llms-txt-generator' ); ?></h2>
         <div class="llmstxt-status">
           <?php if ( LLMSTXT_File_Writer::exists() ) : ?>
@@ -81,6 +75,13 @@
           <pre id="llmstxt-preview-content" class="llmstxt-preview"></pre>
         </div>
       </div>
+
+      <?php
+      // v1.5.3: AI Visibility Score now SECONDARY — moved below the generator hero.
+      // The plugin's primary function is llms.txt generation; the score is a complementary insight.
+      $score = LLMSTXT_Visibility_Score::get();
+      include LLMSTXT_DIR . 'admin/templates/visibility-score-card.php';
+      ?>
 
       <!-- Settings form -->
       <form method="post" action="options.php" class="llmstxt-card">
@@ -223,6 +224,19 @@
         <?php submit_button( __( 'Save Settings', 'aiready-llms-txt-generator' ) ); ?>
       </form>
 
+      <!-- v1.5.3: Bottom score-refresh card — so users don't have to scroll back up -->
+      <div class="llmstxt-card llmstxt-card--bottom-refresh">
+        <div class="llmstxt-bottom-refresh">
+          <div>
+            <strong><?php esc_html_e( 'AI Visibility Score', 'aiready-llms-txt-generator' ); ?></strong>
+            <span class="description"><?php esc_html_e( 'Re-check your score after making changes to your site or settings.', 'aiready-llms-txt-generator' ); ?></span>
+          </div>
+          <button type="button" class="button button-primary llmstxt-bottom-refresh__btn" id="llmstxt-bottom-refresh-btn">
+            <span class="dashicons dashicons-update" aria-hidden="true"></span>
+            <span class="llmstxt-bottom-refresh__label"><?php esc_html_e( 'Refresh Score', 'aiready-llms-txt-generator' ); ?></span>
+          </button>
+        </div>
+      </div>
 
     </div>
 
@@ -287,19 +301,28 @@
       </div>
       <?php endif; ?>
 
+      <!-- v1.5.3: URLs with clear file labels + full path no longer truncated -->
       <div class="llmstxt-card">
         <h3><?php esc_html_e( 'Your llms.txt URLs', 'aiready-llms-txt-generator' ); ?></h3>
         <div class="llmstxt-url-list">
           <div class="llmstxt-url-item">
-            <code><?php echo esc_html( home_url( '/llms.txt' ) ); ?></code>
-            <a href="<?php echo esc_url( home_url( '/llms.txt' ) ); ?>" target="_blank" class="button-link"><?php esc_html_e( 'Open', 'aiready-llms-txt-generator' ); ?></a>
+            <div class="llmstxt-url-item__head">
+              <strong class="llmstxt-url-item__label">📄 llms.txt</strong>
+              <a href="<?php echo esc_url( home_url( '/llms.txt' ) ); ?>" target="_blank" class="button button-secondary llmstxt-url-item__btn"><?php esc_html_e( 'Open →', 'aiready-llms-txt-generator' ); ?></a>
+            </div>
+            <p class="llmstxt-url-item__desc"><?php esc_html_e( 'Compact overview for AI crawlers (main pages, products, categories).', 'aiready-llms-txt-generator' ); ?></p>
+            <code class="llmstxt-url-item__path"><?php echo esc_html( home_url( '/llms.txt' ) ); ?></code>
           </div>
           <div class="llmstxt-url-item">
-            <code><?php echo esc_html( home_url( '/llms-full.txt' ) ); ?></code>
-            <a href="<?php echo esc_url( home_url( '/llms-full.txt' ) ); ?>" target="_blank" class="button-link"><?php esc_html_e( 'Open', 'aiready-llms-txt-generator' ); ?></a>
+            <div class="llmstxt-url-item__head">
+              <strong class="llmstxt-url-item__label">📑 llms-full.txt</strong>
+              <a href="<?php echo esc_url( home_url( '/llms-full.txt' ) ); ?>" target="_blank" class="button button-secondary llmstxt-url-item__btn"><?php esc_html_e( 'Open →', 'aiready-llms-txt-generator' ); ?></a>
+            </div>
+            <p class="llmstxt-url-item__desc"><?php esc_html_e( 'Full site listing — every indexed page with title and H1.', 'aiready-llms-txt-generator' ); ?></p>
+            <code class="llmstxt-url-item__path"><?php echo esc_html( home_url( '/llms-full.txt' ) ); ?></code>
           </div>
         </div>
-        <p class="description" style="margin-top:8px"><?php esc_html_e( 'Link these in your robots.txt and site footer for maximum AI visibility.', 'aiready-llms-txt-generator' ); ?></p>
+        <p class="description" style="margin-top:10px"><?php esc_html_e( 'Link these in your robots.txt and site footer for maximum AI visibility.', 'aiready-llms-txt-generator' ); ?></p>
       </div>
 
       <div class="llmstxt-card">

@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,13 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.5.3 =
+* **UX:** Score-refresh button in the AI Visibility Score card header is now a clearly labelled secondary button ("Refresh") instead of a tiny icon — the loading state (spinner + "Refreshing…" label) is much easier to see.
+* **UX:** Added a second score-refresh control at the bottom of the main column, so users can re-check the score after editing settings without scrolling back up.
+* **UX:** The "Your llms.txt URLs" sidebar card now labels each file clearly (📄 llms.txt — compact overview · 📑 llms-full.txt — full page listing) with one-line descriptions, and the full URL path is no longer truncated by an ellipsis cut.
+* **UX:** Generator card (File Status + Generate Now button) moved to the TOP of the main column as a prominent hero card — the plugin's primary purpose is llms.txt generation, so it now leads the UI. The AI Visibility Score card moves below it, complementary rather than dominant. Score-card recommendation list reduced from 3 to 1 with a "see all" link to the detail page, keeping the card itself compact.
+* No backend or API changes — purely UI/UX refinements based on user feedback.
+
 = 1.5.2 =
 * **Critical bugfix:** Generate failed with "Pro or Agency licence required" even after a valid Pro key was successfully verified. Root cause: `sanitize_settings()` was wiping the verified-tier metadata (`pro_tier`, `pro_max_urls`, `pro_verified_at`, `pro_email_mask`) on every `update_option()` call from `ajax_save_key` because it read these fields from the OLD database state (pre-update). The plugin then submitted the stale, empty key on Generate. Fix: accept `pro_*` values from `\` first (the freshly-set ajax values), fall back to `\` only when `\` is missing them (normal Settings-form save without hidden pro_* fields).
 * Tier-whitelist in `ajax_save_key` now includes `business` — the license API returns `business` for Pro Business plans, which was previously silently downgraded to `pro` causing UI label mismatches.
@@ -301,11 +308,28 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Upgrade Notice ==
 
+= 1.5.3 =
+* **UX:** Score-refresh button in the AI Visibility Score card header is now a clearly labelled secondary button ("Refresh") instead of a tiny icon — the loading state (spinner + "Refreshing…" label) is much easier to see.
+* **UX:** Added a second score-refresh control at the bottom of the main column, so users can re-check the score after editing settings without scrolling back up.
+* **UX:** The "Your llms.txt URLs" sidebar card now labels each file clearly (📄 llms.txt — compact overview · 📑 llms-full.txt — full page listing) with one-line descriptions, and the full URL path is no longer truncated by an ellipsis cut.
+* **UX:** Generator card (File Status + Generate Now button) moved to the TOP of the main column as a prominent hero card — the plugin's primary purpose is llms.txt generation, so it now leads the UI. The AI Visibility Score card moves below it, complementary rather than dominant. Score-card recommendation list reduced from 3 to 1 with a "see all" link to the detail page, keeping the card itself compact.
+* No backend or API changes — purely UI/UX refinements based on user feedback.
+
 = 1.5.2 =
 * **Critical bugfix:** Generate failed with "Pro or Agency licence required" even after a valid Pro key was successfully verified. Root cause: `sanitize_settings()` was wiping the verified-tier metadata (`pro_tier`, `pro_max_urls`, `pro_verified_at`, `pro_email_mask`) on every `update_option()` call from `ajax_save_key` because it read these fields from the OLD database state (pre-update). The plugin then submitted the stale, empty key on Generate. Fix: accept `pro_*` values from `\` first (the freshly-set ajax values), fall back to `\` only when `\` is missing them (normal Settings-form save without hidden pro_* fields).
 * Tier-whitelist in `ajax_save_key` now includes `business` — the license API returns `business` for Pro Business plans, which was previously silently downgraded to `pro` causing UI label mismatches.
 * `in_array(..., 'mode')` check now uses strict comparison (third argument `true`) to defend against PHP 7 loose-comparison quirks where `0 == 'free'` could evaluate truthy.
 * API client surfaces the actual server-provided error message on HTTP 401 (e.g., "Key not found", "Missing X-LLMSTXT-Key header") instead of a generic "Invalid key" message, making misconfigurations much faster to diagnose.
+
+= 1.5.3 =
+* **UX:** Score-refresh button in the AI Visibility Score card header is now a clearly labelled secondary button ("Refresh") instead of a tiny icon — the loading state (spinner + "Refreshing…" label) is much easier to see.
+* **UX:** Added a second score-refresh control at the bottom of the main column, so users can re-check the score after editing settings without scrolling back up.
+* **UX:** The "Your llms.txt URLs" sidebar card now labels each file clearly (📄 llms.txt — compact overview · 📑 llms-full.txt — full page listing) with one-line descriptions, and the full URL path is no longer truncated by an ellipsis cut.
+* **UX:** Generator card (File Status + Generate Now button) moved to the TOP of the main column as a prominent hero card — the plugin's primary purpose is llms.txt generation, so it now leads the UI. The AI Visibility Score card moves below it, complementary rather than dominant. Score-card recommendation list reduced from 3 to 1 with a "see all" link to the detail page, keeping the card itself compact.
+* No backend or API changes — purely UI/UX refinements based on user feedback.
+
+= 1.5.3 =
+UX refinements: clearer score-refresh buttons (top + new bottom), labelled URL list with full paths, generator card promoted to a prominent hero at the top. No backend changes — pure UI polish.
 
 = 1.5.2 =
 **Critical bugfix.** If you previously saw "Pro or Agency licence required" when generating with a valid Pro key, upgrade to 1.5.2 and re-verify your key in the plugin settings.

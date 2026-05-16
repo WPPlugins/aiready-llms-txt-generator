@@ -63,9 +63,9 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 		<a href="<?php echo esc_url( $detail_base ); ?>" class="lvc-detail-link" title="<?php esc_attr_e( 'Open detail page', 'aiready-llms-txt-generator' ); ?>">
 			<?php esc_html_e( 'Details →', 'aiready-llms-txt-generator' ); ?>
 		</a>
-		<button type="button" class="lvc-refresh" id="lvc-refresh-btn" title="<?php esc_attr_e( 'Refresh score', 'aiready-llms-txt-generator' ); ?>">
-			<span class="dashicons dashicons-update"></span>
-			<span class="screen-reader-text"><?php esc_html_e( 'Refresh', 'aiready-llms-txt-generator' ); ?></span>
+		<button type="button" class="button button-secondary lvc-refresh" id="lvc-refresh-btn" title="<?php esc_attr_e( 'Refresh score', 'aiready-llms-txt-generator' ); ?>">
+			<span class="dashicons dashicons-update" aria-hidden="true"></span>
+			<span class="lvc-refresh-label"><?php esc_html_e( 'Refresh', 'aiready-llms-txt-generator' ); ?></span>
 		</button>
 	</div>
 
@@ -126,9 +126,9 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 
 	<?php if ( ! empty( $recs ) ) : ?>
 		<div class="lvc-recs">
-			<div class="lvc-recs-head">💡 <?php esc_html_e( 'Top recommendations', 'aiready-llms-txt-generator' ); ?></div>
+			<div class="lvc-recs-head">💡 <?php esc_html_e( 'Most important recommendation', 'aiready-llms-txt-generator' ); ?> <a href="<?php echo esc_url( $detail_base ); ?>" class="lvc-recs-more"><?php esc_html_e( 'see all →', 'aiready-llms-txt-generator' ); ?></a></div>
 			<ul>
-				<?php foreach ( array_slice( $recs, 0, 3 ) as $rec ) :
+				<?php foreach ( array_slice( $recs, 0, 1 ) as $rec ) :
 					$sev    = $rec['severity'] ?? 'low';
 					$action = $rec['action'] ?? [];
 					?>

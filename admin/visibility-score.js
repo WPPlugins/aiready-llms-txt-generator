@@ -12,26 +12,49 @@
 		const ajaxUrl = ( window.llmstxtAdmin && window.llmstxtAdmin.ajaxUrl ) || ajaxurl;
 		const nonce   = ( window.llmstxtAdmin && window.llmstxtAdmin.nonce )   || '';
 
-		// Refresh button
-		$card.on( 'click', '#lvc-refresh-btn', function ( e ) {
-			e.preventDefault();
-			const $btn = $( this );
+		// v1.5.3: Refresh — now a real button with text label, swap label during loading
+		function refreshScore( $btn, $labelEl, loadingText ) {
 			if ( $btn.hasClass( 'is-spinning' ) ) return;
-			$btn.addClass( 'is-spinning' );
+			const originalLabel = $labelEl.length ? $labelEl.text() : '';
+			$btn.addClass( 'is-spinning' ).prop( 'disabled', true );
+			if ( $labelEl.length ) $labelEl.text( loadingText );
 
 			$.post( ajaxUrl, { action: 'llmstxt_refresh_score', nonce: nonce } )
 				.done( function ( resp ) {
 					if ( resp && resp.success && resp.data && resp.data.html ) {
-						$card.replaceWith( resp.data.html );
+						// Replace the entire card (top button is inside the card)
+						$( '.llmstxt-vscore' ).replaceWith( resp.data.html );
+						// Reset bottom button if it exists (it's outside the card)
+						const $bottomBtn = $( '#llmstxt-bottom-refresh-btn' );
+						if ( $bottomBtn.length ) {
+							$bottomBtn.removeClass( 'is-spinning' ).prop( 'disabled', false );
+							$bottomBtn.find( '.llmstxt-bottom-refresh__label' ).text( originalLabel || 'Refresh Score' );
+						}
 					} else {
 						alert( ( resp && resp.data && resp.data.message ) || 'Refresh failed' );
-						$btn.removeClass( 'is-spinning' );
+						$btn.removeClass( 'is-spinning' ).prop( 'disabled', false );
+						if ( $labelEl.length ) $labelEl.text( originalLabel );
 					}
 				} )
 				.fail( function () {
 					alert( 'Network error refreshing score.' );
-					$btn.removeClass( 'is-spinning' );
+					$btn.removeClass( 'is-spinning' ).prop( 'disabled', false );
+					if ( $labelEl.length ) $labelEl.text( originalLabel );
 				} );
+		}
+
+		// Top refresh button (inside score card)
+		$( document ).on( 'click', '#lvc-refresh-btn', function ( e ) {
+			e.preventDefault();
+			const $btn = $( this );
+			refreshScore( $btn, $btn.find( '.lvc-refresh-label' ), 'Refreshing…' );
+		} );
+
+		// v1.5.3: Bottom refresh button (outside score card, at end of main column)
+		$( document ).on( 'click', '#llmstxt-bottom-refresh-btn', function ( e ) {
+			e.preventDefault();
+			const $btn = $( this );
+			refreshScore( $btn, $btn.find( '.llmstxt-bottom-refresh__label' ), 'Refreshing…' );
 		} );
 
 		// Plugin-action: trigger generation, then refresh

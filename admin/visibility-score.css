@@ -1,4 +1,4 @@
-﻿/**
+/**
  * AI Visibility Score — main card (spec-conform).
  * Dial left, sub-score bars right, top-3 recommendations below.
  * @since 1.4.6
@@ -35,20 +35,37 @@
 .lvc-tier-needs-attention { background: rgba(251, 146, 60, 0.16); color: #9a3412; }
 .lvc-tier-critical        { background: rgba(248, 113, 113, 0.16); color: #991b1b; }
 
+/* v1.5.3: Refresh button is now a clearly visible secondary button with text label */
 .lvc-refresh {
 	margin-left: auto;
-	color: #2271b1;
-	cursor: pointer;
-	background: none;
-	border: none;
-	padding: 4px;
-	display: inline-flex;
+	display: inline-flex !important;
 	align-items: center;
+	gap: 6px;
+	font-size: .82rem !important;
+	padding: 3px 12px !important;
+	height: auto !important;
+	line-height: 1.7 !important;
+	white-space: nowrap;
 }
-.lvc-refresh .dashicons { font-size: 18px; line-height: 1; width: 18px; height: 18px; color: inherit; }
-.lvc-refresh:hover { color: #135e96; }
+.lvc-refresh .dashicons { font-size: 16px; line-height: 1; width: 16px; height: 16px; color: inherit; }
+.lvc-refresh-label { font-weight: 500; }
+.lvc-refresh.is-spinning {
+	pointer-events: none;
+	opacity: .85;
+	cursor: wait;
+}
 .lvc-refresh.is-spinning .dashicons { animation: lvc-spin 1s linear infinite; }
 @keyframes lvc-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* "see all" link in recommendations head */
+.lvc-recs-more {
+	font-size: .75rem;
+	font-weight: 400;
+	color: #2271b1;
+	text-decoration: none;
+	margin-left: 8px;
+}
+.lvc-recs-more:hover { text-decoration: underline; }
 
 /* Body: dial + subs */
 .lvc-body {
