@@ -42,6 +42,7 @@ $tier_col = LLMSTXT_Visibility_Score::tier_color( $score );
 			esc_html_e( 'No published products found in WooCommerce.', 'aiready-llms-txt-generator' );
 		} else {
 			/* translators: 1: products with valid schema, 2: products sampled */
+			/* translators: %1$d: products with valid schema, %2$d: total sampled products */
 			printf(
 				esc_html__( '%1$d of %2$d sampled products have valid Product schema with @type and price.', 'aiready-llms-txt-generator' ),
 				(int) $with_p,
@@ -108,6 +109,7 @@ $tier_col = LLMSTXT_Visibility_Score::tier_color( $score );
 			<span class="lvc-detail-rec-text">
 				<?php
 				/* translators: %d = number of products missing schema */
+				/* translators: %d: number of products missing schema markup */
 				printf(
 					esc_html( _n(
 						'Add Schema.org Product markup to %d product.',

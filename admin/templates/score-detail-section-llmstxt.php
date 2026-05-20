@@ -67,9 +67,10 @@ $exists = ! empty( $checks['exists'] );
 			$page_count = (int) ( $checks['pageCount'] ?? 0 );
 			$age_days   = $checks['ageDays'] ?? null;
 			/* translators: 1: link entries, 2: age in days */
+			/* translators: %1$d: number of link entries in llms.txt */
 			printf(
 				esc_html__( '/llms.txt is live with %1$d link entries.', 'aiready-llms-txt-generator' ),
-				$page_count
+				(int) $page_count
 			);
 			if ( $age_days !== null ) {
 				echo ' ';

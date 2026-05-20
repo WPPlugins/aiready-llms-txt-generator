@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.5.5
+Stable tag: 1.5.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,16 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.5.6 =
+* **Code Quality:** Cleaned up all 19 errors reported by the official WordPress.org Plugin Check tool. The plugin now passes the WP.org review without ERRORS in Allgemein, Plugin-Repository, Security, Performance and Accessibility categories.
+* **i18n:** Added "translators:" comments above all 8 `__()`/`esc_html__()`/`_n()` calls that contain `%d`/`%s`/`%1\$d` placeholders, so translators understand what each placeholder means.
+* **Security:** All 7 output-escape gaps in the score detail templates fixed. Numeric `%d`-printf arguments are now properly `(int)` cast and the sub-score-link `href` attribute is wrapped in `esc_url()`.
+* **Filesystem:** `@unlink()` replaced with WordPress' `wp_delete_file()` for the score-export ZIP. The unavoidable `readfile()` and `fopen('php://temp')` calls (no WP_Filesystem equivalent for streaming downloads or in-memory PHP streams) are now annotated with phpcs:ignore + justification.
+* No user-visible behaviour change. Safe upgrade from v1.5.5.
+
+= 1.5.6 =
+Code quality release. All 19 errors reported by the official WordPress.org Plugin Check tool fixed (i18n translators-comments, output escaping, filesystem operations). No user-visible behaviour change. Safe upgrade.
 
 = 1.5.5 =
 * **UX fix:** Clicking "AI Visibility Score" in the sub-menu no longer shows a blank page for many seconds. When the details cache is empty (first visit or after 15-min TTL expiry), the page now renders a clear loading screen with a circular spinner, animated progress bar and rotating status messages ("Checking Schema.org markup on sample products…", "Reading llms.txt…", etc.). The detail data is fetched asynchronously and the page reloads automatically when ready. Previously the page render blocked synchronously for up to 60 seconds during the first compute (10 local HTTP probes for Schema sampling + 1 Pro API crawl) with no visual feedback, making the plugin look broken.

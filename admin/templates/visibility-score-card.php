@@ -72,6 +72,7 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 	<div class="lvc-body">
 		<!-- Dial left -->
 		<div class="lvc-dial">
+			<?php /* translators: %d: total visibility score 0-100 */ ?>
 			<svg viewBox="0 0 180 105" width="180" height="105" role="img" aria-label="<?php echo esc_attr( sprintf( __( 'Visibility score %d of 100', 'aiready-llms-txt-generator' ), $total ) ); ?>">
 				<defs>
 					<linearGradient id="lvc-grad-<?php echo esc_attr( $tier ); ?>" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -102,7 +103,7 @@ $age_minutes = max( 1, (int) round( ( time() - $computed_at ) / 60 ) );
 				$href     = esc_url( $detail_base . '&focus=' . $key );
 				?>
 				<li class="lvc-sub<?php echo $is_pro ? ' lvc-sub-pro' : ''; ?>" data-key="<?php echo esc_attr( $key ); ?>">
-					<a class="lvc-sub-link" href="<?php echo $href; ?>" title="<?php
+					<a class="lvc-sub-link" href="<?php echo esc_url( $href ); ?>" title="<?php
 						/* translators: %s = sub-score label */
 						echo esc_attr( sprintf( __( 'View %s details →', 'aiready-llms-txt-generator' ), $meta['label'] ) );
 					?>">

@@ -134,6 +134,7 @@ class LLMSTXT_Admin {
                 // v1.5.0 detail-page strings
                 'recrawling'     => __( 'Re-crawling…',        'aiready-llms-txt-generator' ),
                 'recrawlReady'   => __( 'Re-Crawl now',        'aiready-llms-txt-generator' ),
+                /* translators: %s: number of minutes until re-crawl is available */
                 'cooldownLeft'   => __( 'Available in %s min', 'aiready-llms-txt-generator' ),
                 'copied'         => __( 'Copied!',             'aiready-llms-txt-generator' ),
                 'exporting'      => __( 'Preparing export…',   'aiready-llms-txt-generator' ),
@@ -521,8 +522,9 @@ class LLMSTXT_Admin {
         header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
         header( 'Content-Length: ' . filesize( $tmp_zip ) );
         header( 'Cache-Control: no-store, no-cache, must-revalidate' );
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- Streaming ZIP download to browser; no WP_Filesystem equivalent for output.
         readfile( $tmp_zip );
-        @unlink( $tmp_zip );
+        wp_delete_file( $tmp_zip );
     }
 
     /**
@@ -531,12 +533,14 @@ class LLMSTXT_Admin {
      * @since 1.5.0
      */
     private static function array_to_csv( array $rows ): string {
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- php://temp is an in-memory PHP stream, not a real filesystem operation.
         $fh = fopen( 'php://temp', 'r+' );
         foreach ( $rows as $row ) {
             fputcsv( $fh, $row, ',', '"', '\\' );
         }
         rewind( $fh );
         $csv = stream_get_contents( $fh );
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes the in-memory PHP stream opened above.
         fclose( $fh );
         return (string) $csv;
     }

@@ -142,7 +142,7 @@ $has_data = is_array( $history ) && count( $history ) >= 2;
 				<span class="lvc-history-stat">
 					<strong><?php
 						/* translators: %d = score */
-						printf( esc_html__( 'Latest: %d', 'aiready-llms-txt-generator' ), $latest_total );
+						printf( esc_html__( 'Latest: %d', 'aiready-llms-txt-generator' ), (int) $latest_total );
 					?></strong>
 					<?php if ( $latest_date ) : ?>
 						<span class="lvc-history-stat-meta">(<?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $latest_date ) ) ); ?>)</span>
