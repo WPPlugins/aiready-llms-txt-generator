@@ -2,9 +2,9 @@
 Contributors: aireadytools
 Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,10 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.5.4 =
+* **Compatibility:** Tested with WordPress 7.0 (released May 20, 2026) including the new "Modern" admin theme. No code changes required ‒ all custom admin UI (AI Visibility Score card, Score Detail page, settings panels) continues to work correctly in the new theme.
+* No functional changes from 1.5.3.
+
 = 1.5.3 =
 * **UX:** Score-refresh button in the AI Visibility Score card header is now a clearly labelled secondary button ("Refresh") instead of a tiny icon — the loading state (spinner + "Refreshing…" label) is much easier to see.
 * **UX:** Added a second score-refresh control at the bottom of the main column, so users can re-check the score after editing settings without scrolling back up.
@@ -307,6 +311,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.5.4 =
+WordPress 7.0 compatibility tested. No functional changes from 1.5.3 ‒ safe upgrade.
 
 = 1.5.3 =
 * **UX:** Score-refresh button in the AI Visibility Score card header is now a clearly labelled secondary button ("Refresh") instead of a tiny icon — the loading state (spinner + "Refreshing…" label) is much easier to see.
