@@ -157,15 +157,38 @@ class LLMSTXT_Admin {
 
     /**
      * Render the AI Visibility Score detail page (NEW in 1.5.0).
+     *
+     * v1.5.5: When the details cache is empty/stale, render a loading skeleton
+     * instead of blocking the page render for many seconds. The skeleton triggers
+     * an AJAX call (ajax_refresh_score_details), then reloads the page once data
+     * is ready. Users now always see immediate visual feedback.
      */
     public static function render_score_page(): void {
         $opts    = get_option( 'llmstxt_settings', [] );
         $mode    = $opts['mode'] ?? 'free';
+        $main_page_url  = admin_url( 'admin.php?page=aiready-llms-txt-generator' );
+
+        // v1.5.5: Cache-aware rendering. Render details synchronously ONLY when
+        // we have a fresh cached entry; otherwise show the loading skeleton and let
+        // JS fetch the data asynchronously. compute_details() makes up to 10 HTTP
+        // round-trips to the local site (Schema sampling) plus one Pro-API crawl,
+        // which can take 10-60 seconds on the first run.
+        $cached         = get_option( 'llmstxt_visibility_score_details' );
+        $cache_ttl      = 15 * MINUTE_IN_SECONDS;
+        $has_fresh_cache = ( is_array( $cached ) && isset( $cached['computed_at'] )
+                            && ( time() - (int) $cached['computed_at'] ) < $cache_ttl );
+
+        if ( ! $has_fresh_cache ) {
+            // Cache miss/stale: render loading skeleton. JS will fire the AJAX call.
+            include LLMSTXT_DIR . 'admin/templates/score-detail-loading.php';
+            return;
+        }
+
+        // Cache hit: render full page synchronously (fast — pure data formatting).
         $details = LLMSTXT_Visibility_Score::get_details();
         $history = LLMSTXT_Visibility_Score::get_history();
         $recrawl = LLMSTXT_Visibility_Score::can_recrawl();
         $focus   = sanitize_key( $_GET['focus'] ?? '' );
-        $main_page_url  = admin_url( 'admin.php?page=aiready-llms-txt-generator' );
         $export_json_url = wp_nonce_url(
             admin_url( 'admin.php?page=aiready-llms-txt-generator-score&action=export&format=json' ),
             'llmstxt_score_export'

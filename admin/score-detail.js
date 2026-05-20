@@ -19,6 +19,67 @@
 		const nonce = config.nonce || '';
 		const strings = config.strings || {};
 
+		// ─── v1.5.5: Loading skeleton handler ────────────────────────
+		// When server rendered the loading skeleton (cache miss), fetch
+		// the details via AJAX and reload the page on success.
+		if ( document.body.classList.contains( 'llmstxt-score-loading' )
+			|| $( '.llmstxt-score-loading' ).length ) {
+
+			const $msg  = $( '#lvc-loading-message' );
+			const $step = $( '#lvc-loading-step' );
+
+			// Cycle through informative step messages while the AJAX call runs.
+			const steps = [
+				'Checking Schema.org markup on sample products…',
+				'Reading llms.txt and llms-full.txt…',
+				'Probing AI crawler access (GPTBot, Claude, Perplexity)…',
+				'Auditing content quality (Pro)…',
+				'Compiling noindex compliance report…',
+				'Almost done…'
+			];
+			let stepIdx = 0;
+			const cycleSteps = setInterval( function() {
+				stepIdx = Math.min( stepIdx + 1, steps.length - 1 );
+				$step.fadeOut( 200, function() { $( this ).text( steps[ stepIdx ] ).fadeIn( 200 ); } );
+			}, 4500 );
+			// Show first step immediately
+			$step.text( steps[ 0 ] );
+
+			$.post( ajaxUrl, {
+				action: 'llmstxt_refresh_score_details',
+				nonce: nonce
+			} ).done( function( response ) {
+				clearInterval( cycleSteps );
+				if ( response && response.success ) {
+					// Brief success indicator before reload
+					$step.text( strings.success || 'Done!' );
+					$msg.text( 'Loading detail view…' );
+					setTimeout( function() {
+						window.location.reload();
+					}, 600 );
+				} else {
+					const errMsg = ( response && response.data && response.data.message )
+						|| ( strings.error || 'Error' );
+					$step.text( errMsg );
+					$msg.text( 'Please reload the page to retry.' );
+					$( '.lvc-loading-bar-fill' ).css( 'animation', 'none' )
+						.css( 'background', '#dc3232' );
+				}
+			} ).fail( function( xhr ) {
+				clearInterval( cycleSteps );
+				let errMsg = strings.networkError || 'Network error';
+				if ( xhr && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message ) {
+					errMsg = xhr.responseJSON.data.message;
+				}
+				$step.text( errMsg );
+				$msg.text( 'Please reload the page to retry.' );
+				$( '.lvc-loading-bar-fill' ).css( 'animation', 'none' )
+					.css( 'background', '#dc3232' );
+			} );
+
+			return; // Skip rest of detail-page handlers — they have nothing to bind to here.
+		}
+
 		// ─── Auto-scroll to ?focus=... ────────────────────────────────
 		const params = new URLSearchParams( window.location.search );
 		const focusKey = params.get( 'focus' );
