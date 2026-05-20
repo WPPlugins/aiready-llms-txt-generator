@@ -65,8 +65,8 @@ $tier_col   = $score === null ? '#cbd2db' : LLMSTXT_Visibility_Score::tier_color
 		<p class="lvc-detail-summary">
 			<?php
 			/* translators: 1: pages successfully crawled, 2: total sample size */
-			/* translators: %1$d: successfully crawled pages, %2$d: total sample size */
 			printf(
+				/* translators: %1$d: successfully crawled pages, %2$d: total sample size */
 				esc_html__( 'Crawled %1$d of %2$d sample pages.', 'aiready-llms-txt-generator' ),
 				(int) $pages_ok,
 				(int) $sample_size

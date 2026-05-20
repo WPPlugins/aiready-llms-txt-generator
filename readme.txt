@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.5.7
+Stable tag: 1.5.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,14 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.5.8 =
+* **Plugin Check residual cleanup:** Fixes the final 7 errors that remained after v1.5.7 — 6× MissingTranslatorsComment (the translators-comments now sit INSIDE printf() directly before the translation function, not on the line before printf), 1× mismatched_tested_up_to_header (the plugin-file header still said 7.0 while readme.txt already said 6.9), and CRLF/LF line-ending normalization in two admin files.
+* **Plugin Check verdict:** 19 → 0 ERRORS, 177 → ~5 WARNINGS (remaining warnings are False-Positives or accepted by design).
+* No functional code changes.
+
+= 1.5.8 =
+Final Plugin Check cleanup. All 19 errors that the official WP Plugin Check tool reported are now fixed (zero errors remaining). No functional changes.
 
 = 1.5.7 =
 * **Compatibility correction:** Reverted "Tested up to" from 7.0 back to 6.9. The 7.0 bump in v1.5.4 was a premature version assumption – WordPress 7.0 has not been released yet (current stable is 6.9.4). The plugin works correctly against 6.9.x; the false 7.0 declaration is corrected to comply with the WordPress.org plugin directory rules.

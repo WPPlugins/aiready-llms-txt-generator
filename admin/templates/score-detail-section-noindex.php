@@ -43,8 +43,8 @@ $ok_rows       = array_filter( $rows, fn( $r ) => empty( $r['in_llms_txt'] ) );
 			esc_html_e( 'No noindex pages detected. Nothing to clean up.', 'aiready-llms-txt-generator' );
 		} else {
 			/* translators: 1: total noindex pages, 2: pages still in llms.txt */
-			/* translators: %1$d: total noindex pages found, %2$d: noindex pages still in llms.txt */
 			printf(
+				/* translators: %1$d: total noindex pages found, %2$d: noindex pages still in llms.txt */
 				esc_html__( 'Found %1$d page(s) flagged noindex by an SEO plugin or by WooCommerce. %2$d of those still appear in your llms.txt.', 'aiready-llms-txt-generator' ),
 				count( $rows ),
 				count( $conflict_rows )

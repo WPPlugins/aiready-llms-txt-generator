@@ -39,8 +39,8 @@ $tier_col   = LLMSTXT_Visibility_Score::tier_color( $score );
 	<p class="lvc-detail-summary">
 		<?php
 		/* translators: 1: allowed bots, 2: total bots */
-		/* translators: %1$d: AI crawlers allowed in robots.txt, %2$d: total known AI crawlers */
 		printf(
+			/* translators: %1$d: AI crawlers allowed in robots.txt, %2$d: total known AI crawlers */
 			esc_html__( '%1$d of %2$d known AI crawlers are allowed in your robots.txt.', 'aiready-llms-txt-generator' ),
 			(int) $allowed,
 			(int) $total_b
