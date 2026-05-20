@@ -3,10 +3,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.5.0\n"
+"Project-Id-Version: LLMs.txt Generator 1.5.9\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
 "POT-Creation-Date: 2026-05-06T08:00:00+02:00\n"
-"PO-Revision-Date: 2026-05-06T08:00:00+02:00\n"
+"PO-Revision-Date: 2026-05-20T15:30:00+02:00\n"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -676,3 +676,22 @@ msgstr "Pro-Pläne ansehen"
 
 msgid "Fix"
 msgstr "Beheben"
+
+
+# ─── v1.5.9: Loading-Screen Strings (added in v1.5.5, translated in v1.5.9) ─────────────────
+
+msgid "Computing AI Visibility Score…"
+msgstr "KI-Sichtbarkeitsscore wird berechnet…"
+
+msgid "Analyzing your Schema.org markup, llms.txt health, AI crawler access and noindex compliance. This usually takes 10–30 seconds on the first run."
+msgstr "Analyse Ihres Schema.org-Markups, llms.txt-Status, KI-Crawler-Zugriff und noindex-Konformität. Beim ersten Aufruf dauert das normalerweise 10–30 Sekunden."
+
+msgid "Starting…"
+msgstr "Wird gestartet…"
+
+msgid "JavaScript is required to load the AI Visibility Score details. Please enable JavaScript and reload this page."
+msgstr "JavaScript wird benötigt, um die Details des KI-Sichtbarkeitsscores zu laden. Bitte aktivieren Sie JavaScript und laden Sie die Seite neu."
+
+msgid "The page will reload automatically when the score is ready."
+msgstr "Die Seite wird automatisch neu geladen, sobald die Berechnung abgeschlossen ist."
+

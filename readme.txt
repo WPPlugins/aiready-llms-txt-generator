@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.5.8
+Stable tag: 1.5.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,14 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.5.9 =
+* **i18n: German translation for the loading screen.** The v1.5.5 Loading-Screen on the "AI Visibility Score" detail page was rendered in English even on German WordPress installs because the new strings ("Computing AI Visibility Score…", "Analyzing your Schema.org markup…", "Starting…", "The page will reload automatically…" etc.) had never been added to the de_DE.po file. v1.5.9 closes that gap — 5 new strings translated, de_DE.mo recompiled (216 entries). German users now see the loading screen fully localized.
+* The 6 step messages cycled through by JavaScript ("Checking Schema.org markup on sample products…", "Reading llms.txt…", "Probing AI crawler access (GPTBot, Claude, Perplexity)…" etc.) are still English — they are JS-hardcoded and need a wp_localize_script refactor planned for v1.6.0.
+* No functional code changes.
+
+= 1.5.9 =
+i18n fix: 5 missing German translations for the loading screen on the AI Visibility Score detail page added. Affects only German WP installs. No functional changes.
 
 = 1.5.8 =
 * **Plugin Check residual cleanup:** Fixes the final 7 errors that remained after v1.5.7 — 6× MissingTranslatorsComment (the translators-comments now sit INSIDE printf() directly before the translation function, not on the line before printf), 1× mismatched_tested_up_to_header (the plugin-file header still said 7.0 while readme.txt already said 6.9), and CRLF/LF line-ending normalization in two admin files.
