@@ -29,14 +29,17 @@
 			const $step = $( '#lvc-loading-step' );
 
 			// Cycle through informative step messages while the AJAX call runs.
-			const steps = [
-				'Checking Schema.org markup on sample products…',
-				'Reading llms.txt and llms-full.txt…',
-				'Probing AI crawler access (GPTBot, Claude, Perplexity)…',
-				'Auditing content quality (Pro)…',
-				'Compiling noindex compliance report…',
-				'Almost done…'
-			];
+			// v1.6.0: localized via wp_localize_script for i18n support.
+			const steps = ( typeof llmstxtAdmin !== 'undefined' && llmstxtAdmin.strings && llmstxtAdmin.strings.loadingSteps )
+				? llmstxtAdmin.strings.loadingSteps
+				: [
+					'Checking Schema.org markup on sample products…',
+					'Reading llms.txt and llms-full.txt…',
+					'Probing AI crawler access (GPTBot, Claude, Perplexity)…',
+					'Auditing content quality (Pro)…',
+					'Compiling noindex compliance report…',
+					'Almost done…'
+				];
 			let stepIdx = 0;
 			const cycleSteps = setInterval( function() {
 				stepIdx = Math.min( stepIdx + 1, steps.length - 1 );

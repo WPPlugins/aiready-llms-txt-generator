@@ -138,6 +138,15 @@ class LLMSTXT_Admin {
                 'cooldownLeft'   => __( 'Available in %s min', 'aiready-llms-txt-generator' ),
                 'copied'         => __( 'Copied!',             'aiready-llms-txt-generator' ),
                 'exporting'      => __( 'Preparing export…',   'aiready-llms-txt-generator' ),
+                // v1.6.0 loading-screen step messages (cycled in score-detail.js while AJAX runs)
+                'loadingSteps'   => [
+                    __( 'Checking Schema.org markup on sample products…',         'aiready-llms-txt-generator' ),
+                    __( 'Reading llms.txt and llms-full.txt…',                    'aiready-llms-txt-generator' ),
+                    __( 'Probing AI crawler access (GPTBot, Claude, Perplexity)…','aiready-llms-txt-generator' ),
+                    __( 'Auditing content quality (Pro)…',                        'aiready-llms-txt-generator' ),
+                    __( 'Compiling noindex compliance report…',                   'aiready-llms-txt-generator' ),
+                    __( 'Almost done…',                                           'aiready-llms-txt-generator' ),
+                ],
             ],
         ] );
     }

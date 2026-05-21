@@ -3,10 +3,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.5.9\n"
+"Project-Id-Version: LLMs.txt Generator 1.6.0\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
 "POT-Creation-Date: 2026-05-06T08:00:00+02:00\n"
-"PO-Revision-Date: 2026-05-20T15:30:00+02:00\n"
+"PO-Revision-Date: 2026-05-21T06:59:38+02:00\n"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -694,4 +694,25 @@ msgstr "JavaScript wird benötigt, um die Details des KI-Sichtbarkeitsscores zu 
 
 msgid "The page will reload automatically when the score is ready."
 msgstr "Die Seite wird automatisch neu geladen, sobald die Berechnung abgeschlossen ist."
+
+
+# ─── v1.6.0: JS-i18n via wp_localize_script — Step-Messages für Loading-Screen ─────────
+
+msgid "Checking Schema.org markup on sample products…"
+msgstr "Schema.org-Markup auf Produktseiten prüfen…"
+
+msgid "Reading llms.txt and llms-full.txt…"
+msgstr "llms.txt und llms-full.txt werden gelesen…"
+
+msgid "Probing AI crawler access (GPTBot, Claude, Perplexity)…"
+msgstr "KI-Crawler-Zugriff prüfen (GPTBot, Claude, Perplexity)…"
+
+msgid "Auditing content quality (Pro)…"
+msgstr "Content-Qualität wird auditiert (Pro)…"
+
+msgid "Compiling noindex compliance report…"
+msgstr "noindex-Konformitätsbericht wird erstellt…"
+
+msgid "Almost done…"
+msgstr "Fast fertig…"
 
