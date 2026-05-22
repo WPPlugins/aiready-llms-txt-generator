@@ -1,14 +1,14 @@
 === LLMs.txt Generator – AI Visibility ===
 Contributors: aireadytools
-Tags: llms.txt, ai visibility, chatgpt, seo, woocommerce
+Tags: llms.txt, chatgpt, ai, schema, woocommerce
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Auto-generate llms.txt for ChatGPT, Claude & Perplexity. Free local mode; Pro tiers (Solo/Business/Agency) add WooCommerce drill-down.
+Auto-generate llms.txt + AI Visibility Score for ChatGPT, Claude & Perplexity. Free for any WP site. Pro adds WooCommerce drill-down.
 
 == Description ==
 
@@ -165,14 +165,22 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Screenshots ==
 
-1. Plugin-Dashboard mit Pro Business Active — Dateistatus, Jetzt-generieren-Button, Modus-Wahl Free/Pro, Tier-Erkennung mit aktiven Features in der Sidebar / Plugin dashboard with Pro Business active — file status, generate-now button, Free/Pro mode selection, tier detection with active features in the sidebar
+1. Plugin-Dashboard — der llms.txt-Generator als zentrale Hero-Karte ganz oben (Dateistatus, Jetzt-generieren, Vorschau), darunter der KI-Sichtbarkeitsscore als ergänzende Übersicht; rechts die Tier-Erkennung (Pro Business) mit aktiven Features / Plugin dashboard — the llms.txt generator as the hero card at the top (file status, generate now, preview), with the AI Visibility Score as a complementary overview below; tier detection (Pro Business) with active features on the right
 2. Einstellungen — einzubeziehende Inhalte (Seiten, Posts, WooCommerce-Produkte), benutzerdefinierte Markdown-Sektionen, Auto-Regenerate, Webhook-Secret und URL-Exclusions mit Wildcard-Support / Settings — included content (pages, posts, WooCommerce products), custom Markdown sections, auto-regenerate, webhook secret, and URL exclusions with wildcard support
 3. AI Visibility Score Übersichtskarte — Lighthouse-artiger Halbkreis-Dial 0–100 mit fünf klickbaren Sub-Score-Bars (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality Pro, noindex Compliance) und den Top-3-Empfehlungen / AI Visibility Score overview card — Lighthouse-style half-circle dial 0–100 with five clickable sub-score bars (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality Pro, noindex Compliance) and the top three recommendations
 4. AI Visibility Score Detail-Seite (NEU in 1.5.0) — Header mit größerem Dial, Tier-Label und Action-Buttons (Export JSON, Export CSV als ZIP, Re-Crawl Pro), darunter alle fünf Drilldown-Sektionen mit Tabellen, Check-Grids und Snippet-Box / AI Visibility Score detail page (NEW in 1.5.0) — header with larger dial, tier label and action buttons (Export JSON, Export CSV ZIP, Re-Crawl Pro), followed by all five drilldown sections with tables, check grids and snippet box
-5. Schema.org-Drilldown — Produkttabelle mit @type / price / offers Status pro Produkt und Edit-Buttons für unvollständige Markups, plus AI-Crawler-Access-Sektion mit Bot-Liste und automatisch generiertem robots.txt-Snippet zum Kopieren / Schema.org drilldown — product table with @type / price / offers status per product and edit buttons for incomplete markups, plus AI Crawler Access section with bot list and auto-generated robots.txt snippet for copying
+5. Content-Qualität-Drilldown (Pro) — pro Stichproben-Seite werden Titel-Länge, Meta-Description, H1, Alt-Tag-Quote und Open-Graph-Tags einzeln bewertet (10/25/50 Seiten je nach Tier) / Content quality drilldown (Pro) — per sampled page, title length, meta description, H1, alt-tag ratio and Open Graph tags are scored individually (10/25/50 pages by tier)
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.6.1 =
+* **WordPress.org discovery optimisation.** Reworked the plugin tags to the five terms that actually drive llms.txt-related searches (`llms.txt, chatgpt, ai, schema, woocommerce`) and rewrote the short description to lead with the two strongest hooks — the AI Visibility Score and "free for any WP site" — within the 150-character limit. No code or behaviour change; this only affects how the plugin is found and presented in the directory.
+* **Refreshed screenshots — generator first.** Screenshot 1 now leads with the llms.txt generator (File Status + Generate Now as a hero card at the top) instead of the AI Visibility Score; the score follows below as a complementary overview, matching the actual v1.5.3+ admin layout. The settings screenshot now shows a masked licence key, and the captions were corrected (the former "Schema drilldown" caption now correctly describes the Content Quality drilldown).
+* No functional code changes. Safe upgrade.
+
+= 1.6.1 =
+WordPress.org discovery tune-up (tags + short description) and refreshed screenshots that lead with the llms.txt generator instead of the AI Visibility Score. No functional changes — safe upgrade.
 
 = 1.6.0 =
 * **Minor version bump – WordPress 7.0 compatibility verified.** WordPress 7.0 has been released today (May 20, 2026, introducing the AI foundation across the platform). The plugin was live-tested on a real WP 7.0 install at authortools.de: Plugin Main Page, Score Detail Page (incl. cache-miss loading screen), AJAX endpoints, REST API and frontend `/llms.txt` and `/llms-full.txt` outputs all work without regressions. `Tested up to` is now honestly bumped from 6.9 to 7.0 in both the plugin header and readme.txt.
@@ -357,6 +365,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Directory discovery tune-up and refreshed, generator-first screenshots. No functional changes — safe upgrade.
 
 = 1.5.5 =
 UX fix for the AI Visibility Score detail page: clear loading indicator with progress bar and status messages instead of a blank page during first computation. Safe upgrade ‒ no API or settings changes.
