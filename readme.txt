@@ -4,7 +4,7 @@ Tags: llms.txt, chatgpt, ai, schema, woocommerce
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,13 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.6.2 =
+* **i18n fix — mixed-language main page corrected.** 27 strings on the plugin's main page had no German translation and therefore showed up in English on German installs, producing a mixed German/English UI. Now translated: the Pro sidebar tier labels ("Pro Business aktiv", "Unbegrenzte Domains", "URL-Limit: %s pro Generierung", "REST-API-Zugang"), the entire URL-exclusions section, the SEO-plugin noindex-detection notice, the score-card strings ("Wichtigste Empfehlung", "alle anzeigen", "Score aktualisieren", "Prüfen Sie Ihren Score erneut…"), the tier-overview rows, and the llms.txt URL descriptions. de_DE.po grew from 222 to 249 entries, de_DE.mo recompiled.
+* No functional code changes — translation-only release. Safe upgrade.
+
+= 1.6.2 =
+i18n fix: 27 missing German translations on the main plugin page added (Pro sidebar, URL exclusions, noindex notice, score-card buttons, URL descriptions). German installs no longer show a mixed German/English UI. No functional changes.
 
 = 1.6.1 =
 * **WordPress.org discovery optimisation.** Reworked the plugin tags to the five terms that actually drive llms.txt-related searches (`llms.txt, chatgpt, ai, schema, woocommerce`) and rewrote the short description to lead with the two strongest hooks — the AI Visibility Score and "free for any WP site" — within the 150-character limit. No code or behaviour change; this only affects how the plugin is found and presented in the directory.
@@ -365,6 +372,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+i18n fix: the main plugin page is now fully German on German installs (27 previously-English strings translated). No functional changes — safe upgrade.
 
 = 1.6.1 =
 Directory discovery tune-up and refreshed, generator-first screenshots. No functional changes — safe upgrade.
