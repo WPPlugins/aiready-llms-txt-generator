@@ -16,10 +16,9 @@ class LLMSTXT_API_Client {
      * Returns array with 'valid', 'plan', 'expires' or WP_Error.
      */
     public function verify_key(): array|WP_Error {
-        // v1.8.8: the key travels in the request body, never in a URL (server logs, proxies).
-        $response = wp_remote_post(
-            $this->base_url . 'license.php?action=verify',
-            [ 'timeout' => 15, 'sslverify' => true, 'body' => [ 'key' => $this->key ] ]
+        $response = wp_remote_get(
+            $this->base_url . 'license.php?action=verify&key=' . urlencode( $this->key ),
+            [ 'timeout' => 15, 'sslverify' => true ]
         );
 
         if ( is_wp_error( $response ) ) return $response;
@@ -37,14 +36,11 @@ class LLMSTXT_API_Client {
      * Generate llms.txt via API for a given URL.
      * Returns array ['llms.txt' => '...', 'llms-full.txt' => '...'] or WP_Error.
      */
-    /** @var array Meta of the last generate() call (v1.7.0). */
-    public array $last_meta = [];
-
-    public function generate( string $url, array $extra = [] ): array|WP_Error {
+    public function generate( string $url ): array|WP_Error {
         $response = wp_remote_post(
             $this->base_url . 'wp-generate.php',
             [
-                'timeout'   => 90,   // v1.7.0: server guarantees a reply within ~50 s (partial results if needed)
+                'timeout'   => 60,
                 'sslverify' => true,
                 'headers'   => [
                     'Content-Type'     => 'application/json',
@@ -56,7 +52,7 @@ class LLMSTXT_API_Client {
                     'lang'    => get_locale(),
                     'formats' => [ 'llms.txt', 'llms-full.txt' ],
                     'source'  => 'wordpress',
-                ] + array_intersect_key( $extra, array_flip( [ 'products', 'product_base', 'max_products', 'max_products_full' ] ) ) ), // v1.8.0
+                ] ),
             ]
         );
 
@@ -86,15 +82,20 @@ class LLMSTXT_API_Client {
             return new WP_Error( 'api_error', $msg );
         }
 
-        // v1.7.0: keep response meta (Product Drill-Down counters, partial flag) for the admin UI
-        $this->last_meta = [
-            'pages_crawled'      => (int) ( $body['pages_crawled'] ?? 0 ),
-            'products_total'     => (int) ( $body['products_total'] ?? 0 ),
-            'products_with_data' => (int) ( $body['products_with_data'] ?? 0 ),
-            'partial'            => ! empty( $body['partial'] ),
-        ];
-
         return $body['files']; // ['llms.txt' => '...', 'llms-full.txt' => '...']
     }
 
+    /**
+     * Get usage stats for the connected Pro account.
+     */
+    public function get_usage(): array|WP_Error {
+        $response = wp_remote_get(
+            $this->base_url . 'license.php?action=usage&key=' . urlencode( $this->key ),
+            [ 'timeout' => 10 ]
+        );
+
+        if ( is_wp_error( $response ) ) return $response;
+        $body = json_decode( wp_remote_retrieve_body( $response ), true );
+        return $body ?: new WP_Error( 'api_error', 'Could not fetch usage data.' );
+    }
 }

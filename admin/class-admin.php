@@ -12,14 +12,12 @@ class LLMSTXT_Admin {
         add_action( 'wp_ajax_llmstxt_verify_key',         [ __CLASS__, 'ajax_verify_key' ] );
         add_action( 'wp_ajax_llmstxt_preview',            [ __CLASS__, 'ajax_preview' ] );
         add_action( 'wp_ajax_llmstxt_dismiss_notice',     [ __CLASS__, 'ajax_dismiss_notice' ] );
-        add_action( 'wp_ajax_llmstxt_review_notice',      [ __CLASS__, 'ajax_review_notice' ] );   // v1.7.2
         add_action( 'wp_ajax_llmstxt_save_key',           [ __CLASS__, 'ajax_save_key' ] );
         add_action( 'wp_ajax_llmstxt_refresh_score',      [ __CLASS__, 'ajax_refresh_score' ] );
         add_action( 'wp_ajax_llmstxt_refresh_score_details', [ __CLASS__, 'ajax_refresh_score_details' ] );
         add_action( 'wp_ajax_llmstxt_force_recrawl',      [ __CLASS__, 'ajax_force_recrawl' ] );
         add_filter( 'plugin_action_links_' . plugin_basename( LLMSTXT_FILE ), [ __CLASS__, 'plugin_links' ] );
         add_action( 'admin_notices', [ __CLASS__, 'maybe_show_notice' ] );
-        add_action( 'admin_notices', [ __CLASS__, 'maybe_show_review_notice' ] );   // v1.7.2
     }
 
     public static function add_menu(): void {
@@ -61,20 +59,6 @@ class LLMSTXT_Admin {
         $clean['max_products']     = min( 500, max( 5, (int) ( $input['max_products'] ?? 50 ) ) );
         $clean['max_posts']        = min( 100, max( 5, (int) ( $input['max_posts'] ?? 20 ) ) );
 
-        // v1.8.0: product selection. Only a real settings-form save (hidden marker) reads the
-        // checkboxes; every other writer (e.g. ajax_save_key) keeps the stored value or default,
-        // so a missing checkbox never silently switches "in stock only" off.
-        $from_form = ! empty( $input['_llmstxt_form'] );
-        $stored    = get_option( 'llmstxt_settings', [] );
-        $pick      = static fn( $key, $default ) => $input[ $key ] ?? $stored[ $key ] ?? $default;
-        $sort      = (string) $pick( 'product_sort', 'revenue_12' );
-        $clean['product_sort']         = in_array( $sort, LLMSTXT_Product_Selector::SORTS, true ) ? $sort : 'revenue_12';
-        $clean['product_instock_only'] = $from_form ? ! empty( $input['product_instock_only'] ) : (bool) $pick( 'product_instock_only', true );
-        $clean['product_min_price']    = min( 1000000, max( 0, round( (float) str_replace( ',', '.', (string) $pick( 'product_min_price', 0 ) ), 2 ) ) );
-        $cats                          = $from_form ? ( $input['product_exclude_cats'] ?? [] ) : $pick( 'product_exclude_cats', [] );
-        $clean['product_exclude_cats'] = array_values( array_unique( array_filter( array_map( 'intval', (array) $cats ), static fn( $v ) => $v > 0 ) ) );
-        $clean['max_products_full']    = min( 500, max( 5, (int) $pick( 'max_products_full', 30 ) ) );
-
         $clean['custom_sections']  = sanitize_textarea_field( $input['custom_sections'] ?? '' );
         $clean['webhook_secret']   = sanitize_text_field( $input['webhook_secret'] ?? '' );
         $clean['exclude_urls']     = sanitize_textarea_field( $input['exclude_urls'] ?? '' );
@@ -94,10 +78,6 @@ class LLMSTXT_Admin {
                                     : ( $existing['pro_tier'] ?? '' );
         $clean['pro_max_urls']    = (int)               ( $input['pro_max_urls']    ?? $existing['pro_max_urls']    ?? 0 );
         $clean['pro_verified_at'] = sanitize_text_field( $input['pro_verified_at'] ?? $existing['pro_verified_at'] ?? '' );
-        // v1.8.6: licence end date (YYYY-MM-DD) for the trial/expiry notice in the sidebar
-        $clean['pro_expires']     = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $input['pro_expires'] ?? '' ) )
-                                    ? $input['pro_expires']
-                                    : ( $existing['pro_expires'] ?? '' );
         $clean['pro_email_mask']  = sanitize_text_field( $input['pro_email_mask']  ?? $existing['pro_email_mask']  ?? '' );
 
         return $clean;
@@ -149,18 +129,13 @@ class LLMSTXT_Admin {
                 'tierSolo'       => __( 'Pro Solo',            'aiready-llms-txt-generator' ),
                 'tierBusiness'   => __( 'Pro Business',        'aiready-llms-txt-generator' ),
                 'tierAgency'     => __( 'Agency',              'aiready-llms-txt-generator' ),
-                'tierTrial'      => __( '30-day trial (Pro Business)', 'aiready-llms-txt-generator' ),
+                'urlLimit'       => __( 'URL limit',           'aiready-llms-txt-generator' ),
                 'saving'         => __( 'Saving…',             'aiready-llms-txt-generator' ),
                 // v1.5.0 detail-page strings
                 'recrawling'     => __( 'Re-crawling…',        'aiready-llms-txt-generator' ),
                 'recrawlReady'   => __( 'Re-Crawl now',        'aiready-llms-txt-generator' ),
                 /* translators: %s: number of minutes until re-crawl is available */
                 'cooldownLeft'   => __( 'Available in %s min', 'aiready-llms-txt-generator' ),
-                // v1.8.6: previously hard-coded English strings in score-detail.js / visibility-score.js
-                'loadingDetail'  => __( 'Loading detail view…', 'aiready-llms-txt-generator' ),
-                'reloadRetry'    => __( 'Please reload the page to retry.', 'aiready-llms-txt-generator' ),
-                'netErrScore'    => __( 'Network error refreshing score.', 'aiready-llms-txt-generator' ),
-                'netErrGenerate' => __( 'Network error during generation.', 'aiready-llms-txt-generator' ),
                 'copied'         => __( 'Copied!',             'aiready-llms-txt-generator' ),
                 'exporting'      => __( 'Preparing export…',   'aiready-llms-txt-generator' ),
                 // v1.6.0 loading-screen step messages (cycled in score-detail.js while AJAX runs)
@@ -223,7 +198,6 @@ class LLMSTXT_Admin {
         $details = LLMSTXT_Visibility_Score::get_details();
         $history = LLMSTXT_Visibility_Score::get_history();
         $recrawl = LLMSTXT_Visibility_Score::can_recrawl();
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display parameter (the section to scroll to), run through sanitize_key().
         $focus   = sanitize_key( $_GET['focus'] ?? '' );
         $export_json_url = wp_nonce_url(
             admin_url( 'admin.php?page=aiready-llms-txt-generator-score&action=export&format=json' ),
@@ -284,42 +258,6 @@ class LLMSTXT_Admin {
         wp_send_json_success();
     }
 
-    /**
-     * v1.7.2: state of the one-time review request. 'later' => shown again after 30 days,
-     * 'done' / 'never' => never shown again. Never nags: only on the plugin's own pages,
-     * only after the first successful generation is at least 7 days old.
-     */
-    public static function ajax_review_notice(): void {
-        check_ajax_referer( 'llmstxt_nonce', 'nonce' );
-        if ( ! current_user_can( 'manage_options' ) ) wp_send_json_error();
-        $state = sanitize_key( wp_unslash( $_POST['state'] ?? 'later' ) );
-        if ( ! in_array( $state, [ 'later', 'done', 'never' ], true ) ) $state = 'later';
-        update_option( 'llmstxt_review_notice', [ 'state' => $state, 'at' => time() ], false );
-        wp_send_json_success();
-    }
-
-    public static function maybe_show_review_notice(): void {
-        $screen = get_current_screen();
-        if ( ! $screen || ! str_contains( $screen->id, 'aiready-llms-txt-generator' ) ) return;   // only on our own pages
-        if ( ! current_user_can( 'manage_options' ) ) return;
-        $first = (int) get_option( 'llmstxt_first_generated', 0 );
-        if ( ! $first || ( time() - $first ) < 7 * DAY_IN_SECONDS ) return;                       // at least 7 days of real use
-        $st = get_option( 'llmstxt_review_notice', [] );
-        if ( is_array( $st ) ) {
-            if ( in_array( $st['state'] ?? '', [ 'done', 'never' ], true ) ) return;
-            if ( ( $st['state'] ?? '' ) === 'later' && ( time() - (int) ( $st['at'] ?? 0 ) ) < 30 * DAY_IN_SECONDS ) return;
-        }
-        $review_url = 'https://wordpress.org/support/plugin/aiready-llms-txt-generator/reviews/#new-post';
-        echo '<div class="notice notice-info is-dismissible llmstxt-review-notice" data-llmstxt-review-notice>';
-        echo '<p><strong>' . esc_html__( 'Is the LLMs.txt Generator working well for you?', 'aiready-llms-txt-generator' ) . '</strong> ';
-        echo esc_html__( 'An honest review on WordPress.org helps other site owners decide – and helps us improve. Criticism is welcome too.', 'aiready-llms-txt-generator' ) . '</p>';
-        echo '<p>';
-        echo '<a class="button button-primary" href="' . esc_url( $review_url ) . '" target="_blank" rel="noopener" data-llmstxt-review="done">' . esc_html__( '★ Rate the plugin', 'aiready-llms-txt-generator' ) . '</a> ';
-        echo '<button type="button" class="button" data-llmstxt-review="later">' . esc_html__( 'Maybe later', 'aiready-llms-txt-generator' ) . '</button> ';
-        echo '<button type="button" class="button-link" data-llmstxt-review="never">' . esc_html__( 'Already rated / don\'t ask again', 'aiready-llms-txt-generator' ) . '</button>';
-        echo '</p></div>';
-    }
-
     public static function plugin_links( array $links ): array {
         array_unshift( $links, '<a href="' . admin_url( 'admin.php?page=aiready-llms-txt-generator' ) . '">' . __( 'Settings', 'aiready-llms-txt-generator' ) . '</a>' );
         return $links;
@@ -344,10 +282,8 @@ class LLMSTXT_Admin {
         $key       = sanitize_text_field( wp_unslash( $_POST['key']        ?? '' ) );
         $plan      = sanitize_text_field( wp_unslash( $_POST['plan']       ?? '' ) );
         $tier      = sanitize_text_field( wp_unslash( $_POST['tier']       ?? '' ) );
-        $max_urls  = absint( wp_unslash( $_POST['max_urls'] ?? 0 ) ); // v1.9.2
+        $max_urls  = (int)               ( $_POST['max_urls']               ?? 0 );
         $email     = sanitize_text_field( wp_unslash( $_POST['email']      ?? '' ) );
-        $expires   = sanitize_text_field( wp_unslash( $_POST['expires']    ?? '' ) );
-        if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $expires ) ) $expires = '';
 
         if ( ! $key ) wp_send_json_error( 'No key.' );
 
@@ -363,7 +299,6 @@ class LLMSTXT_Admin {
         $opts['pro_tier']        = $tier;
         $opts['pro_max_urls']    = $max_urls;
         $opts['pro_email_mask']  = $email;
-        $opts['pro_expires']     = $expires;   // v1.8.6
         $opts['pro_verified_at'] = current_time( 'mysql' );
         update_option( 'llmstxt_settings', $opts );
 

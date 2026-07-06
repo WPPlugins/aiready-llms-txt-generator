@@ -30,12 +30,6 @@ class LLMSTXT_Visibility_Score {
 			$cached = get_option( self::CACHE_KEY );
 			if ( is_array( $cached ) && isset( $cached['computed_at'] )
 				&& ( time() - $cached['computed_at'] ) < self::CACHE_TTL ) {
-				// v1.9.0: recommendation texts follow the language of the current user, not the language at caching time.
-				if ( 'api' === ( $cached['source'] ?? '' ) ) {
-					$cached['recommendations'] = self::localize_recommendations( $cached );
-				} elseif ( isset( $cached['subScores'] ) && is_array( $cached['subScores'] ) ) {
-					$cached['recommendations'] = self::build_recommendations( $cached['subScores'] );
-				}
 				return $cached;
 			}
 		}
@@ -57,7 +51,6 @@ class LLMSTXT_Visibility_Score {
 		if ( $mode === 'pro' && $key ) {
 			$api_result = self::call_backend( $site_url, $key );
 			if ( $api_result && isset( $api_result['total'] ) ) {
-				$api_result['recommendations'] = self::localize_recommendations( $api_result ); // v1.9.0
 				$api_result['computed_at'] = time();
 				$api_result['source']      = 'api';
 				update_option( self::CACHE_KEY, $api_result );
@@ -75,42 +68,6 @@ class LLMSTXT_Visibility_Score {
 		update_option( self::CACHE_KEY, $result );
 		self::append_snapshot( (int) $result['total'], $result['tier'] ?? 'critical' );
 		return $result;
-	}
-
-	/**
-	 * Pro mode (v1.9.0): the server sends its recommendations in English. Rebuild their texts from the
-	 * recommendation id so that they appear in the site language. Unknown ids are passed through unchanged.
-	 */
-	private static function localize_recommendations( array $api ): array {
-		$subs  = (array) ( $api['subScores'] ?? [] );
-		$local = [];
-		foreach ( self::build_recommendations( $subs ) as $rec ) {
-			$local[ (string) $rec['id'] ] = $rec;
-		}
-		$out = [];
-		foreach ( (array) ( $api['recommendations'] ?? [] ) as $rec ) {
-			if ( ! is_array( $rec ) ) continue;
-			$id = (string) ( $rec['id'] ?? '' );
-			if ( 'add-schema-org' === $id ) {
-				$missing = array_slice( array_map( 'strval', (array) ( $subs['schemaOrg']['missingTypes'] ?? [] ) ), 0, 3 );
-				$rec['title'] = $missing
-					/* translators: %s: comma-separated list of Schema.org types, e.g. "Product, FAQPage" */
-					? sprintf( __( 'Add Schema.org markup: %s', 'aiready-llms-txt-generator' ), implode( ', ', $missing ) )
-					: __( 'Improve Schema.org coverage', 'aiready-llms-txt-generator' );
-				$rec['description'] = __( 'AI assistants need Schema.org Product markup with price to recommend your products.', 'aiready-llms-txt-generator' );
-				if ( isset( $rec['action']['text'] ) ) {
-					$rec['action']['text'] = __( 'Read guide', 'aiready-llms-txt-generator' );
-				}
-				// v1.9.2: the guide link follows the language of the current user as well.
-				if ( str_contains( (string) ( $rec['action']['href'] ?? '' ), '/wissen/schema-org-online-shops' ) ) {
-					$rec['action']['href'] = llmstxt_site_url( 'schema-guide' );
-				}
-			} elseif ( isset( $local[ $id ] ) ) {
-				$rec = $local[ $id ];
-			}
-			$out[] = $rec;
-		}
-		return $out;
 	}
 
 	/**
@@ -271,39 +228,15 @@ class LLMSTXT_Visibility_Score {
 			return [ 'score' => 50, 'note' => 'robots.txt not found — neutral score' ];
 		}
 
-		// v1.9.0: documented AI agents, weighted like the aiready.tools engine (critical 3, high 2, medium 1, low 0.5).
-		$bots = [
-			'GPTBot'             => 3,
-			'OAI-SearchBot'      => 3,
-			'ClaudeBot'          => 3,
-			'Claude-SearchBot'   => 3,
-			'PerplexityBot'      => 3,
-			'Google-Extended'    => 3,
-			'Claude-User'        => 2,
-			'Applebot-Extended'  => 2,
-			'Meta-ExternalAgent' => 2,
-			'Bytespider'         => 1,
-			'CCBot'              => 0.5,
-		];
-		// User-triggered fetchers: listed for information, not scored. OpenAI and Perplexity state that
-		// robots.txt rules may not apply to fetches a user asked for.
-		$info_bots = [ 'ChatGPT-User', 'Perplexity-User' ];
-		$rules     = self::parse_robots( $robots );
-		$allowed   = [];
-		$earned    = 0.0;
-		$weight    = 0.0;
-		foreach ( $bots as $bot => $w ) {
-			$ok              = ! self::robots_blocks( $rules, $bot );
-			$allowed[ $bot ] = $ok;
-			$weight         += $w;
-			if ( $ok ) $earned += $w;
-		}
-		$info = [];
-		foreach ( $info_bots as $bot ) {
-			$info[ $bot ] = ! self::robots_blocks( $rules, $bot );
+		$bots = [ 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bytespider', 'CCBot' ];
+		$allowed = [];
+		foreach ( $bots as $bot ) {
+			$pattern = '/User-agent:\s*' . preg_quote( $bot, '/' )
+				. '\s*\n[^]]*?Disallow:\s*\/\s*$/im';
+			$allowed[ $bot ] = ! (bool) preg_match( $pattern, $robots );
 		}
 		$allowed_count = count( array_filter( $allowed ) );
-		$score = (int) round( $earned / $weight * 100 );
+		$score = (int) round( $allowed_count / count( $bots ) * 100 );
 
 		// Bonus: explicit Allow on /llms.txt
 		if ( preg_match( '/Allow:\s*\/llms\.txt/i', $robots ) ) {
@@ -315,49 +248,7 @@ class LLMSTXT_Visibility_Score {
 			'bots'         => $allowed,
 			'allowedCount' => $allowed_count,
 			'totalBots'    => count( $bots ),
-			'infoBots'     => $info,
 		];
-	}
-
-	/**
-	 * Parse robots.txt into groups (v1.9.0): [ lowercase user-agent => [ 'allow' => [], 'disallow' => [] ] ].
-	 * Consecutive User-agent lines share the rules that follow; a User-agent line after rules starts a new group.
-	 */
-	private static function parse_robots( string $robots ): array {
-		$rules    = [];
-		$agents   = [];
-		$in_rules = false;
-		foreach ( preg_split( '/\r\n|\r|\n/', $robots ) as $line ) {
-			$line = trim( (string) preg_replace( '/#.*$/', '', (string) $line ) );
-			if ( '' === $line ) continue;
-			if ( preg_match( '/^user-agent\s*:\s*(.+)$/i', $line, $m ) ) {
-				if ( $in_rules ) {
-					$agents   = [];
-					$in_rules = false;
-				}
-				$agents[] = strtolower( trim( $m[1] ) );
-				continue;
-			}
-			if ( preg_match( '/^(allow|disallow)\s*:\s*(.*)$/i', $line, $m ) ) {
-				$in_rules = true;
-				foreach ( $agents as $agent ) {
-					$rules[ $agent ][ strtolower( $m[1] ) ][] = trim( $m[2] );
-				}
-			}
-		}
-		return $rules;
-	}
-
-	/**
-	 * True if the whole site is closed to this agent (v1.9.0): its own group, otherwise the "*" group,
-	 * has "Disallow: /" without an "Allow: /" of the same length.
-	 */
-	private static function robots_blocks( array $rules, string $bot ): bool {
-		$group    = $rules[ strtolower( $bot ) ] ?? ( $rules['*'] ?? [] );
-		$disallow = (array) ( $group['disallow'] ?? [] );
-		$allow    = (array) ( $group['allow'] ?? [] );
-		$closed   = in_array( '/', $disallow, true ) || in_array( '/*', $disallow, true );
-		return $closed && ! in_array( '/', $allow, true ) && ! in_array( '/*', $allow, true );
 	}
 
 	/**
@@ -406,7 +297,6 @@ class LLMSTXT_Visibility_Score {
 		$meta_keys = [ '_yoast_wpseo_meta-robots-noindex', 'rank_math_robots', '_aioseo_noindex' ];
 		$count = 0;
 		foreach ( $meta_keys as $mk ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- fixed meta keys, no user input; the count is part of the score, which is cached as a whole.
 			$c = (int) $wpdb->get_var( $wpdb->prepare(
 				"SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta}
 				 WHERE meta_key = %s AND meta_value != '' AND meta_value != '0'",
@@ -422,7 +312,6 @@ class LLMSTXT_Visibility_Score {
 	 */
 	private static function count_wp_noindex_in_llms( string $llms ): int {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- fixed meta keys, no user input; the count is part of the score, which is cached as a whole.
 		$ids = $wpdb->get_col( "
 			SELECT DISTINCT pm.post_id FROM {$wpdb->postmeta} pm
 			WHERE pm.meta_key IN ( '_yoast_wpseo_meta-robots-noindex', 'rank_math_robots', '_aioseo_noindex' )
@@ -465,7 +354,7 @@ class LLMSTXT_Visibility_Score {
 				'severity'    => 'high',
 				'action'      => [
 					'type' => 'link',
-					'href' => llmstxt_site_url( 'schema-guide' ),
+					'href' => 'https://llmstxtgenerator.de/wissen/schema-org-online-shops/',
 					'text' => __( 'Read guide', 'aiready-llms-txt-generator' ),
 				],
 			];
@@ -515,7 +404,7 @@ class LLMSTXT_Visibility_Score {
 					'severity'    => 'medium',
 					'action'      => [
 						'type'    => 'show-snippet',
-						'snippet' => implode( "\n\n", array_map( fn( $b ) => "User-agent: $b\nAllow: /", $blocked ) ), // v1.9.0: the bots that are actually blocked
+						'snippet' => "User-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /",
 						'text'    => __( 'Show snippet', 'aiready-llms-txt-generator' ),
 					],
 				];
@@ -555,7 +444,7 @@ class LLMSTXT_Visibility_Score {
 				'severity'    => 'low',
 				'action'      => [
 					'type' => 'link',
-					'href' => llmstxt_site_url( 'pro' ),
+					'href' => 'https://llmstxtgenerator.de/pro/',
 					'text' => __( 'See Pro plans', 'aiready-llms-txt-generator' ),
 				],
 			];
@@ -759,7 +648,6 @@ class LLMSTXT_Visibility_Score {
 
 		return [
 			'bots'           => $sub['bots'] ?? [],
-			'infoBots'       => $sub['infoBots'] ?? [],
 			'allowedCount'   => $sub['allowedCount'] ?? 0,
 			'totalBots'      => $sub['totalBots']    ?? 6,
 			'hasLlmsAllow'   => $has_llms_allow,

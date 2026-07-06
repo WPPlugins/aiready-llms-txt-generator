@@ -48,7 +48,7 @@ $tier_col   = $score === null ? '#cbd2db' : LLMSTXT_Visibility_Score::tier_color
 				<p>
 					<?php esc_html_e( 'Pro mode crawls 10–50 sample pages and scores titles, meta descriptions, H1 tags, alt-tag coverage and Open Graph tags per page.', 'aiready-llms-txt-generator' ); ?>
 				</p>
-				<a href="<?php echo esc_url( llmstxt_site_url( 'pro' ) ); ?>" target="_blank" rel="noopener" class="button button-primary">
+				<a href="https://llmstxtgenerator.de/pro/" target="_blank" rel="noopener" class="button button-primary">
 					<?php esc_html_e( 'See Pro plans →', 'aiready-llms-txt-generator' ); ?>
 				</a>
 			</div>

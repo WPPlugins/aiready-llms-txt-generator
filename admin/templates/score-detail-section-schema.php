@@ -121,7 +121,7 @@ $tier_col = LLMSTXT_Visibility_Score::tier_color( $score );
 				);
 				?>
 			</span>
-			<a href="<?php echo esc_url( llmstxt_site_url( 'schema-guide' ) ); ?>" target="_blank" rel="noopener" class="button button-secondary">
+			<a href="https://llmstxtgenerator.de/wissen/schema-org-online-shops/" target="_blank" rel="noopener" class="button button-secondary">
 				<?php esc_html_e( 'Read guide →', 'aiready-llms-txt-generator' ); ?>
 			</a>
 		</div>

@@ -84,8 +84,7 @@ class LLMSTXT_File_Writer {
 		//    German umlauts and all non-ASCII chars render incorrectly.
 		LLMSTXT_Htaccess::insert();
 
-		// v1.9.2: the status line describes llms.txt. Before, the file written last (llms-full.txt) set the line count.
-		if ( $ok && 'standard' === $type ) {
+		if ( $ok ) {
 			update_option(
 				'llmstxt_file_info',
 				array(

@@ -142,9 +142,6 @@
 .llmstxt-feature-list { margin: 10px 0; padding: 0; list-style: none; }
 .llmstxt-feature-list li { font-size: .85rem; padding: 4px 0; color: #374151; }
 .llmstxt-upsell-btn { width: 100%; justify-content: center; margin-top: 12px; text-align: center; }
-/* v1.8.9: long labels (e.g. German "Vollständiges GEO-Audit auf aiready.tools öffnen →") wrap inside the button
-   instead of running past it – WordPress core sets .button to white-space:nowrap and a fixed line-height */
-.wp-core-ui .button.llmstxt-upsell-btn { display: flex; align-items: center; white-space: normal; height: auto; min-height: 32px; line-height: 1.35; padding: 7px 12px; box-sizing: border-box; max-width: 100%; overflow-wrap: break-word; }
 
 /* URL list — v1.5.3: clear file labels + full path visible (no more ellipsis cut) */
 .llmstxt-url-list { display: flex; flex-direction: column; gap: 12px; }
@@ -278,17 +275,3 @@
 .llmstxt-bottom-refresh__btn.is-spinning .dashicons { animation: lvc-spin 1s linear infinite; }
 .llmstxt-bottom-refresh__btn:disabled,
 .llmstxt-bottom-refresh__btn.is-spinning { opacity: .8; cursor: wait; }
-/* v1.7.0/1.7.1: Product Drill-Down result line + chip (HTML/CSS, readable at every size) */
-.llmstxt-dd-result{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
-.llmstxt-dd-result em{display:block;width:100%;color:#b45309;font-style:normal}
-.llmstxt-dd-chip{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;white-space:nowrap;box-sizing:border-box;flex:none;
-  color:#e8ecf2;background:#0c1018;border:1.5px solid transparent;border-radius:999px;padding:5px 11px 5px 8px;
-  background-image:linear-gradient(#0c1018,#0c1018),linear-gradient(90deg,#60a5fa,#34d399);background-origin:border-box;background-clip:padding-box,border-box;
-  font-size:12px;font-weight:700;line-height:1;letter-spacing:.01em;text-transform:none}
-.llmstxt-dd-chip i{flex:none;width:15px;height:15px;background:url(img/drilldown-icon.svg) center/contain no-repeat}
-.llmstxt-dd-chip .pro{background:linear-gradient(90deg,#f59e0b,#d97706);color:#0c1018;font-size:9px;font-weight:800;letter-spacing:.06em;padding:3px 6px;border-radius:999px}
-.llmstxt-feature-list li .llmstxt-dd-chip{margin:2px 0}
-
-/* v1.7.2 review notice */
-.llmstxt-review-notice p{margin:.5em 0}
-.llmstxt-review-notice .button-link{color:#646970;text-decoration:underline;margin-left:6px}

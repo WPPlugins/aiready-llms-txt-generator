@@ -24,8 +24,7 @@
           .addClass('llmstxt-status__indicator--ok');
         $('.llmstxt-status__info strong').text(s.isLive || 'llms.txt is live');
         if (res.data.updated) {
-          $('.llmstxt-status__meta').first().text( // v1.8.3: only the first line, not the drill-down and auto-update lines
-
+          $('.llmstxt-status__meta').text(
             (s.lastUpdated || 'Last updated:') + ' ' + res.data.updated +
             ' · ' + res.data.lines + ' ' + (s.lines || 'lines')
           );
@@ -94,14 +93,11 @@
         const features = data.features || {};
         const maxUrls  = features.maxUrls || 0;
         const email    = data.email || '';
-        const expires  = data.expires || '';
-        const isTrial  = /trial/i.test(plan);
 
-        const tierLabel = isTrial           ? (s.tierTrial    || '30-day trial (Pro Business)')
-                        : tier === 'solo'   ? (s.tierSolo     || 'Pro Solo')
+        const tierLabel = tier === 'solo'   ? (s.tierSolo     || 'Pro Solo')
                         : tier === 'agency' ? (s.tierAgency   || 'Agency')
                         :                     (s.tierBusiness || 'Pro Business');
-        const urlLine = ''; // v1.9.1: no per-plan URL limit in the plugin (a Pro run reads the same amount in every plan)
+        const urlLine = maxUrls ? ' · ' + (s.urlLimit || 'URL limit') + ': ' + maxUrls.toLocaleString() : '';
 
         $status.css('color', '#166534').text(
           (s.keyValid || '✅ Pro key valid') + ' · ' + tierLabel + urlLine + ' · ' + (s.saving || 'Saving…')
@@ -114,7 +110,6 @@
           tier:     tier,
           max_urls: maxUrls,
           email:    email,
-          expires:  expires,
         }).always(function () { location.reload(); });
       } else {
         $status.css('color', '#991b1b').text((s.keyInvalid || '❌ Invalid key') + ': ' + res.data);
@@ -138,18 +133,6 @@
   // ── Dismiss notice ────────────────────────────────────────────────────────
   $(document).on('click', '[data-llmstxt-notice] .notice-dismiss', function () {
     $.post(cfg.ajaxUrl, { action: 'llmstxt_dismiss_notice', nonce: cfg.nonce });
-  });
-
-  // ── v1.7.2: one-time review request (later = 30 days, done/never = permanent) ──
-  function reviewNotice(state) {
-    $.post(cfg.ajaxUrl, { action: 'llmstxt_review_notice', nonce: cfg.nonce, state: state });
-    $('[data-llmstxt-review-notice]').slideUp(150);
-  }
-  $(document).on('click', '[data-llmstxt-review-notice] [data-llmstxt-review]', function () {
-    reviewNotice($(this).data('llmstxt-review'));           // link keeps its default (opens WP.org)
-  });
-  $(document).on('click', '[data-llmstxt-review-notice] .notice-dismiss', function () {
-    reviewNotice('later');
   });
 
 }(jQuery));

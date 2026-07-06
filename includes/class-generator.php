@@ -42,19 +42,11 @@ class LLMSTXT_Generator {
 	public function generate_and_save(): bool {
 		$mode = $this->opts['mode'] ?? 'free';
 
-		$ok = ( 'pro' === $mode && ! empty( $this->opts['pro_key'] ) )
-			? $this->generate_pro()
-			: $this->generate_free();
-
-		// v1.7.2: remember first successful generation + count (used for the one-time review notice)
-		if ( $ok ) {
-			if ( ! get_option( 'llmstxt_first_generated' ) ) {
-				update_option( 'llmstxt_first_generated', time(), false );
-			}
-			update_option( 'llmstxt_generate_count', (int) get_option( 'llmstxt_generate_count', 0 ) + 1, false );
+		if ( 'pro' === $mode && ! empty( $this->opts['pro_key'] ) ) {
+			return $this->generate_pro();
 		}
 
-		return $ok;
+		return $this->generate_free();
 	}
 
 	// ── Pro mode (API) ────────────────────────────────────────────────────────
@@ -64,53 +56,19 @@ class LLMSTXT_Generator {
 	 */
 	private function generate_pro(): bool {
 		$client = new LLMSTXT_API_Client( $this->opts['pro_key'] );
-		$result = $client->generate( home_url(), $this->pro_product_payload() ); // v1.8.0
+		$result = $client->generate( home_url() );
 
 		if ( is_wp_error( $result ) ) {
 			update_option( 'llmstxt_last_error', $result->get_error_message() );
 			return false;
 		}
 
-		// v1.7.3: filter and domain check run BEFORE anything is written.
-		$files = array();
+		$written = false;
 		foreach ( $result as $filename => $content ) {
 			$type    = ( 'llms-full.txt' === $filename ) ? 'full' : 'standard';
 			$content = $this->sanitize_api_content( (string) $content );
-			/** This filter is documented in build_content(). Since 1.7.3 it also runs in Pro mode. */
-			$content = (string) apply_filters( 'llmstxt_content', $content, $type );
-			$files[] = array( $type, $content );
-		}
-
-		foreach ( $files as $file ) {
-			$report = self::domain_report( $file[1] );
-			if ( $report['conflict'] ) {
-				update_option( 'llmstxt_domain_conflict', $report + array( 'time' => current_time( 'mysql' ) ), false );
-				update_option(
-					'llmstxt_last_error',
-					sprintf(
-						/* translators: 1: foreign host name(s), 2: host name of this site */
-						__( 'Domain conflict: the generated file points to %1$s, but this site runs on %2$s. The file was not written. Run "Generate now" again in a few minutes; if the message persists, check your sitemap for old URLs.', 'aiready-llms-txt-generator' ),
-						implode( ', ', $report['hosts'] ? $report['hosts'] : array( $report['source_host'] ) ),
-						$report['home']
-					)
-				);
-				return false;
-			}
-		}
-
-		$written = false;
-		foreach ( $files as $file ) {
-			if ( LLMSTXT_File_Writer::write( $file[1], $file[0] ) ) {
+			if ( LLMSTXT_File_Writer::write( $content, $type ) ) {
 				$written = true;
-				/**
-				 * Fires after a llms file has been written.
-				 *
-				 * @since 1.7.3
-				 * @param string $filename 'llms.txt' or 'llms-full.txt'.
-				 * @param string $content  Written content.
-				 * @param string $mode     'pro' or 'free'.
-				 */
-				do_action( 'llmstxt_after_write', 'full' === $file[0] ? 'llms-full.txt' : 'llms.txt', $file[1], 'pro' );
 			}
 		}
 
@@ -120,9 +78,6 @@ class LLMSTXT_Generator {
 		}
 
 		update_option( 'llmstxt_last_generated', current_time( 'mysql' ) );
-		update_option( 'llmstxt_last_pro_meta', $client->last_meta );   // v1.7.0: Drill-Down counters + partial flag
-		update_option( 'llmstxt_generated_host', self::norm_host( home_url() ) );   // v1.7.3: host drift detection
-		delete_option( 'llmstxt_domain_conflict' );
 		delete_option( 'llmstxt_last_error' );
 		return true;
 	}
@@ -157,95 +112,6 @@ class LLMSTXT_Generator {
 		return $content;
 	}
 
-	// ── v1.7.3: Domain consistency ───────────────────────────────────────────
-
-	/**
-	 * Normalise a URL or host: lowercase, no port, no leading "www.".
-	 *
-	 * @param string $url_or_host URL or bare host.
-	 * @return string
-	 */
-	public static function norm_host( string $url_or_host ): string {
-		$host = str_contains( $url_or_host, '://' ) ? (string) wp_parse_url( $url_or_host, PHP_URL_HOST ) : $url_or_host;
-		$host = strtolower( trim( $host, " .\t\n\r" ) );
-		return (string) preg_replace( '/^www\./', '', $host );
-	}
-
-	/**
-	 * Check whether the URLs in a llms.txt belong to the current site.
-	 *
-	 * A conflict is reported when the "Source:"/"Quelle:" header points to another
-	 * host, or when at least half of all linked URLs point to other hosts (typical
-	 * after moving a site from a staging to a live domain).
-	 *
-	 * @param string $content File content.
-	 * @return array{home:string,total:int,foreign:int,hosts:array<int,string>,source_host:string,conflict:bool}
-	 */
-	public static function domain_report( string $content ): array {
-		$home    = self::norm_host( home_url() );
-		$allowed = (array) apply_filters( 'llmstxt_allowed_hosts', array( $home, 'llmstxtgenerator.de', 'aiready.tools' ) );
-		$allowed = array_map( array( __CLASS__, 'norm_host' ), $allowed );
-
-		$source_host = '';
-		if ( preg_match( '/(?:Quelle|Source):\s*(https?:\/\/[^\s)]+)/iu', $content, $m ) ) {
-			$source_host = self::norm_host( $m[1] );
-		}
-
-		preg_match_all( '#https?://[^\s<>"\'()\[\]]+#i', $content, $all );
-		$total   = 0;
-		$foreign = 0;
-		$hosts   = array();
-		foreach ( $all[0] as $url ) {
-			$host = self::norm_host( $url );
-			if ( '' === $host || in_array( $host, array( 'llmstxtgenerator.de', 'aiready.tools' ), true ) ) {
-				continue; // generator credit lines are not site links
-			}
-			++$total;
-			if ( ! in_array( $host, $allowed, true ) ) {
-				++$foreign;
-				$hosts[ $host ] = true;
-			}
-		}
-
-		$source_bad = ( '' !== $source_host && ! in_array( $source_host, $allowed, true ) );
-		$share_bad  = ( $total > 0 && ( $foreign / $total ) >= 0.5 );
-
-		return array(
-			'home'        => $home,
-			'total'       => $total,
-			'foreign'     => $foreign,
-			'hosts'       => array_slice( array_keys( $hosts ), 0, 5 ),
-			'source_host' => $source_host,
-			'conflict'    => $source_bad || $share_bad,
-		);
-	}
-
-	/**
-	 * v1.8.0: ordered product URLs for the Pro API. Only URLs leave the site, never revenue figures.
-	 * With WooCommerce active the list is always sent, so the server lists exactly these products
-	 * (an empty list means: no products, e.g. when "WooCommerce products" is switched off).
-	 *
-	 * @return array<string,mixed>
-	 */
-	private function pro_product_payload(): array {
-		if ( ! class_exists( 'WooCommerce' ) ) {
-			return array();
-		}
-		$s    = LLMSTXT_Product_Selector::settings( $this->opts );
-		$urls = array();
-		if ( ! empty( $this->opts['include_products'] ) ) {
-			$sel = LLMSTXT_Product_Selector::select( $this->opts, max( $s['max_llms'], $s['max_full'] ) );
-			$urls = LLMSTXT_Product_Selector::payload_items( $sel['ids'] ); // v1.8.1: public product data, the server no longer crawls these pages
-			LLMSTXT_Product_Selector::remember( $sel, 'pro' );
-		}
-		return array(
-			'products'          => $urls,
-			'product_base'      => LLMSTXT_Product_Selector::product_base_path(),
-			'max_products'      => $s['max_llms'],
-			'max_products_full' => $s['max_full'],
-		);
-	}
-
 	// ── Free mode (standalone) ────────────────────────────────────────────────
 
 	/**
@@ -264,11 +130,6 @@ class LLMSTXT_Generator {
 
 		// Also cache for /llms-full.txt (same content in free mode).
 		LLMSTXT_File_Writer::write( $content, 'full' );
-
-		/** This action is documented in generate_pro(). */
-		do_action( 'llmstxt_after_write', 'llms.txt', $content, 'free' );
-		update_option( 'llmstxt_generated_host', self::norm_host( home_url() ) );   // v1.7.3
-		delete_option( 'llmstxt_domain_conflict' );
 
 		update_option( 'llmstxt_last_generated', current_time( 'mysql' ) );
 		delete_option( 'llmstxt_last_error' );
@@ -675,7 +536,7 @@ class LLMSTXT_Generator {
 	 * @return string Clean plain text.
 	 */
 	private function clean_text( string $text ): string {
-		$text = LLMSTXT_Product_Selector::plain( $text ); // v1.8.4: paragraphs and list items keep their separation
+		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		$text = preg_replace( '/\s*[\x{00B7}\x{2022}\x{2019}]\s*/u', ' ', $text ) ?? $text;
 
 		if ( $this->site_name ) {
