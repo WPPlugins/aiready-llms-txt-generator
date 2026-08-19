@@ -2,9 +2,9 @@
 Contributors: aireadytools
 Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,15 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.6.4 =
+
+- **WordPress 7.1 compatibility verified — "Tested up to" bumped from 7.0 to 7.1.** The plugin was run through a full test cycle on a fresh WordPress 7.1 install (PHP 8.3, WooCommerce 11.0, `WP_DEBUG` on): activation and rewrite rules, `/llms.txt` and `/llms-full.txt` delivery, both admin pages, every AJAX endpoint (generate, preview, key verification, score refresh, score details, re-crawl gate, notice dismiss), the JSON/CSV score export, the REST regeneration webhook, WooCommerce product output with prices/SKU/stock, and the WP-Cron auto-regeneration — zero PHP notices, zero JavaScript console errors. Plugin Check reports 0 errors.
+- No functional code changes. Safe upgrade.
+
+= 1.6.4 =
+
+WordPress 7.1 compatibility verified, "Tested up to" honestly bumped to 7.1. No functional changes. Safe upgrade.
 
 = 1.6.3 =
 
@@ -381,6 +390,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.6.4 =
+WordPress 7.1 compatibility verified; "Tested up to" bumped to 7.1. No functional changes — safe upgrade.
 
 = 1.6.2 =
 i18n fix: the main plugin page is now fully German on German installs (27 previously-English strings translated). No functional changes — safe upgrade.
