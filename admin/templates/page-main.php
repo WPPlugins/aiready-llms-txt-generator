@@ -1,4 +1,9 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php
+  // v1.7.0: Product Drill-Down badge (DE/EN) + result of the last Pro generation
+  $llmstxt_badge    = LLMSTXT_URL . 'admin/img/drilldown-badge-' . ( str_starts_with( get_locale(), 'de' ) ? 'de' : 'en' ) . '.svg';
+  $llmstxt_pro_meta = ( $mode === 'pro' ) ? (array) get_option( 'llmstxt_last_pro_meta', [] ) : [];
+?>
 <div class="wrap llmstxt-wrap">
 
   <div class="llmstxt-header">
@@ -47,6 +52,21 @@
                   printf( esc_html__( '%d lines', 'aiready-llms-txt-generator' ), (int) ( $file_info['lines'] ?? 0 ) ); ?>
                 <?php endif; ?>
               </span>
+              <?php if ( $mode === 'pro' && ! empty( $llmstxt_pro_meta ) ) : ?>
+              <span class="llmstxt-status__meta llmstxt-dd-result">
+                <img src="<?php echo esc_url( $llmstxt_badge ); ?>" alt="<?php esc_attr_e( 'Product Drill-Down (Pro)', 'aiready-llms-txt-generator' ); ?>" height="22">
+                <?php if ( (int) ( $llmstxt_pro_meta['products_total'] ?? 0 ) > 0 ) :
+                  /* translators: 1: products with price/brand/availability, 2: products found */
+                  printf( esc_html__( '%1$d of %2$d products written with price, brand and availability.', 'aiready-llms-txt-generator' ), (int) ( $llmstxt_pro_meta['products_with_data'] ?? 0 ), (int) $llmstxt_pro_meta['products_total'] );
+                else :
+                  esc_html_e( 'No product pages found in the crawl.', 'aiready-llms-txt-generator' );
+                endif; ?>
+                <?php if ( ! empty( $llmstxt_pro_meta['partial'] ) ) : ?>
+                  <em><?php /* translators: %d: number of crawled pages */
+                  printf( esc_html__( 'Partial result: %d pages captured – your server answered slowly, remaining pages follow on the next run.', 'aiready-llms-txt-generator' ), (int) ( $llmstxt_pro_meta['pages_crawled'] ?? 0 ) ); ?></em>
+                <?php endif; ?>
+              </span>
+              <?php endif; ?>
             </div>
             <a href="<?php echo esc_url( $site_url ); ?>" target="_blank" class="button button-secondary"><?php esc_html_e( 'View →', 'aiready-llms-txt-generator' ); ?></a>
           <?php else : ?>
@@ -104,7 +124,7 @@
               <input type="radio" name="llmstxt_settings[mode]" value="pro" <?php checked( ( $opts['mode'] ?? 'free' ), 'pro' ); ?>>
               <span class="llmstxt-radio__label">
                 <strong><?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?> ⚡</strong>
-                <small><?php esc_html_e( 'Uses llmstxtgenerator.de API – Solo, Business or Agency tier (drill-down, intent routing, 5 formats)', 'aiready-llms-txt-generator' ); ?></small>
+                <small><?php esc_html_e( 'Uses the llmstxtgenerator.de crawler – Product Drill-Down (price, brand, availability, rating, SKU), intent routing, 5 formats', 'aiready-llms-txt-generator' ); ?></small>
               </span>
             </label>
           </div>
@@ -262,7 +282,7 @@
           </p>
         <?php endif; ?>
         <ul class="llmstxt-feature-list">
-          <li><?php esc_html_e( '✅ Product Drill-Down', 'aiready-llms-txt-generator' ); ?></li>
+          <li><?php esc_html_e( '✅ Product Drill-Down', 'aiready-llms-txt-generator' ); ?> <img src="<?php echo esc_url( $llmstxt_badge ); ?>" alt="" height="20" style="vertical-align:middle;margin-left:4px"></li>
           <li><?php esc_html_e( '✅ Intent routing (26 question types)', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( '✅ Competitor comparison tables', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( '✅ 5 file formats (llms.txt, llms-full.txt, robots, JSON, CSV)', 'aiready-llms-txt-generator' ); ?></li>
@@ -284,7 +304,7 @@
         <h3>🚀 <?php esc_html_e( 'Upgrade to Pro', 'aiready-llms-txt-generator' ); ?></h3>
         <p><?php esc_html_e( 'The free version reads your site data. Pro uses our full crawler with:', 'aiready-llms-txt-generator' ); ?></p>
         <ul class="llmstxt-feature-list">
-          <li><?php esc_html_e( 'Product Drill-Down (price, SKU, specs)', 'aiready-llms-txt-generator' ); ?></li>
+          <li><?php esc_html_e( 'Product Drill-Down: price, brand, availability, rating and SKU per product', 'aiready-llms-txt-generator' ); ?> <img src="<?php echo esc_url( $llmstxt_badge ); ?>" alt="" height="20" style="vertical-align:middle;margin-left:4px"></li>
           <li><?php esc_html_e( 'Intent routing (26 customer question types)', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( 'Competitor comparison tables', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( '5 file formats incl. llms-full.txt', 'aiready-llms-txt-generator' ); ?></li>

@@ -36,11 +36,14 @@ class LLMSTXT_API_Client {
      * Generate llms.txt via API for a given URL.
      * Returns array ['llms.txt' => '...', 'llms-full.txt' => '...'] or WP_Error.
      */
+    /** @var array Meta of the last generate() call (v1.7.0). */
+    public array $last_meta = [];
+
     public function generate( string $url ): array|WP_Error {
         $response = wp_remote_post(
             $this->base_url . 'wp-generate.php',
             [
-                'timeout'   => 60,
+                'timeout'   => 90,   // v1.7.0: server guarantees a reply within ~50 s (partial results if needed)
                 'sslverify' => true,
                 'headers'   => [
                     'Content-Type'     => 'application/json',
@@ -81,6 +84,14 @@ class LLMSTXT_API_Client {
             $msg = $body['error'] ?? __( 'Unknown API error.', 'aiready-llms-txt-generator' );
             return new WP_Error( 'api_error', $msg );
         }
+
+        // v1.7.0: keep response meta (Product Drill-Down counters, partial flag) for the admin UI
+        $this->last_meta = [
+            'pages_crawled'      => (int) ( $body['pages_crawled'] ?? 0 ),
+            'products_total'     => (int) ( $body['products_total'] ?? 0 ),
+            'products_with_data' => (int) ( $body['products_with_data'] ?? 0 ),
+            'partial'            => ! empty( $body['partial'] ),
+        ];
 
         return $body['files']; // ['llms.txt' => '...', 'llms-full.txt' => '...']
     }

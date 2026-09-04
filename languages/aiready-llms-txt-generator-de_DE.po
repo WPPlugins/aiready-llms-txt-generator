@@ -917,3 +917,21 @@ msgstr "★ Jetzt bewerten"
 
 msgid "No thanks"
 msgstr "Nein danke"
+
+msgid "Uses the llmstxtgenerator.de crawler – Product Drill-Down (price, brand, availability, rating, SKU), intent routing, 5 formats"
+msgstr "Nutzt den llmstxtgenerator.de-Crawler – Produkt-Drill-Down (Preis, Marke, Verfügbarkeit, Bewertung, SKU), Intent-Routing, 5 Formate"
+
+msgid "Product Drill-Down: price, brand, availability, rating and SKU per product"
+msgstr "Produkt-Drill-Down: Preis, Marke, Verfügbarkeit, Bewertung und SKU pro Produkt"
+
+msgid "Product Drill-Down (Pro)"
+msgstr "Produkt-Drill-Down (Pro)"
+
+msgid "%1$d of %2$d products written with price, brand and availability."
+msgstr "%1$d von %2$d Produkten mit Preis, Marke und Verfügbarkeit geschrieben."
+
+msgid "No product pages found in the crawl."
+msgstr "Im Crawl wurden keine Produktseiten gefunden."
+
+msgid "Partial result: %d pages captured – your server answered slowly, remaining pages follow on the next run."
+msgstr "Teilergebnis: %d Seiten erfasst – Ihr Server antwortete langsam, die restlichen Seiten folgen beim nächsten Lauf."

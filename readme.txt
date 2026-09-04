@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.4
+Stable tag: 1.7.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Auto-generate llms.txt + AI Visibility Score for ChatGPT, Claude & Perplexity. F
 
 **llms.txt** is the emerging standard for helping AI assistants understand your website — like robots.txt for search engines, but for ChatGPT, Claude, and Perplexity.
 
-Most llms.txt plugins generate a static list of links. This plugin goes further: it builds structured, AI-optimised content from your WordPress data — with real product prices, stock status, categories, and short descriptions included out of the box. The Pro API adds capabilities no other plugin offers: per-product drill-down with SKU and specifications, intent routing for 26 customer question types, and auto-generated comparison tables.
+Most llms.txt plugins generate a static list of links. This plugin goes further: it builds structured, AI-optimised content from your WordPress data — with real product prices, stock status, categories, and short descriptions included out of the box. The Pro crawler adds the **Product Drill-Down**: every product page is read and written to llms.txt with price, brand, availability, rating and SKU from its Product structured data – plus intent routing for 26 customer question types and auto-generated comparison tables.
 
 = What makes this plugin different? =
 
@@ -171,8 +171,16 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 4. AI Visibility Score Detail-Seite (NEU in 1.5.0) — Header mit größerem Dial, Tier-Label und Action-Buttons (Export JSON, Export CSV als ZIP, Re-Crawl Pro), darunter alle fünf Drilldown-Sektionen mit Tabellen, Check-Grids und Snippet-Box / AI Visibility Score detail page (NEW in 1.5.0) — header with larger dial, tier label and action buttons (Export JSON, Export CSV ZIP, Re-Crawl Pro), followed by all five drilldown sections with tables, check grids and snippet box
 5. Content-Qualität-Drilldown (Pro) — pro Stichproben-Seite werden Titel-Länge, Meta-Description, H1, Alt-Tag-Quote und Open-Graph-Tags einzeln bewertet (10/25/50 Seiten je nach Tier) / Content quality drilldown (Pro) — per sampled page, title length, meta description, H1, alt-tag ratio and Open Graph tags are scored individually (10/25/50 pages by tier)
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
+7. Produkt-Drill-Down (NEU in 1.7.0) — Ergebnis der letzten Pro-Generierung im Dateistatus („111 von 112 Produkten mit Preis, Marke und Verfügbarkeit") und Vergleich der llms.txt-Zeile: Standard-Generator vs. Drill-Down mit Preis · Marke · Verfügbarkeit · Bewertung · Modell / Product Drill-Down (NEW in 1.7.0) — result of the last Pro generation in the file status ("111 of 112 products written with price, brand and availability") and llms.txt line comparison: standard generator vs. drill-down with price · brand · availability · rating · model
 
 == Changelog ==
+
+= 1.7.0 =
+
+- **Product Drill-Down now delivered in Pro mode.** The Pro crawler reads the Product structured data (JSON-LD from WooCommerce, Yoast, Rank Math) of every product page and writes price, brand, availability, rating and SKU into `llms.txt` (`Title (URL): 19.90 EUR · Brand · InStock – description`) and `llms-full.txt` (**Product / Price / Availability / Brand / Rating / Model** block) – the same format the web generator uses. Previously the Pro output contained only title, description and schema type.
+- The admin page shows the result of the last Pro generation: "X of Y products written with price, brand and availability", plus a notice when the server delivered a partial result because your site answered slowly.
+- API timeout raised from 60 to 90 seconds (the server guarantees a reply within ~50 s, delivering a partial file instead of a timeout).
+- New Product Drill-Down badge (DE/EN) in the plugin UI.
 
 = 1.6.4 =
 

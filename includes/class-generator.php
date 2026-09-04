@@ -78,6 +78,7 @@ class LLMSTXT_Generator {
 		}
 
 		update_option( 'llmstxt_last_generated', current_time( 'mysql' ) );
+		update_option( 'llmstxt_last_pro_meta', $client->last_meta );   // v1.7.0: Drill-Down counters + partial flag
 		delete_option( 'llmstxt_last_error' );
 		return true;
 	}
