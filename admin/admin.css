@@ -275,7 +275,13 @@
 .llmstxt-bottom-refresh__btn.is-spinning .dashicons { animation: lvc-spin 1s linear infinite; }
 .llmstxt-bottom-refresh__btn:disabled,
 .llmstxt-bottom-refresh__btn.is-spinning { opacity: .8; cursor: wait; }
-/* v1.7.0: Product Drill-Down result line */
+/* v1.7.0/1.7.1: Product Drill-Down result line + chip (HTML/CSS, readable at every size) */
 .llmstxt-dd-result{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
-.llmstxt-dd-result img{height:22px;width:auto;vertical-align:middle}
 .llmstxt-dd-result em{display:block;width:100%;color:#b45309;font-style:normal}
+.llmstxt-dd-chip{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;white-space:nowrap;box-sizing:border-box;flex:none;
+  color:#e8ecf2;background:#0c1018;border:1.5px solid transparent;border-radius:999px;padding:5px 11px 5px 8px;
+  background-image:linear-gradient(#0c1018,#0c1018),linear-gradient(90deg,#60a5fa,#34d399);background-origin:border-box;background-clip:padding-box,border-box;
+  font-size:12px;font-weight:700;line-height:1;letter-spacing:.01em;text-transform:none}
+.llmstxt-dd-chip i{flex:none;width:15px;height:15px;background:url(img/drilldown-icon.svg) center/contain no-repeat}
+.llmstxt-dd-chip .pro{background:linear-gradient(90deg,#f59e0b,#d97706);color:#0c1018;font-size:9px;font-weight:800;letter-spacing:.06em;padding:3px 6px;border-radius:999px}
+.llmstxt-feature-list li .llmstxt-dd-chip{margin:2px 0}

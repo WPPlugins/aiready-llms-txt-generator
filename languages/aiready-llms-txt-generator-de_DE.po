@@ -935,3 +935,9 @@ msgstr "Im Crawl wurden keine Produktseiten gefunden."
 
 msgid "Partial result: %d pages captured – your server answered slowly, remaining pages follow on the next run."
 msgstr "Teilergebnis: %d Seiten erfasst – Ihr Server antwortete langsam, die restlichen Seiten folgen beim nächsten Lauf."
+
+msgid "Product Drill-Down"
+msgstr "Produkt-Drill-Down"
+
+msgid "– price, brand, availability, rating and SKU per product"
+msgstr "– Preis, Marke, Verfügbarkeit, Bewertung und SKU pro Produkt"
