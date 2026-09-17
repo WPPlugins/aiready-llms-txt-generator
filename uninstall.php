@@ -18,6 +18,9 @@ delete_option( 'llmstxt_file_info' );
 delete_option( 'llmstxt_last_error' );
 delete_option( 'llmstxt_last_generated' );
 delete_option( 'llmstxt_notice_dismissed' );
+delete_option( 'llmstxt_first_generated' );   // v1.7.2
+delete_option( 'llmstxt_generate_count' );    // v1.7.2
+delete_option( 'llmstxt_review_notice' );     // v1.7.2
 
 // ── Remove .htaccess charset rule ─────────────────────────────────────────────
 if ( ! function_exists( 'insert_with_markers' ) ) {

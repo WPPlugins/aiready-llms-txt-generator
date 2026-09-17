@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,11 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.7.2 =
+
+- **One-time review request in the plugin admin.** Seven days after your first successful generation, a single dismissible notice on the plugin's own pages asks for an honest review on WordPress.org – with "Maybe later" (asks again after 30 days) and "Already rated / don't ask again" (never again). It is never shown on other admin screens and never blocks anything. The plugin now remembers the date of the first generation and a generation counter; both options are removed on uninstall.
+- German translation for the new strings included.
 
 = 1.7.1 =
 
@@ -401,6 +406,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.7.2 =
+Adds a single, dismissible review request on the plugin pages (7 days after first generation). No functional changes – safe upgrade.
 
 = 1.6.4 =
 WordPress 7.1 compatibility verified; "Tested up to" bumped to 7.1. No functional changes — safe upgrade.

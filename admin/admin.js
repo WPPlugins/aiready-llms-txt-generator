@@ -135,4 +135,16 @@
     $.post(cfg.ajaxUrl, { action: 'llmstxt_dismiss_notice', nonce: cfg.nonce });
   });
 
+  // ── v1.7.2: one-time review request (later = 30 days, done/never = permanent) ──
+  function reviewNotice(state) {
+    $.post(cfg.ajaxUrl, { action: 'llmstxt_review_notice', nonce: cfg.nonce, state: state });
+    $('[data-llmstxt-review-notice]').slideUp(150);
+  }
+  $(document).on('click', '[data-llmstxt-review-notice] [data-llmstxt-review]', function () {
+    reviewNotice($(this).data('llmstxt-review'));           // link keeps its default (opens WP.org)
+  });
+  $(document).on('click', '[data-llmstxt-review-notice] .notice-dismiss', function () {
+    reviewNotice('later');
+  });
+
 }(jQuery));

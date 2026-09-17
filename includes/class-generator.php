@@ -42,11 +42,19 @@ class LLMSTXT_Generator {
 	public function generate_and_save(): bool {
 		$mode = $this->opts['mode'] ?? 'free';
 
-		if ( 'pro' === $mode && ! empty( $this->opts['pro_key'] ) ) {
-			return $this->generate_pro();
+		$ok = ( 'pro' === $mode && ! empty( $this->opts['pro_key'] ) )
+			? $this->generate_pro()
+			: $this->generate_free();
+
+		// v1.7.2: remember first successful generation + count (used for the one-time review notice)
+		if ( $ok ) {
+			if ( ! get_option( 'llmstxt_first_generated' ) ) {
+				update_option( 'llmstxt_first_generated', time(), false );
+			}
+			update_option( 'llmstxt_generate_count', (int) get_option( 'llmstxt_generate_count', 0 ) + 1, false );
 		}
 
-		return $this->generate_free();
+		return $ok;
 	}
 
 	// ── Pro mode (API) ────────────────────────────────────────────────────────

@@ -12,12 +12,14 @@ class LLMSTXT_Admin {
         add_action( 'wp_ajax_llmstxt_verify_key',         [ __CLASS__, 'ajax_verify_key' ] );
         add_action( 'wp_ajax_llmstxt_preview',            [ __CLASS__, 'ajax_preview' ] );
         add_action( 'wp_ajax_llmstxt_dismiss_notice',     [ __CLASS__, 'ajax_dismiss_notice' ] );
+        add_action( 'wp_ajax_llmstxt_review_notice',      [ __CLASS__, 'ajax_review_notice' ] );   // v1.7.2
         add_action( 'wp_ajax_llmstxt_save_key',           [ __CLASS__, 'ajax_save_key' ] );
         add_action( 'wp_ajax_llmstxt_refresh_score',      [ __CLASS__, 'ajax_refresh_score' ] );
         add_action( 'wp_ajax_llmstxt_refresh_score_details', [ __CLASS__, 'ajax_refresh_score_details' ] );
         add_action( 'wp_ajax_llmstxt_force_recrawl',      [ __CLASS__, 'ajax_force_recrawl' ] );
         add_filter( 'plugin_action_links_' . plugin_basename( LLMSTXT_FILE ), [ __CLASS__, 'plugin_links' ] );
         add_action( 'admin_notices', [ __CLASS__, 'maybe_show_notice' ] );
+        add_action( 'admin_notices', [ __CLASS__, 'maybe_show_review_notice' ] );   // v1.7.2
     }
 
     public static function add_menu(): void {
@@ -256,6 +258,42 @@ class LLMSTXT_Admin {
         check_ajax_referer( 'llmstxt_nonce', 'nonce' );
         update_option( 'llmstxt_notice_dismissed', true );
         wp_send_json_success();
+    }
+
+    /**
+     * v1.7.2: state of the one-time review request. 'later' => shown again after 30 days,
+     * 'done' / 'never' => never shown again. Never nags: only on the plugin's own pages,
+     * only after the first successful generation is at least 7 days old.
+     */
+    public static function ajax_review_notice(): void {
+        check_ajax_referer( 'llmstxt_nonce', 'nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) wp_send_json_error();
+        $state = sanitize_key( wp_unslash( $_POST['state'] ?? 'later' ) );
+        if ( ! in_array( $state, [ 'later', 'done', 'never' ], true ) ) $state = 'later';
+        update_option( 'llmstxt_review_notice', [ 'state' => $state, 'at' => time() ], false );
+        wp_send_json_success();
+    }
+
+    public static function maybe_show_review_notice(): void {
+        $screen = get_current_screen();
+        if ( ! $screen || ! str_contains( $screen->id, 'aiready-llms-txt-generator' ) ) return;   // only on our own pages
+        if ( ! current_user_can( 'manage_options' ) ) return;
+        $first = (int) get_option( 'llmstxt_first_generated', 0 );
+        if ( ! $first || ( time() - $first ) < 7 * DAY_IN_SECONDS ) return;                       // at least 7 days of real use
+        $st = get_option( 'llmstxt_review_notice', [] );
+        if ( is_array( $st ) ) {
+            if ( in_array( $st['state'] ?? '', [ 'done', 'never' ], true ) ) return;
+            if ( ( $st['state'] ?? '' ) === 'later' && ( time() - (int) ( $st['at'] ?? 0 ) ) < 30 * DAY_IN_SECONDS ) return;
+        }
+        $review_url = 'https://wordpress.org/support/plugin/aiready-llms-txt-generator/reviews/#new-post';
+        echo '<div class="notice notice-info is-dismissible llmstxt-review-notice" data-llmstxt-review-notice>';
+        echo '<p><strong>' . esc_html__( 'Is the LLMs.txt Generator working well for you?', 'aiready-llms-txt-generator' ) . '</strong> ';
+        echo esc_html__( 'An honest review on WordPress.org helps other site owners decide – and helps us improve. Criticism is welcome too.', 'aiready-llms-txt-generator' ) . '</p>';
+        echo '<p>';
+        echo '<a class="button button-primary" href="' . esc_url( $review_url ) . '" target="_blank" rel="noopener" data-llmstxt-review="done">' . esc_html__( '★ Rate the plugin', 'aiready-llms-txt-generator' ) . '</a> ';
+        echo '<button type="button" class="button" data-llmstxt-review="later">' . esc_html__( 'Maybe later', 'aiready-llms-txt-generator' ) . '</button> ';
+        echo '<button type="button" class="button-link" data-llmstxt-review="never">' . esc_html__( 'Already rated / don\'t ask again', 'aiready-llms-txt-generator' ) . '</button>';
+        echo '</p></div>';
     }
 
     public static function plugin_links( array $links ): array {

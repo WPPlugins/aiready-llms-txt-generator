@@ -285,3 +285,7 @@
 .llmstxt-dd-chip i{flex:none;width:15px;height:15px;background:url(img/drilldown-icon.svg) center/contain no-repeat}
 .llmstxt-dd-chip .pro{background:linear-gradient(90deg,#f59e0b,#d97706);color:#0c1018;font-size:9px;font-weight:800;letter-spacing:.06em;padding:3px 6px;border-radius:999px}
 .llmstxt-feature-list li .llmstxt-dd-chip{margin:2px 0}
+
+/* v1.7.2 review notice */
+.llmstxt-review-notice p{margin:.5em 0}
+.llmstxt-review-notice .button-link{color:#646970;text-decoration:underline;margin-left:6px}
