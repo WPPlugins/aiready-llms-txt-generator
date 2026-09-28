@@ -3,7 +3,7 @@
  * Plugin Name:       LLMs.txt Generator – AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       Automatically generates llms.txt and audits your AI Visibility Score (0-100, Lighthouse-style) for ChatGPT, Claude and Perplexity. Free mode uses WordPress data; Pro mode (Solo/Business/Agency) adds WooCommerce drill-down, intent routing, and Content Quality audit.
- * Version: 1.8.0
+ * Version: 1.8.1
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.8.0' );
+define( 'LLMSTXT_VERSION', '1.8.1' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
@@ -361,6 +361,24 @@ function llmstxt_domain_conflict_notice(): void {
 		)
 	);
 	echo '</p></div>';
+}
+
+// ── v1.8.1: shipped translations ─────────────────────────────────────────────
+add_action( 'init', 'llmstxt_load_bundled_translations', 1 );
+
+/**
+ * Load the translation files shipped in /languages.
+ *
+ * Without this, WordPress only uses the language pack from translate.wordpress.org, and
+ * every string added in a new release stays English until it has been translated there.
+ * If no bundled file exists for the site language, WordPress falls back to the language
+ * pack as before.
+ */
+function llmstxt_load_bundled_translations(): void {
+	$mofile = LLMSTXT_DIR . 'languages/aiready-llms-txt-generator-' . determine_locale() . '.mo';
+	if ( is_readable( $mofile ) ) {
+		load_textdomain( 'aiready-llms-txt-generator', $mofile );
+	}
 }
 
 // ── v1.7.4: native emoji rendering on the plugin screens ────────────────────

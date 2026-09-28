@@ -120,9 +120,9 @@ class LLMSTXT_Generator {
 		}
 
 		update_option( 'llmstxt_last_generated', current_time( 'mysql' ) );
-		update_option( 'llmstxt_last_pro_meta', $client->last_meta );
+		update_option( 'llmstxt_last_pro_meta', $client->last_meta );   // v1.7.0: Drill-Down counters + partial flag
 		update_option( 'llmstxt_generated_host', self::norm_host( home_url() ) );   // v1.7.3: host drift detection
-		delete_option( 'llmstxt_domain_conflict' );   // v1.7.0: Drill-Down counters + partial flag
+		delete_option( 'llmstxt_domain_conflict' );
 		delete_option( 'llmstxt_last_error' );
 		return true;
 	}
@@ -235,12 +235,7 @@ class LLMSTXT_Generator {
 		$urls = array();
 		if ( ! empty( $this->opts['include_products'] ) ) {
 			$sel = LLMSTXT_Product_Selector::select( $this->opts, max( $s['max_llms'], $s['max_full'] ) );
-			foreach ( $sel['ids'] as $id ) {
-				$url = get_permalink( $id );
-				if ( $url ) {
-					$urls[] = $url;
-				}
-			}
+			$urls = LLMSTXT_Product_Selector::payload_items( $sel['ids'] ); // v1.8.1: public product data, the server no longer crawls these pages
 			LLMSTXT_Product_Selector::remember( $sel, 'pro' );
 		}
 		return array(

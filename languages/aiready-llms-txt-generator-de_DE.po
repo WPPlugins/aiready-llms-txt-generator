@@ -932,7 +932,7 @@ msgstr "🤖 LLMs.txt Generator: Ihre llms.txt wurde noch nicht generiert. %s"
 
 # ─── 1.7.2 review notice
 msgid "Is the LLMs.txt Generator working well for you?"
-msgstr "Funktioniert der LLMs.txt Generator gut für dich?"
+msgstr "Funktioniert der LLMs.txt Generator gut für Sie?"
 
 msgid ""
 "An honest review on WordPress.org helps other site owners decide – and helps "
@@ -952,7 +952,7 @@ msgstr "Bereits bewertet / nicht mehr fragen"
 
 #. translators: 1: host name(s), 2: host name of this site
 msgid "Domain conflict: the generated file points to %1$s, but this site runs on %2$s. The file was not written. Run \"Generate now\" again in a few minutes; if the message persists, check your sitemap for old URLs."
-msgstr "Domain-Konflikt: Die erzeugte Datei verweist auf %1$s, diese Website läuft aber unter %2$s. Die Datei wurde nicht geschrieben. Klicke in ein paar Minuten erneut auf „Jetzt generieren“; bleibt die Meldung, prüfe deine Sitemap auf alte URLs."
+msgstr "Domain-Konflikt: Die erzeugte Datei verweist auf %1$s, diese Website läuft aber unter %2$s. Die Datei wurde nicht geschrieben. Klicken Sie in einigen Minuten erneut auf „Jetzt generieren“; bleibt die Meldung bestehen, prüfen Sie Ihre Sitemap auf alte URLs."
 
 #. translators: 1: host name(s), 2: host name of this site
 msgid "LLMs.txt Generator: domain conflict"
@@ -960,7 +960,7 @@ msgstr "LLMs.txt Generator: Domain-Konflikt"
 
 #. translators: 1: host name(s), 2: host name of this site
 msgid "Your llms.txt links to %1$s, but this site runs on %2$s. AI systems could be sent to the wrong domain. Open the plugin page and click \"Generate now\"."
-msgstr "Deine llms.txt verlinkt auf %1$s, diese Website läuft aber unter %2$s. KI-Systeme könnten auf die falsche Domain geleitet werden. Öffne die Plugin-Seite und klicke auf „Jetzt generieren“."
+msgstr "Ihre llms.txt verlinkt auf %1$s, diese Website läuft aber unter %2$s. KI-Systeme könnten auf die falsche Domain geleitet werden. Öffnen Sie die Plugin-Seite und klicken Sie auf „Jetzt generieren“."
 
 msgid "Net revenue – last 3 months"
 msgstr "Nettoumsatz – letzte 3 Monate"
@@ -984,7 +984,7 @@ msgid "Product selection"
 msgstr "Produktauswahl"
 
 msgid "Decides which products your llms.txt lists. Ranking by revenue keeps metre goods and small parts from pushing your best sellers out."
-msgstr "Legt fest, welche Produkte deine llms.txt aufführt. Die Sortierung nach Umsatz verhindert, dass Meterware und Kleinteile deine Umsatzbringer verdrängen."
+msgstr "Legt fest, welche Produkte Ihre llms.txt aufführt. Die Sortierung nach Umsatz verhindert, dass Meterware und Kleinteile Ihre Umsatzbringer verdrängen."
 
 msgid "Rank by"
 msgstr "Sortieren nach"
@@ -1002,13 +1002,13 @@ msgid "Products in llms-full.txt"
 msgstr "Produkte in der llms-full.txt"
 
 msgid "Pro mode. The number for llms.txt is set above next to \"WooCommerce products\"; in free mode llms-full.txt is a copy of llms.txt."
-msgstr "Pro-Modus. Die Anzahl für die llms.txt stellst du oben bei „WooCommerce-Produkte“ ein; im kostenlosen Modus ist die llms-full.txt eine Kopie der llms.txt."
+msgstr "Pro-Modus. Die Anzahl für die llms.txt stellen Sie oben bei „WooCommerce-Produkte“ ein; im kostenlosen Modus ist die llms-full.txt eine Kopie der llms.txt."
 
 msgid "Exclude categories"
 msgstr "Kategorien ausschließen"
 
 msgid "Categories marked \"suggested\" look like accessories. Nothing is excluded until you tick it."
-msgstr "Mit „Vorschlag“ markierte Kategorien sehen nach Zubehör aus. Ausgeschlossen wird erst, was du anhakst."
+msgstr "Mit „Vorschlag“ markierte Kategorien sehen nach Zubehör aus. Ausgeschlossen wird erst, was Sie anhaken."
 
 msgid "suggested"
 msgstr "Vorschlag"
@@ -1033,3 +1033,6 @@ msgstr "Letzte Auswahl: %1$d Produkte, sortiert nach %2$s (%3$s)."
 
 msgid "%d products left out below the minimum price."
 msgstr "%d Produkte lagen unter dem Mindestpreis und wurden weggelassen."
+
+msgid "Partial result: %d pages captured – your shop did not deliver all pages within the time limit. Products are always complete, they come directly from WooCommerce."
+msgstr "Teilergebnis: %d Seiten erfasst – Ihr Shop hat nicht alle Seiten innerhalb des Zeitlimits geliefert. Die Produkte sind immer vollständig, sie kommen direkt aus WooCommerce."

@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,11 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.8.1 =
+* **Pro mode: product data comes straight from WooCommerce.** The plugin now sends name, price, availability, brand, SKU and short description of the selected products — only what your shop already shows publicly, never revenue or sales figures. The generator no longer has to crawl product pages, so on slow shops the time limit is left for your other pages. In 1.8.0 slow shops could end up with products only and no home page, blog, FAQ or legal pages.
+* **The home page is always fetched first**, so the file title and description never depend on the crawl budget.
+* **Honest partial-result notice.** The old text said the remaining pages would follow on the next run — there is no such follow-up run. The notice now says what happened and that products are always complete.
+* **German interface texts are complete again.** WordPress only used the language pack from translate.wordpress.org, so texts added since 1.7.3 appeared in English. The plugin now loads its bundled translations; the German texts consistently use the formal "Sie".
 = 1.8.0 =
 * **Products are now ranked by net revenue instead of units sold.** Until now the product list followed WooCommerce "popularity" (units sold), so metre goods and small parts pushed the real best sellers out of llms.txt — 5,000 metres of cable counted as 5,000 sales. The plugin now uses the net revenue from WooCommerce Analytics for the last 3, 6, 12 or 24 months (default 12). Cancelled, failed and refunded orders do not count. If the analytics tables hold no data for the period, units sold × current price is used as an estimate; the settings page shows which source was used.
 * **New filters:** only products in stock (default on), minimum price incl. tax (default off), exclude product categories. Accessory-like categories are suggested but never excluded automatically. Products hidden from the catalogue are always left out. New products never win a tie against proven sellers.
@@ -421,6 +426,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Fixes missing pages on slow shops in Pro mode (products no longer need to be crawled), corrects the partial-result notice and restores complete German texts. Recommended for everyone on 1.8.0.
 
 = 1.8.0 =
 Products ranked by net revenue instead of units sold, with in-stock, minimum price and category filters. Recommended for all WooCommerce shops.

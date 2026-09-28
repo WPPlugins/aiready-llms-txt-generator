@@ -309,6 +309,115 @@ class LLMSTXT_Product_Selector {
 	}
 
 	/**
+	 * v1.8.1: public product data for the Pro API, so the server does not have to crawl
+	 * product pages. Only what the shop already shows publicly — never revenue or sales figures.
+	 *
+	 * @param int[] $ids Product IDs in output order.
+	 * @return array<int,array<string,string>>
+	 */
+	public static function payload_items( array $ids ): array {
+		$items = array();
+		foreach ( $ids as $id ) {
+			$product = wc_get_product( $id );
+			$url     = $product ? get_permalink( $id ) : '';
+			if ( ! $product || ! $url ) {
+				continue;
+			}
+			$price = $product->is_type( 'variable' )
+				? (float) $product->get_variation_price( 'min', true )
+				: (float) wc_get_price_to_display( $product );
+			$stock = array(
+				'instock'     => 'InStock',
+				'outofstock'  => 'OutOfStock',
+				'onbackorder' => 'BackOrder',
+			);
+			$items[] = array(
+				'url'          => $url,
+				'name'         => self::plain( $product->get_name() ),
+				'price'        => $price > 0 ? number_format( $price, 2, '.', '' ) : '',
+				'currency'     => get_woocommerce_currency(),
+				'availability' => $stock[ $product->get_stock_status() ] ?? '',
+				'brand'        => self::brand( $product ),
+				'sku'          => (string) $product->get_sku(),
+				'desc'         => self::description( $product ),
+			);
+		}
+		return $items;
+	}
+
+	/**
+	 * Brand from WooCommerce Brands (9.6+), common brand plugins or a "Marke"/"Brand" attribute.
+	 *
+	 * @param WC_Product $product Product.
+	 */
+	private static function brand( WC_Product $product ): string {
+		foreach ( array( 'product_brand', 'pwb-brand', 'yith_product_brand' ) as $tax ) {
+			if ( taxonomy_exists( $tax ) ) {
+				$terms = get_the_terms( $product->get_id(), $tax );
+				if ( is_array( $terms ) && $terms ) {
+					return self::plain( $terms[0]->name );
+				}
+			}
+		}
+		foreach ( array( 'marke', 'brand', 'hersteller', 'manufacturer' ) as $attr ) {
+			$value = $product->get_attribute( $attr );
+			if ( '' !== $value ) {
+				return self::plain( $value );
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * SEO meta description (Yoast, Rank Math, SEOPress) if it holds plain text, else the short
+	 * description, else the description — cut after a whole sentence, max. 300 characters.
+	 *
+	 * @param WC_Product $product Product.
+	 */
+	private static function description( WC_Product $product ): string {
+		$id = $product->get_id();
+		foreach ( array( '_yoast_wpseo_metadesc', 'rank_math_description', '_seopress_titles_desc' ) as $key ) {
+			$meta = self::plain( (string) get_post_meta( $id, $key, true ) );
+			if ( '' !== $meta && false === strpos( $meta, '%' ) ) {
+				return self::cut( $meta );
+			}
+		}
+		$text = self::plain( $product->get_short_description() );
+		if ( '' === $text ) {
+			$text = self::plain( $product->get_description() );
+		}
+		return self::cut( $text );
+	}
+
+	/**
+	 * Plain text: no tags, no shortcodes, entities decoded, whitespace collapsed.
+	 *
+	 * @param string $text Raw text.
+	 */
+	private static function plain( string $text ): string {
+		$text = html_entity_decode( wp_strip_all_tags( strip_shortcodes( $text ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		return trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+	}
+
+	/**
+	 * Cut to max. 300 characters, preferably after a full sentence.
+	 *
+	 * @param string $text Plain text.
+	 */
+	private static function cut( string $text ): string {
+		if ( mb_strlen( $text ) <= 300 ) {
+			return $text;
+		}
+		$part = mb_substr( $text, 0, 300 );
+		$dot  = max( (int) mb_strrpos( $part, '. ' ), (int) mb_strrpos( $part, '! ' ), (int) mb_strrpos( $part, '? ' ) );
+		if ( $dot > 120 ) {
+			return mb_substr( $part, 0, $dot + 1 );
+		}
+		$space = (int) mb_strrpos( $part, ' ' );
+		return rtrim( mb_substr( $part, 0, $space > 0 ? $space : 300 ), ' ,;:–-' ) . ' …';
+	}
+
+	/**
 	 * Store the outcome of the last selection for the settings page.
 	 *
 	 * @param array  $sel  Result of select().

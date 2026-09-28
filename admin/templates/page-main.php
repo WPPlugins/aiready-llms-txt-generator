@@ -64,7 +64,7 @@
                 endif; ?>
                 <?php if ( ! empty( $llmstxt_pro_meta['partial'] ) ) : ?>
                   <em><?php /* translators: %d: number of crawled pages */
-                  printf( esc_html__( 'Partial result: %d pages captured – your server answered slowly, remaining pages follow on the next run.', 'aiready-llms-txt-generator' ), (int) ( $llmstxt_pro_meta['pages_crawled'] ?? 0 ) ); ?></em>
+                  printf( esc_html__( 'Partial result: %d pages captured – your shop did not deliver all pages within the time limit. Products are always complete, they come directly from WooCommerce.', 'aiready-llms-txt-generator' ), (int) ( $llmstxt_pro_meta['pages_crawled'] ?? 0 ) ); // v1.8.1: the old text promised a follow-up run that does not exist ?></em>
                 <?php endif; ?>
               </span>
               <?php endif; ?>
