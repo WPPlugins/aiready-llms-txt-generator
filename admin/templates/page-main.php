@@ -53,6 +53,48 @@
                   printf( esc_html__( '%d lines', 'aiready-llms-txt-generator' ), (int) ( $file_info['lines'] ?? 0 ) ); ?>
                 <?php endif; ?>
               </span>
+              <?php
+              // v1.8.2: state of the automatic update.
+              if ( ! empty( $opts['auto_update'] ) ) :
+                $llmstxt_auto = LLMSTXT_Auto_Update::status();
+                $llmstxt_why  = [
+                  'product' => __( 'product change', 'aiready-llms-txt-generator' ),
+                  'stock'   => __( 'stock status change', 'aiready-llms-txt-generator' ),
+                  'content' => __( 'page or post change', 'aiready-llms-txt-generator' ),
+                  'trash'   => __( 'item removed or restored', 'aiready-llms-txt-generator' ),
+                  'nightly' => __( 'nightly run', 'aiready-llms-txt-generator' ),
+                ];
+                $llmstxt_fmt = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+              ?>
+              <span class="llmstxt-status__meta">
+                <?php
+                if ( $llmstxt_auto['last_run'] ) {
+                  printf(
+                    /* translators: 1: date and time, 2: reason of the run */
+                    esc_html__( 'Automatic update: last run %1$s (%2$s).', 'aiready-llms-txt-generator' ),
+                    esc_html( wp_date( $llmstxt_fmt, $llmstxt_auto['last_run'] ) ),
+                    esc_html( $llmstxt_why[ $llmstxt_auto['last_reason'] ] ?? $llmstxt_auto['last_reason'] )
+                  );
+                  if ( ! $llmstxt_auto['last_ok'] && '' !== $llmstxt_auto['last_error'] ) {
+                    echo ' ';
+                    /* translators: %s: error message */
+                    printf( esc_html__( 'Error during the automatic update: %s', 'aiready-llms-txt-generator' ), esc_html( $llmstxt_auto['last_error'] ) );
+                  }
+                } else {
+                  esc_html_e( 'Automatic update is on – no automatic run yet.', 'aiready-llms-txt-generator' );
+                }
+                if ( $llmstxt_auto['next'] ) {
+                  echo ' ';
+                  /* translators: %s: date and time */
+                  printf( esc_html__( 'Next run for pending changes: %s.', 'aiready-llms-txt-generator' ), esc_html( wp_date( $llmstxt_fmt, $llmstxt_auto['next'] ) ) );
+                } elseif ( $llmstxt_auto['nightly'] ) {
+                  echo ' ';
+                  /* translators: %s: date and time */
+                  printf( esc_html__( 'Next nightly run: %s.', 'aiready-llms-txt-generator' ), esc_html( wp_date( $llmstxt_fmt, $llmstxt_auto['nightly'] ) ) );
+                }
+                ?>
+              </span>
+              <?php endif; ?>
               <?php if ( $mode === 'pro' && ! empty( $llmstxt_pro_meta ) ) : ?>
               <span class="llmstxt-status__meta llmstxt-dd-result">
                 <?php echo $llmstxt_chip; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above ?>
@@ -307,6 +349,7 @@
             <input type="checkbox" name="llmstxt_settings[auto_update]" value="1" <?php checked( $opts['auto_update'] ?? true ); ?>>
             <?php esc_html_e( 'Auto-regenerate when posts/products are updated', 'aiready-llms-txt-generator' ); ?>
           </label>
+          <p class="description"><?php esc_html_e( 'Changes to products, pages and posts are bundled: one update 10 minutes after the last change, in Pro mode at most every 2 hours. A nightly run also picks up shifts in the revenue ranking.', 'aiready-llms-txt-generator' ); ?></p>
 
         </div>
 

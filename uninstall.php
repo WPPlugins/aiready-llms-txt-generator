@@ -26,6 +26,9 @@ delete_option( 'llmstxt_domain_conflict' );   // v1.7.3
 delete_transient( 'llmstxt_host_probe' );      // v1.7.3
 delete_transient( 'llmstxt_host_regen_lock' ); // v1.7.3
 delete_option( 'llmstxt_last_product_selection' ); // v1.8.0
+delete_option( 'llmstxt_auto_state' );             // v1.8.2
+wp_clear_scheduled_hook( 'llmstxt_auto_regen' );   // v1.8.2
+wp_clear_scheduled_hook( 'llmstxt_nightly_regen' ); // v1.8.2
 
 // ── Remove .htaccess charset rule ─────────────────────────────────────────────
 if ( ! function_exists( 'insert_with_markers' ) ) {

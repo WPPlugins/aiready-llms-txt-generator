@@ -3,7 +3,7 @@
  * Plugin Name:       LLMs.txt Generator – AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       Automatically generates llms.txt and audits your AI Visibility Score (0-100, Lighthouse-style) for ChatGPT, Claude and Perplexity. Free mode uses WordPress data; Pro mode (Solo/Business/Agency) adds WooCommerce drill-down, intent routing, and Content Quality audit.
- * Version: 1.8.1
+ * Version: 1.8.2
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.8.1' );
+define( 'LLMSTXT_VERSION', '1.8.2' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
@@ -30,6 +30,7 @@ require_once LLMSTXT_DIR . 'includes/class-file-writer.php';
 require_once LLMSTXT_DIR . 'includes/class-generator.php';
 require_once LLMSTXT_DIR . 'includes/class-woocommerce.php';
 require_once LLMSTXT_DIR . 'includes/class-product-selector.php'; // v1.8.0
+require_once LLMSTXT_DIR . 'includes/class-auto-update.php'; // v1.8.2
 require_once LLMSTXT_DIR . 'includes/class-api-client.php';
 require_once LLMSTXT_DIR . 'includes/class-visibility-score.php';
 require_once LLMSTXT_DIR . 'admin/class-admin.php';
@@ -43,12 +44,10 @@ add_action( 'plugins_loaded', 'llmstxt_init' );
 function llmstxt_init(): void {
 	LLMSTXT_Admin::init();
 
-	// Auto-regenerate on content changes.
+	// v1.8.2: bundled, quota-aware automatic regeneration instead of one run per save
+	// (every order used to save the product and trigger a run).
 	$opts = get_option( 'llmstxt_settings', array() );
-	if ( ! empty( $opts['auto_update'] ) ) {
-		add_action( 'save_post',                 'llmstxt_schedule_regen', 20 );
-		add_action( 'woocommerce_update_product', 'llmstxt_schedule_regen', 20 );
-	}
+	LLMSTXT_Auto_Update::init( $opts );
 
 	// v1.7.3: the regeneration worker is always registered – a domain change needs it
 	// even when auto-update is off.
@@ -258,6 +257,7 @@ register_deactivation_hook( __FILE__, 'llmstxt_deactivate' );
 function llmstxt_deactivate(): void {
 	LLMSTXT_Htaccess::remove();
 	wp_unschedule_hook( 'llmstxt_async_regen' );
+	LLMSTXT_Auto_Update::unschedule_all(); // v1.8.2
 	flush_rewrite_rules();
 }
 

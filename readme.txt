@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,12 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.8.2 =
+* **Automatic updates are bundled and quota-aware.** Previously every save started its own regeneration – and WooCommerce saves the product with every order to lower the stock, so a busy shop could use up the daily Pro quota by midday and keep an outdated file until midnight. Now changes mark the file as outdated and one regeneration runs 10 minutes after the last change (at the latest 60 minutes after the first one). In Pro mode automatic runs are at least 2 hours apart.
+* **Only changes that are visible in llms.txt count:** name, price, sale dates, stock status, descriptions, visibility, categories, SKU and attributes. A stock quantity changing from 12 to 11 no longer triggers a run; a product selling out does.
+* **Nightly run** at a fixed time between 01:00 and 04:00 (spread per site) picks up shifts in the revenue ranking from new orders.
+* **Status on the plugin page:** last automatic run with reason, errors if any, and the next scheduled run.
+* Readme: removed two duplicated changelog entries (1.6.3, 1.6.4).
 = 1.8.1 =
 * **Pro mode: product data comes straight from WooCommerce.** The plugin now sends name, price, availability, brand, SKU and short description of the selected products — only what your shop already shows publicly, never revenue or sales figures. The generator no longer has to crawl product pages, so on slow shops the time limit is left for your other pages. In 1.8.0 slow shops could end up with products only and no home page, blog, FAQ or legal pages.
 * **The home page is always fetched first**, so the file title and description never depend on the crawl budget.
@@ -215,18 +221,10 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 - **WordPress 7.1 compatibility verified — "Tested up to" bumped from 7.0 to 7.1.** The plugin was run through a full test cycle on a fresh WordPress 7.1 install (PHP 8.3, WooCommerce 11.0, `WP_DEBUG` on): activation and rewrite rules, `/llms.txt` and `/llms-full.txt` delivery, both admin pages, every AJAX endpoint (generate, preview, key verification, score refresh, score details, re-crawl gate, notice dismiss), the JSON/CSV score export, the REST regeneration webhook, WooCommerce product output with prices/SKU/stock, and the WP-Cron auto-regeneration — zero PHP notices, zero JavaScript console errors. Plugin Check reports 0 errors.
 - No functional code changes. Safe upgrade.
 
-= 1.6.4 =
-
-WordPress 7.1 compatibility verified, "Tested up to" honestly bumped to 7.1. No functional changes. Safe upgrade.
-
 = 1.6.3 =
 
 - **New: optional review request.** A friendly, one-time admin notice invites engaged site owners to leave a WordPress.org review. It appears only on the plugin's own admin pages, only to administrators, and only after 14 days of use. Fully dismissible and never shown again once dismissed — in line with the WordPress.org plugin guidelines. Three new translatable strings were added (German included; de_DE.mo recompiled).
 - No functional changes to generation, scoring, or the API. Safe upgrade.
-
-= 1.6.3 =
-
-New: a polite, one-time, fully dismissible review request on the plugin's own admin pages (admins only, after 14 days of use). No functional changes. Safe upgrade.
 
 = 1.6.2 =
 * **i18n fix — mixed-language main page corrected.** 27 strings on the plugin's main page had no German translation and therefore showed up in English on German installs, producing a mixed German/English UI. Now translated: the Pro sidebar tier labels ("Pro Business aktiv", "Unbegrenzte Domains", "URL-Limit: %s pro Generierung", "REST-API-Zugang"), the entire URL-exclusions section, the SEO-plugin noindex-detection notice, the score-card strings ("Wichtigste Empfehlung", "alle anzeigen", "Score aktualisieren", "Prüfen Sie Ihren Score erneut…"), the tier-overview rows, and the llms.txt URL descriptions. de_DE.po grew from 222 to 249 entries, de_DE.mo recompiled.
@@ -427,6 +425,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 
 == Upgrade Notice ==
 
+= 1.8.2 =
+Automatic updates are bundled (one run after a burst of changes, at most every 2 hours in Pro mode) plus a nightly run – no more used-up daily quota from orders. Recommended for all shops.
+
 = 1.8.1 =
 Fixes missing pages on slow shops in Pro mode (products no longer need to be crawled), corrects the partial-result notice and restores complete German texts. Recommended for everyone on 1.8.0.
 
@@ -444,6 +445,9 @@ Adds a single, dismissible review request on the plugin pages (7 days after firs
 
 = 1.6.4 =
 WordPress 7.1 compatibility verified; "Tested up to" bumped to 7.1. No functional changes — safe upgrade.
+
+= 1.6.3 =
+New: a polite, one-time, fully dismissible review request on the plugin's own admin pages (admins only, after 14 days of use). No functional changes. Safe upgrade.
 
 = 1.6.2 =
 i18n fix: the main plugin page is now fully German on German installs (27 previously-English strings translated). No functional changes — safe upgrade.

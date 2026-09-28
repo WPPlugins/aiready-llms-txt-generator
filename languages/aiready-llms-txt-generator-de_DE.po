@@ -1036,3 +1036,36 @@ msgstr "%d Produkte lagen unter dem Mindestpreis und wurden weggelassen."
 
 msgid "Partial result: %d pages captured – your shop did not deliver all pages within the time limit. Products are always complete, they come directly from WooCommerce."
 msgstr "Teilergebnis: %d Seiten erfasst – Ihr Shop hat nicht alle Seiten innerhalb des Zeitlimits geliefert. Die Produkte sind immer vollständig, sie kommen direkt aus WooCommerce."
+
+msgid "product change"
+msgstr "Produktänderung"
+
+msgid "stock status change"
+msgstr "Änderung des Lagerstatus"
+
+msgid "page or post change"
+msgstr "Änderung an Seite oder Beitrag"
+
+msgid "item removed or restored"
+msgstr "Eintrag entfernt oder wiederhergestellt"
+
+msgid "nightly run"
+msgstr "nächtlicher Lauf"
+
+msgid "Automatic update: last run %1$s (%2$s)."
+msgstr "Automatische Aktualisierung: zuletzt am %1$s (%2$s)."
+
+msgid "Error during the automatic update: %s"
+msgstr "Fehler bei der automatischen Aktualisierung: %s"
+
+msgid "Automatic update is on – no automatic run yet."
+msgstr "Die automatische Aktualisierung ist aktiv – bisher noch kein automatischer Lauf."
+
+msgid "Next run for pending changes: %s."
+msgstr "Nächster Lauf für ausstehende Änderungen: %s."
+
+msgid "Next nightly run: %s."
+msgstr "Nächster nächtlicher Lauf: %s."
+
+msgid "Changes to products, pages and posts are bundled: one update 10 minutes after the last change, in Pro mode at most every 2 hours. A nightly run also picks up shifts in the revenue ranking."
+msgstr "Änderungen an Produkten, Seiten und Beiträgen werden gebündelt: eine Aktualisierung 10 Minuten nach der letzten Änderung, im Pro-Modus höchstens alle 2 Stunden. Ein nächtlicher Lauf übernimmt zusätzlich Verschiebungen in der Umsatz-Rangfolge."
