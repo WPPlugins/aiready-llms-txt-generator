@@ -9,12 +9,10 @@ class LLMSTXT_WooCommerce {
     public static function build_section( int $max = 50 ): string {
         if ( ! class_exists( 'WooCommerce' ) ) return '';
 
-        $products = wc_get_products( [
-            'status'   => 'publish',
-            'limit'    => $max,
-            'orderby'  => 'popularity',
-            'order'    => 'DESC',
-        ] );
+        // v1.8.0: ranked by net revenue with stock / price / category filters (was: units sold).
+        $selection = LLMSTXT_Product_Selector::select( get_option( 'llmstxt_settings', [] ), $max );
+        LLMSTXT_Product_Selector::remember( $selection, 'free' );
+        $products  = array_filter( array_map( 'wc_get_product', $selection['ids'] ) );
 
         if ( empty( $products ) ) return '';
 

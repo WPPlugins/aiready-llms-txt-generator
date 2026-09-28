@@ -61,6 +61,20 @@ class LLMSTXT_Admin {
         $clean['max_products']     = min( 500, max( 5, (int) ( $input['max_products'] ?? 50 ) ) );
         $clean['max_posts']        = min( 100, max( 5, (int) ( $input['max_posts'] ?? 20 ) ) );
 
+        // v1.8.0: product selection. Only a real settings-form save (hidden marker) reads the
+        // checkboxes; every other writer (e.g. ajax_save_key) keeps the stored value or default,
+        // so a missing checkbox never silently switches "in stock only" off.
+        $from_form = ! empty( $input['_llmstxt_form'] );
+        $stored    = get_option( 'llmstxt_settings', [] );
+        $pick      = static fn( $key, $default ) => $input[ $key ] ?? $stored[ $key ] ?? $default;
+        $sort      = (string) $pick( 'product_sort', 'revenue_12' );
+        $clean['product_sort']         = in_array( $sort, LLMSTXT_Product_Selector::SORTS, true ) ? $sort : 'revenue_12';
+        $clean['product_instock_only'] = $from_form ? ! empty( $input['product_instock_only'] ) : (bool) $pick( 'product_instock_only', true );
+        $clean['product_min_price']    = min( 1000000, max( 0, round( (float) str_replace( ',', '.', (string) $pick( 'product_min_price', 0 ) ), 2 ) ) );
+        $cats                          = $from_form ? ( $input['product_exclude_cats'] ?? [] ) : $pick( 'product_exclude_cats', [] );
+        $clean['product_exclude_cats'] = array_values( array_unique( array_filter( array_map( 'intval', (array) $cats ), static fn( $v ) => $v > 0 ) ) );
+        $clean['max_products_full']    = min( 500, max( 5, (int) $pick( 'max_products_full', 30 ) ) );
+
         $clean['custom_sections']  = sanitize_textarea_field( $input['custom_sections'] ?? '' );
         $clean['webhook_secret']   = sanitize_text_field( $input['webhook_secret'] ?? '' );
         $clean['exclude_urls']     = sanitize_textarea_field( $input['exclude_urls'] ?? '' );

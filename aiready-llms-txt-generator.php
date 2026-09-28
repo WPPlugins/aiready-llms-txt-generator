@@ -3,7 +3,7 @@
  * Plugin Name:       LLMs.txt Generator – AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       Automatically generates llms.txt and audits your AI Visibility Score (0-100, Lighthouse-style) for ChatGPT, Claude and Perplexity. Free mode uses WordPress data; Pro mode (Solo/Business/Agency) adds WooCommerce drill-down, intent routing, and Content Quality audit.
- * Version: 1.7.4
+ * Version: 1.8.0
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.7.4' );
+define( 'LLMSTXT_VERSION', '1.8.0' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
@@ -29,6 +29,7 @@ define( 'LLMSTXT_API_URL', 'https://llmstxtgenerator.de/api/' );
 require_once LLMSTXT_DIR . 'includes/class-file-writer.php';
 require_once LLMSTXT_DIR . 'includes/class-generator.php';
 require_once LLMSTXT_DIR . 'includes/class-woocommerce.php';
+require_once LLMSTXT_DIR . 'includes/class-product-selector.php'; // v1.8.0
 require_once LLMSTXT_DIR . 'includes/class-api-client.php';
 require_once LLMSTXT_DIR . 'includes/class-visibility-score.php';
 require_once LLMSTXT_DIR . 'admin/class-admin.php';

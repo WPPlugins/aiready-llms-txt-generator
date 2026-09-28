@@ -182,6 +182,111 @@
           <?php endif; ?>
         </div>
 
+        <?php
+        // v1.8.0: product selection (WooCommerce only). The hidden marker tells the sanitizer
+        // that this is a real form save, so unchecked boxes are read as "off".
+        if ( class_exists( 'WooCommerce' ) ) :
+          $llmstxt_ps    = LLMSTXT_Product_Selector::settings( $opts );
+          $llmstxt_cats  = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'orderby' => 'name' ] );
+          $llmstxt_sugg  = LLMSTXT_Product_Selector::accessory_category_suggestions();
+          $llmstxt_last  = get_option( 'llmstxt_last_product_selection', [] );
+          $llmstxt_sorts = [
+            'revenue_3'  => __( 'Net revenue – last 3 months', 'aiready-llms-txt-generator' ),
+            'revenue_6'  => __( 'Net revenue – last 6 months', 'aiready-llms-txt-generator' ),
+            'revenue_12' => __( 'Net revenue – last 12 months (recommended)', 'aiready-llms-txt-generator' ),
+            'revenue_24' => __( 'Net revenue – last 24 months', 'aiready-llms-txt-generator' ),
+            'sales'      => __( 'Units sold (previous behaviour)', 'aiready-llms-txt-generator' ),
+            'date'       => __( 'Newest first', 'aiready-llms-txt-generator' ),
+          ];
+        ?>
+        <input type="hidden" name="llmstxt_settings[_llmstxt_form]" value="1">
+        <div class="llmstxt-field-group llmstxt-products-settings">
+          <label class="llmstxt-label"><?php esc_html_e( 'Product selection', 'aiready-llms-txt-generator' ); ?></label>
+          <p class="description"><?php esc_html_e( 'Decides which products your llms.txt lists. Ranking by revenue keeps metre goods and small parts from pushing your best sellers out.', 'aiready-llms-txt-generator' ); ?></p>
+
+          <p>
+            <label for="llmstxt_product_sort"><?php esc_html_e( 'Rank by', 'aiready-llms-txt-generator' ); ?></label><br>
+            <select id="llmstxt_product_sort" name="llmstxt_settings[product_sort]">
+              <?php foreach ( $llmstxt_sorts as $llmstxt_key => $llmstxt_label ) : ?>
+                <option value="<?php echo esc_attr( $llmstxt_key ); ?>" <?php selected( $llmstxt_ps['sort'], $llmstxt_key ); ?>><?php echo esc_html( $llmstxt_label ); ?></option>
+              <?php endforeach; ?>
+            </select>
+          </p>
+
+          <p>
+            <label>
+              <input type="checkbox" name="llmstxt_settings[product_instock_only]" value="1" <?php checked( $llmstxt_ps['instock_only'] ); ?>>
+              <?php esc_html_e( 'Only products in stock (leaves out sold-out and backorder items)', 'aiready-llms-txt-generator' ); ?>
+            </label>
+          </p>
+
+          <p>
+            <label for="llmstxt_product_min_price"><?php esc_html_e( 'Minimum price incl. tax', 'aiready-llms-txt-generator' ); ?></label><br>
+            <input type="number" id="llmstxt_product_min_price" name="llmstxt_settings[product_min_price]" value="<?php echo esc_attr( (string) $llmstxt_ps['min_price'] ); ?>" min="0" step="0.01" style="width:110px">
+            <?php echo esc_html( html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) ); ?>
+            <span class="description"><?php esc_html_e( '0 = no minimum', 'aiready-llms-txt-generator' ); ?></span>
+          </p>
+
+          <p>
+            <label for="llmstxt_max_products_full"><?php esc_html_e( 'Products in llms-full.txt', 'aiready-llms-txt-generator' ); ?></label><br>
+            <input type="number" id="llmstxt_max_products_full" name="llmstxt_settings[max_products_full]" value="<?php echo (int) $llmstxt_ps['max_full']; ?>" min="5" max="500" style="width:70px">
+            <span class="description"><?php esc_html_e( 'Pro mode. The number for llms.txt is set above next to "WooCommerce products"; in free mode llms-full.txt is a copy of llms.txt.', 'aiready-llms-txt-generator' ); ?></span>
+          </p>
+
+          <?php if ( ! is_wp_error( $llmstxt_cats ) && $llmstxt_cats ) : ?>
+          <fieldset>
+            <legend><?php esc_html_e( 'Exclude categories', 'aiready-llms-txt-generator' ); ?></legend>
+            <?php if ( $llmstxt_sugg ) : ?>
+              <p class="description"><?php esc_html_e( 'Categories marked "suggested" look like accessories. Nothing is excluded until you tick it.', 'aiready-llms-txt-generator' ); ?></p>
+            <?php endif; ?>
+            <div style="max-height:180px;overflow:auto;border:1px solid #dcdcde;padding:6px 10px;background:#fff">
+              <?php foreach ( $llmstxt_cats as $llmstxt_cat ) : ?>
+                <label style="display:block">
+                  <input type="checkbox" name="llmstxt_settings[product_exclude_cats][]" value="<?php echo (int) $llmstxt_cat->term_id; ?>" <?php checked( in_array( (int) $llmstxt_cat->term_id, $llmstxt_ps['exclude_cats'], true ) ); ?>>
+                  <?php echo esc_html( html_entity_decode( $llmstxt_cat->name, ENT_QUOTES, 'UTF-8' ) ); ?>
+                  <span class="description">(<?php echo (int) $llmstxt_cat->count; ?>)</span>
+                  <?php if ( in_array( (int) $llmstxt_cat->term_id, $llmstxt_sugg, true ) ) : ?>
+                    <em class="description"><?php esc_html_e( 'suggested', 'aiready-llms-txt-generator' ); ?></em>
+                  <?php endif; ?>
+                </label>
+              <?php endforeach; ?>
+            </div>
+          </fieldset>
+          <?php endif; ?>
+
+          <?php if ( ! empty( $llmstxt_last['time'] ) ) :
+            $llmstxt_src = [
+              'revenue'  => __( 'net revenue from WooCommerce Analytics', 'aiready-llms-txt-generator' ),
+              'estimate' => __( 'estimate (units sold × current price) – WooCommerce Analytics has no order data for this period', 'aiready-llms-txt-generator' ),
+              'sales'    => __( 'units sold', 'aiready-llms-txt-generator' ),
+              'date'     => __( 'newest first', 'aiready-llms-txt-generator' ),
+              'none'     => __( 'no matching products', 'aiready-llms-txt-generator' ),
+            ];
+            $llmstxt_skip = (int) ( $llmstxt_last['skipped']['min_price'] ?? 0 );
+          ?>
+          <p class="description" style="margin-top:8px">
+            <?php
+            printf(
+              /* translators: 1: number of products, 2: ranking source, 3: date and time */
+              esc_html__( 'Last selection: %1$d products, ranked by %2$s (%3$s).', 'aiready-llms-txt-generator' ),
+              (int) $llmstxt_last['count'],
+              esc_html( $llmstxt_src[ $llmstxt_last['source'] ] ?? $llmstxt_src['none'] ),
+              esc_html( (string) $llmstxt_last['time'] )
+            );
+            if ( $llmstxt_skip > 0 ) {
+              echo ' ';
+              printf(
+                /* translators: %d: number of products below the minimum price */
+                esc_html__( '%d products left out below the minimum price.', 'aiready-llms-txt-generator' ),
+                (int) $llmstxt_skip
+              );
+            }
+            ?>
+          </p>
+          <?php endif; ?>
+        </div>
+        <?php endif; ?>
+
         <hr class="llmstxt-hr">
 
         <!-- Custom sections -->

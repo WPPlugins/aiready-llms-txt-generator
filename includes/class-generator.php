@@ -64,7 +64,7 @@ class LLMSTXT_Generator {
 	 */
 	private function generate_pro(): bool {
 		$client = new LLMSTXT_API_Client( $this->opts['pro_key'] );
-		$result = $client->generate( home_url() );
+		$result = $client->generate( home_url(), $this->pro_product_payload() ); // v1.8.0
 
 		if ( is_wp_error( $result ) ) {
 			update_option( 'llmstxt_last_error', $result->get_error_message() );
@@ -217,6 +217,37 @@ class LLMSTXT_Generator {
 			'hosts'       => array_slice( array_keys( $hosts ), 0, 5 ),
 			'source_host' => $source_host,
 			'conflict'    => $source_bad || $share_bad,
+		);
+	}
+
+	/**
+	 * v1.8.0: ordered product URLs for the Pro API. Only URLs leave the site, never revenue figures.
+	 * With WooCommerce active the list is always sent, so the server lists exactly these products
+	 * (an empty list means: no products, e.g. when "WooCommerce products" is switched off).
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function pro_product_payload(): array {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return array();
+		}
+		$s    = LLMSTXT_Product_Selector::settings( $this->opts );
+		$urls = array();
+		if ( ! empty( $this->opts['include_products'] ) ) {
+			$sel = LLMSTXT_Product_Selector::select( $this->opts, max( $s['max_llms'], $s['max_full'] ) );
+			foreach ( $sel['ids'] as $id ) {
+				$url = get_permalink( $id );
+				if ( $url ) {
+					$urls[] = $url;
+				}
+			}
+			LLMSTXT_Product_Selector::remember( $sel, 'pro' );
+		}
+		return array(
+			'products'          => $urls,
+			'product_base'      => LLMSTXT_Product_Selector::product_base_path(),
+			'max_products'      => $s['max_llms'],
+			'max_products_full' => $s['max_full'],
 		);
 	}
 

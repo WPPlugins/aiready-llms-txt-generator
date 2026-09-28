@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.7.4
+Stable tag: 1.8.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,12 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.8.0 =
+* **Products are now ranked by net revenue instead of units sold.** Until now the product list followed WooCommerce "popularity" (units sold), so metre goods and small parts pushed the real best sellers out of llms.txt — 5,000 metres of cable counted as 5,000 sales. The plugin now uses the net revenue from WooCommerce Analytics for the last 3, 6, 12 or 24 months (default 12). Cancelled, failed and refunded orders do not count. If the analytics tables hold no data for the period, units sold × current price is used as an estimate; the settings page shows which source was used.
+* **New filters:** only products in stock (default on), minimum price incl. tax (default off), exclude product categories. Accessory-like categories are suggested but never excluded automatically. Products hidden from the catalogue are always left out. New products never win a tie against proven sellers.
+* **Separate limits** for llms.txt and llms-full.txt (default 50 / 30).
+* **Pro mode:** the plugin sends the ranked list of product URLs to the generator — no revenue figures leave your site. The server crawls exactly these products first, so the list no longer depends on the crawl budget or sitemap order.
+* **New developer filters** `llmstxt_product_query_args` and `llmstxt_product_list`.
 = 1.7.4 =
 * **Fix: icons on the plugin screens showed as broken images** on some sites. WordPress replaces emoji with images from s.w.org on Windows; where that external request is blocked (privacy or consent plugins, CSP, offline admin), the icons broke. The plugin screens now let the browser draw them natively — no external request. Other admin screens are unchanged.
 
@@ -415,6 +421,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Products ranked by net revenue instead of units sold, with in-stock, minimum price and category filters. Recommended for all WooCommerce shops.
 
 = 1.7.4 =
 Fixes broken icons on the plugin screens when images from s.w.org are blocked. Safe upgrade.

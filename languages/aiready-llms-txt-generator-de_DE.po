@@ -961,3 +961,75 @@ msgstr "LLMs.txt Generator: Domain-Konflikt"
 #. translators: 1: host name(s), 2: host name of this site
 msgid "Your llms.txt links to %1$s, but this site runs on %2$s. AI systems could be sent to the wrong domain. Open the plugin page and click \"Generate now\"."
 msgstr "Deine llms.txt verlinkt auf %1$s, diese Website läuft aber unter %2$s. KI-Systeme könnten auf die falsche Domain geleitet werden. Öffne die Plugin-Seite und klicke auf „Jetzt generieren“."
+
+msgid "Net revenue – last 3 months"
+msgstr "Nettoumsatz – letzte 3 Monate"
+
+msgid "Net revenue – last 6 months"
+msgstr "Nettoumsatz – letzte 6 Monate"
+
+msgid "Net revenue – last 12 months (recommended)"
+msgstr "Nettoumsatz – letzte 12 Monate (empfohlen)"
+
+msgid "Net revenue – last 24 months"
+msgstr "Nettoumsatz – letzte 24 Monate"
+
+msgid "Units sold (previous behaviour)"
+msgstr "Verkaufte Stückzahl (bisheriges Verhalten)"
+
+msgid "Newest first"
+msgstr "Neueste zuerst"
+
+msgid "Product selection"
+msgstr "Produktauswahl"
+
+msgid "Decides which products your llms.txt lists. Ranking by revenue keeps metre goods and small parts from pushing your best sellers out."
+msgstr "Legt fest, welche Produkte deine llms.txt aufführt. Die Sortierung nach Umsatz verhindert, dass Meterware und Kleinteile deine Umsatzbringer verdrängen."
+
+msgid "Rank by"
+msgstr "Sortieren nach"
+
+msgid "Only products in stock (leaves out sold-out and backorder items)"
+msgstr "Nur lieferbare Produkte (ohne ausverkaufte und nachbestellbare Artikel)"
+
+msgid "Minimum price incl. tax"
+msgstr "Mindestpreis inkl. MwSt."
+
+msgid "0 = no minimum"
+msgstr "0 = kein Mindestpreis"
+
+msgid "Products in llms-full.txt"
+msgstr "Produkte in der llms-full.txt"
+
+msgid "Pro mode. The number for llms.txt is set above next to \"WooCommerce products\"; in free mode llms-full.txt is a copy of llms.txt."
+msgstr "Pro-Modus. Die Anzahl für die llms.txt stellst du oben bei „WooCommerce-Produkte“ ein; im kostenlosen Modus ist die llms-full.txt eine Kopie der llms.txt."
+
+msgid "Exclude categories"
+msgstr "Kategorien ausschließen"
+
+msgid "Categories marked \"suggested\" look like accessories. Nothing is excluded until you tick it."
+msgstr "Mit „Vorschlag“ markierte Kategorien sehen nach Zubehör aus. Ausgeschlossen wird erst, was du anhakst."
+
+msgid "suggested"
+msgstr "Vorschlag"
+
+msgid "net revenue from WooCommerce Analytics"
+msgstr "Nettoumsatz aus WooCommerce Analytics"
+
+msgid "estimate (units sold × current price) – WooCommerce Analytics has no order data for this period"
+msgstr "Schätzung (verkaufte Stück × aktueller Preis) – WooCommerce Analytics hat für diesen Zeitraum keine Bestelldaten"
+
+msgid "units sold"
+msgstr "verkaufter Stückzahl"
+
+msgid "newest first"
+msgstr "Datum (neueste zuerst)"
+
+msgid "no matching products"
+msgstr "keine passenden Produkte"
+
+msgid "Last selection: %1$d products, ranked by %2$s (%3$s)."
+msgstr "Letzte Auswahl: %1$d Produkte, sortiert nach %2$s (%3$s)."
+
+msgid "%d products left out below the minimum price."
+msgstr "%d Produkte lagen unter dem Mindestpreis und wurden weggelassen."

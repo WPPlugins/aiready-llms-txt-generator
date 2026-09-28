@@ -39,7 +39,7 @@ class LLMSTXT_API_Client {
     /** @var array Meta of the last generate() call (v1.7.0). */
     public array $last_meta = [];
 
-    public function generate( string $url ): array|WP_Error {
+    public function generate( string $url, array $extra = [] ): array|WP_Error {
         $response = wp_remote_post(
             $this->base_url . 'wp-generate.php',
             [
@@ -55,7 +55,7 @@ class LLMSTXT_API_Client {
                     'lang'    => get_locale(),
                     'formats' => [ 'llms.txt', 'llms-full.txt' ],
                     'source'  => 'wordpress',
-                ] ),
+                ] + array_intersect_key( $extra, array_flip( [ 'products', 'product_base', 'max_products', 'max_products_full' ] ) ) ), // v1.8.0
             ]
         );
 
