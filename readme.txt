@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.7.3
+Stable tag: 1.7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.7.4 =
+* **Fix: icons on the plugin screens showed as broken images** on some sites. WordPress replaces emoji with images from s.w.org on Windows; where that external request is blocked (privacy or consent plugins, CSP, offline admin), the icons broke. The plugin screens now let the browser draw them natively — no external request. Other admin screens are unchanged.
 
 = 1.7.3 =
 * **Domain check before writing (Pro mode).** Before the llms.txt is saved, the plugin checks that its links belong to this site. If the "Source" line or at least half of all links point to another domain (typical after moving from a staging to a live domain), the file is not written and an error notice explains what to do.
@@ -412,6 +415,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.7.4 =
+Fixes broken icons on the plugin screens when images from s.w.org are blocked. Safe upgrade.
 
 = 1.7.3 =
 Domain check before writing, automatic regeneration after a domain move, `llmstxt_content` filter now also in Pro mode. Recommended for everyone.

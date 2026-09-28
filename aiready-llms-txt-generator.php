@@ -3,7 +3,7 @@
  * Plugin Name:       LLMs.txt Generator – AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       Automatically generates llms.txt and audits your AI Visibility Score (0-100, Lighthouse-style) for ChatGPT, Claude and Perplexity. Free mode uses WordPress data; Pro mode (Solo/Business/Agency) adds WooCommerce drill-down, intent routing, and Content Quality audit.
- * Version: 1.7.3
+ * Version: 1.7.4
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.7.3' );
+define( 'LLMSTXT_VERSION', '1.7.4' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
@@ -360,6 +360,28 @@ function llmstxt_domain_conflict_notice(): void {
 		)
 	);
 	echo '</p></div>';
+}
+
+// ── v1.7.4: native emoji rendering on the plugin screens ────────────────────
+add_action( 'current_screen', 'llmstxt_native_emoji' );
+
+/**
+ * Keep WordPress from swapping the plugin's emoji icons for images from s.w.org.
+ *
+ * On Windows WordPress replaces every emoji with an external image (the OS lacks
+ * flag emoji). Where that request is blocked (privacy/consent plugins, CSP, offline
+ * admin) the icons show up as broken images. On the plugin's own screens the
+ * browser now draws them natively — no external request, all other screens unchanged.
+ *
+ * @param WP_Screen $screen Current admin screen.
+ */
+function llmstxt_native_emoji( $screen ): void {
+	if ( ! $screen || false === strpos( (string) $screen->id, 'llms' ) ) {
+		return;
+	}
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
 }
 
 // ── REST API: external regeneration trigger ───────────────────────────────────
