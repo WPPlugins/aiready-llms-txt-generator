@@ -21,6 +21,10 @@ delete_option( 'llmstxt_notice_dismissed' );
 delete_option( 'llmstxt_first_generated' );   // v1.7.2
 delete_option( 'llmstxt_generate_count' );    // v1.7.2
 delete_option( 'llmstxt_review_notice' );     // v1.7.2
+delete_option( 'llmstxt_generated_host' );    // v1.7.3
+delete_option( 'llmstxt_domain_conflict' );   // v1.7.3
+delete_transient( 'llmstxt_host_probe' );      // v1.7.3
+delete_transient( 'llmstxt_host_regen_lock' ); // v1.7.3
 
 // ── Remove .htaccess charset rule ─────────────────────────────────────────────
 if ( ! function_exists( 'insert_with_markers' ) ) {

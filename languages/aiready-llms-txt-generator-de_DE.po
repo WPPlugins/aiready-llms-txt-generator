@@ -949,3 +949,15 @@ msgstr "Vielleicht später"
 
 msgid "Already rated / don't ask again"
 msgstr "Bereits bewertet / nicht mehr fragen"
+
+#. translators: 1: host name(s), 2: host name of this site
+msgid "Domain conflict: the generated file points to %1$s, but this site runs on %2$s. The file was not written. Run \"Generate now\" again in a few minutes; if the message persists, check your sitemap for old URLs."
+msgstr "Domain-Konflikt: Die erzeugte Datei verweist auf %1$s, diese Website läuft aber unter %2$s. Die Datei wurde nicht geschrieben. Klicke in ein paar Minuten erneut auf „Jetzt generieren“; bleibt die Meldung, prüfe deine Sitemap auf alte URLs."
+
+#. translators: 1: host name(s), 2: host name of this site
+msgid "LLMs.txt Generator: domain conflict"
+msgstr "LLMs.txt Generator: Domain-Konflikt"
+
+#. translators: 1: host name(s), 2: host name of this site
+msgid "Your llms.txt links to %1$s, but this site runs on %2$s. AI systems could be sent to the wrong domain. Open the plugin page and click \"Generate now\"."
+msgstr "Deine llms.txt verlinkt auf %1$s, diese Website läuft aber unter %2$s. KI-Systeme könnten auf die falsche Domain geleitet werden. Öffne die Plugin-Seite und klicke auf „Jetzt generieren“."

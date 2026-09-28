@@ -3,7 +3,7 @@
  * Plugin Name:       LLMs.txt Generator – AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       Automatically generates llms.txt and audits your AI Visibility Score (0-100, Lighthouse-style) for ChatGPT, Claude and Perplexity. Free mode uses WordPress data; Pro mode (Solo/Business/Agency) adds WooCommerce drill-down, intent routing, and Content Quality audit.
- * Version: 1.7.2
+ * Version: 1.7.3
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.7.2' );
+define( 'LLMSTXT_VERSION', '1.7.3' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
@@ -47,8 +47,14 @@ function llmstxt_init(): void {
 	if ( ! empty( $opts['auto_update'] ) ) {
 		add_action( 'save_post',                 'llmstxt_schedule_regen', 20 );
 		add_action( 'woocommerce_update_product', 'llmstxt_schedule_regen', 20 );
-		add_action( 'llmstxt_async_regen',        'llmstxt_do_regen' );
 	}
+
+	// v1.7.3: the regeneration worker is always registered – a domain change needs it
+	// even when auto-update is off.
+	add_action( 'llmstxt_async_regen', 'llmstxt_do_regen' );
+	add_action( 'update_option_home', 'llmstxt_on_domain_change', 10, 0 );
+	add_action( 'update_option_siteurl', 'llmstxt_on_domain_change', 10, 0 );
+	add_action( 'init', 'llmstxt_check_host_drift', 20 );
 }
 
 /**
@@ -66,6 +72,50 @@ function llmstxt_schedule_regen(): void {
 function llmstxt_do_regen(): void {
 	$generator = new LLMSTXT_Generator();
 	$generator->generate_and_save();
+}
+
+/**
+ * v1.7.3: regenerate soon after the site address was changed in Settings → General.
+ */
+function llmstxt_on_domain_change(): void {
+	delete_transient( 'llmstxt_host_regen_lock' );
+	llmstxt_schedule_regen();
+}
+
+/**
+ * v1.7.3: detect a domain move that bypassed update_option() (WP-CLI search-replace,
+ * migration plugins, database import) and schedule a regeneration.
+ * At most one attempt every 6 hours, so a failing regeneration never burns the API quota.
+ */
+function llmstxt_check_host_drift(): void {
+	$current = LLMSTXT_Generator::norm_host( home_url() );
+	$stored  = (string) get_option( 'llmstxt_generated_host', '' );
+
+	if ( '' === $stored ) {
+		// Upgrade path (files written before 1.7.3): inspect the existing file once a day.
+		if ( get_transient( 'llmstxt_host_probe' ) ) {
+			return;
+		}
+		set_transient( 'llmstxt_host_probe', 1, DAY_IN_SECONDS );
+		$content = LLMSTXT_File_Writer::read( 'standard' );
+		if ( '' === $content ) {
+			return;
+		}
+		$report = LLMSTXT_Generator::domain_report( $content );
+		if ( ! $report['conflict'] ) {
+			update_option( 'llmstxt_generated_host', $current );
+			return;
+		}
+		update_option( 'llmstxt_domain_conflict', $report + array( 'time' => current_time( 'mysql' ) ), false );
+	} elseif ( $stored === $current ) {
+		return;
+	}
+
+	if ( get_transient( 'llmstxt_host_regen_lock' ) ) {
+		return;
+	}
+	set_transient( 'llmstxt_host_regen_lock', 1, 6 * HOUR_IN_SECONDS );
+	llmstxt_schedule_regen();
 }
 
 // ── Rewrite rules: serve /llms.txt and /llms-full.txt via WP ─────────────────
@@ -274,6 +324,40 @@ function llmstxt_review_notice(): void {
 		esc_html__( '★ Leave a review', 'aiready-llms-txt-generator' ),
 		esc_url( $dismiss_url ),
 		esc_html__( 'No thanks', 'aiready-llms-txt-generator' )
+	);
+	echo '</p></div>';
+}
+
+// ── v1.7.3: domain conflict notice ───────────────────────────────────────────
+add_action( 'admin_notices', 'llmstxt_domain_conflict_notice' );
+
+/**
+ * Show an error notice while the llms.txt points to another domain.
+ * Only for administrators, only on the dashboard and the plugin's own screens;
+ * disappears automatically after the next successful generation.
+ */
+function llmstxt_domain_conflict_notice(): void {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$conflict = get_option( 'llmstxt_domain_conflict' );
+	if ( empty( $conflict ) || ! is_array( $conflict ) ) {
+		return;
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ( 'dashboard' !== $screen->id && false === strpos( (string) $screen->id, 'llms' ) ) ) {
+		return;
+	}
+	$hosts = ! empty( $conflict['hosts'] ) ? implode( ', ', (array) $conflict['hosts'] ) : (string) ( $conflict['source_host'] ?? '' );
+
+	echo '<div class="notice notice-error"><p><strong>' . esc_html__( 'LLMs.txt Generator: domain conflict', 'aiready-llms-txt-generator' ) . '</strong> ';
+	echo esc_html(
+		sprintf(
+			/* translators: 1: foreign host name(s), 2: host name of this site */
+			__( 'Your llms.txt links to %1$s, but this site runs on %2$s. AI systems could be sent to the wrong domain. Open the plugin page and click "Generate now".', 'aiready-llms-txt-generator' ),
+			$hosts,
+			(string) ( $conflict['home'] ?? '' )
+		)
 	);
 	echo '</p></div>';
 }

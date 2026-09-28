@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.7.2
+Stable tag: 1.7.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,12 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.7.3 =
+* **Domain check before writing (Pro mode).** Before the llms.txt is saved, the plugin checks that its links belong to this site. If the "Source" line or at least half of all links point to another domain (typical after moving from a staging to a live domain), the file is not written and an error notice explains what to do.
+* **Automatic regeneration after a domain move.** Changing the site address in Settings → General triggers a new generation. Moves done via WP-CLI, migration plugins or a database import are detected as well (checked at most every 6 hours, so a failing run never uses up the API quota).
+* **`llmstxt_content` now also runs in Pro mode.** Previously the filter only applied to the free generator; Pro files were written unfiltered. Existing snippets that post-process the files can now use the filter directly.
+* **New action `llmstxt_after_write`** ( `$filename`, `$content`, `$mode` ) for your own checks, logs or cache purges.
+* Server side (no update needed for these): product titles now come from the product name without a site-name suffix, HTML entities are decoded, duplicate URLs are removed and sitemap URLs of other domains are ignored.
 = 1.7.2 =
 
 - **One-time review request in the plugin admin.** Seven days after your first successful generation, a single dismissible notice on the plugin's own pages asks for an honest review on WordPress.org – with "Maybe later" (asks again after 30 days) and "Already rated / don't ask again" (never again). It is never shown on other admin screens and never blocks anything. The plugin now remembers the date of the first generation and a generation counter; both options are removed on uninstall.
@@ -406,6 +412,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.7.3 =
+Domain check before writing, automatic regeneration after a domain move, `llmstxt_content` filter now also in Pro mode. Recommended for everyone.
 
 = 1.7.2 =
 Adds a single, dismissible review request on the plugin pages (7 days after first generation). No functional changes – safe upgrade.
