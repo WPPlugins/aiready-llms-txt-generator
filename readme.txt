@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.2
+Stable tag: 1.8.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,10 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.8.3 =
+* **German translation on sites set to "Deutsch (Sie)".** The plugin ships its German texts in the formal form, but loaded them only for `de_DE`. Sites using `de_DE_formal` (and `de_AT`) fell back to the incomplete language pack and showed all newer texts in English. Both now use the bundled translation.
+* After "Generate now" only the first status line is updated; the Product Drill-Down and automatic-update lines keep their content.
 
 = 1.8.2 =
 * **Automatic updates are bundled and quota-aware.** Previously every save started its own regeneration – and WooCommerce saves the product with every order to lower the stock, so a busy shop could use up the daily Pro quota by midday and keep an outdated file until midnight. Now changes mark the file as outdated and one regeneration runs 10 minutes after the last change (at the latest 60 minutes after the first one). In Pro mode automatic runs are at least 2 hours apart.
@@ -424,6 +428,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.8.3 =
+Complete German texts on sites using "Deutsch (Sie)" and Austrian German. Safe upgrade.
 
 = 1.8.2 =
 Automatic updates are bundled (one run after a burst of changes, at most every 2 hours in Pro mode) plus a nightly run – no more used-up daily quota from orders. Recommended for all shops.

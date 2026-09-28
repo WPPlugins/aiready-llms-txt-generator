@@ -24,7 +24,8 @@
           .addClass('llmstxt-status__indicator--ok');
         $('.llmstxt-status__info strong').text(s.isLive || 'llms.txt is live');
         if (res.data.updated) {
-          $('.llmstxt-status__meta').text(
+          $('.llmstxt-status__meta').first().text( // v1.8.3: only the first line, not the drill-down and auto-update lines
+
             (s.lastUpdated || 'Last updated:') + ' ' + res.data.updated +
             ' · ' + res.data.lines + ' ' + (s.lines || 'lines')
           );
