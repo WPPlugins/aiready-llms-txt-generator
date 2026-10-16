@@ -47,7 +47,7 @@ class LLMSTXT_WooCommerce {
         // Short description or excerpt
         $desc = $product->get_short_description();
         if ( ! $desc ) $desc = wp_trim_words( $product->get_description(), 15 );
-        $desc = html_entity_decode( wp_strip_all_tags( $desc ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+        $desc = LLMSTXT_Product_Selector::plain( $desc ); // v1.8.4: no glued list items
         if ( $desc ) $parts[] = $desc;
 
         // SKU

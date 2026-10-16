@@ -4,7 +4,7 @@ Tags: llms.txt, llm, ai, seo, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,10 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.8.4 =
+* **Clean product descriptions.** List items and paragraphs from WooCommerce short descriptions were glued together ("…weightBifacial: …"). They are now separated, in Pro and Free mode, and in page and post excerpts as well.
+* **SEO descriptions with a percent sign are used.** A Yoast, Rank Math or SEOPress description such as "20 % more runtime" was discarded because of the "%" and the raw short description was sent instead. Only real template variables (`%%excerpt%%`, `%title%`) are skipped now; Yoast templates are resolved where Yoast is active.
 
 = 1.8.3 =
 * **German translation on sites set to "Deutsch (Sie)".** The plugin ships its German texts in the formal form, but loaded them only for `de_DE`. Sites using `de_DE_formal` (and `de_AT`) fell back to the incomplete language pack and showed all newer texts in English. Both now use the bundled translation.
@@ -428,6 +432,9 @@ Code quality release. All 19 errors reported by the official WordPress.org Plugi
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.8.4 =
+Cleaner product descriptions in llms.txt: no more glued list items, and SEO descriptions containing "%" are used. Safe upgrade.
 
 = 1.8.3 =
 Complete German texts on sites using "Deutsch (Sie)" and Austrian German. Safe upgrade.

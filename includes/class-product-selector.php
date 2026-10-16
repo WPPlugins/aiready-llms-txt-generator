@@ -377,8 +377,14 @@ class LLMSTXT_Product_Selector {
 	private static function description( WC_Product $product ): string {
 		$id = $product->get_id();
 		foreach ( array( '_yoast_wpseo_metadesc', 'rank_math_description', '_seopress_titles_desc' ) as $key ) {
-			$meta = self::plain( (string) get_post_meta( $id, $key, true ) );
-			if ( '' !== $meta && false === strpos( $meta, '%' ) ) {
+			$raw = (string) get_post_meta( $id, $key, true );
+			// v1.8.4: only template variables (%%excerpt%%, %title%) disqualify a description. Before, any
+			// "%" did – so "20 % more runtime" was discarded and the raw short description was used instead.
+			if ( '' !== $raw && preg_match( '/%%?[a-z][a-z0-9_]*%%?/i', $raw ) && '_yoast_wpseo_metadesc' === $key && function_exists( 'wpseo_replace_vars' ) ) {
+				$raw = (string) wpseo_replace_vars( $raw, get_post( $id ) );
+			}
+			$meta = self::plain( $raw );
+			if ( '' !== $meta && ! preg_match( '/%%?[a-z][a-z0-9_]*%%?/i', $meta ) ) {
 				return self::cut( $meta );
 			}
 		}
@@ -392,10 +398,20 @@ class LLMSTXT_Product_Selector {
 	/**
 	 * Plain text: no tags, no shortcodes, entities decoded, whitespace collapsed.
 	 *
+	 * Since 1.8.4 block boundaries become separators: wp_strip_all_tags() glued list items and
+	 * paragraphs together ("…LeistungsgewichtBifazial: …"). A list item ends with ". " unless it
+	 * already ends with punctuation; paragraphs, line breaks and cells become a space.
+	 *
 	 * @param string $text Raw text.
 	 */
-	private static function plain( string $text ): string {
-		$text = html_entity_decode( wp_strip_all_tags( strip_shortcodes( $text ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	public static function plain( string $text ): string {
+		$text = strip_shortcodes( $text );
+		$text = (string) preg_replace( '#</li\s*>#i', "\x1F", $text );
+		$text = (string) preg_replace( '#<br\s*/?>|</?(?:p|div|ul|ol|li|h[1-6]|tr|td|th|dd|dt|blockquote|section|article|table)\b[^>]*>#i', ' ', $text );
+		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$text = trim( (string) preg_replace( '/[ \t\r\n\f\v]+/u', ' ', $text ) );
+		$text = (string) preg_replace( '/\s*\x1F\s*/u', '. ', $text );
+		$text = (string) preg_replace( '/([.!?:;])\. /u', '$1 ', $text . ' ' );
 		return trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
 	}
 

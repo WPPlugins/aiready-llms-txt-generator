@@ -675,7 +675,7 @@ class LLMSTXT_Generator {
 	 * @return string Clean plain text.
 	 */
 	private function clean_text( string $text ): string {
-		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$text = LLMSTXT_Product_Selector::plain( $text ); // v1.8.4: paragraphs and list items keep their separation
 		$text = preg_replace( '/\s*[\x{00B7}\x{2022}\x{2019}]\s*/u', ' ', $text ) ?? $text;
 
 		if ( $this->site_name ) {
