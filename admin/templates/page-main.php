@@ -167,7 +167,7 @@
               <input type="radio" name="llmstxt_settings[mode]" value="pro" <?php checked( ( $opts['mode'] ?? 'free' ), 'pro' ); ?>>
               <span class="llmstxt-radio__label">
                 <strong><?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?> ⚡</strong>
-                <small><?php esc_html_e( 'Uses the llmstxtgenerator.de crawler – Product Drill-Down (price, brand, availability, rating, SKU), intent routing, 5 formats', 'aiready-llms-txt-generator' ); ?></small>
+                <small><?php esc_html_e( 'Uses the llmstxtgenerator.de crawler – Product Drill-Down (price, brand, availability, SKU), intent routing, categories and brands', 'aiready-llms-txt-generator' ); ?></small>
               </span>
             </label>
           </div>
@@ -433,8 +433,8 @@
         <ul class="llmstxt-feature-list">
           <li>✅ <?php echo $llmstxt_chip; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
           <li><?php esc_html_e( '✅ Intent routing (26 question types)', 'aiready-llms-txt-generator' ); ?></li>
-          <li><?php esc_html_e( '✅ Competitor comparison tables', 'aiready-llms-txt-generator' ); ?></li>
-          <li><?php esc_html_e( '✅ 5 file formats (llms.txt, llms-full.txt, robots, JSON, CSV)', 'aiready-llms-txt-generator' ); ?></li>
+          <li><?php esc_html_e( '✅ Categories and brands as separate sections', 'aiready-llms-txt-generator' ); ?></li>
+          <li><?php esc_html_e( '✅ Crawl of your pages: home page, blog, FAQ, legal pages', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php echo esc_html( '✅ ' . $domain_limit ); ?></li>
           <?php if ( $tier === 'agency' ) : ?>
             <li><?php esc_html_e( '✅ REST API access', 'aiready-llms-txt-generator' ); ?></li>
@@ -455,8 +455,8 @@
         <ul class="llmstxt-feature-list">
           <li><?php echo $llmstxt_chip; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php esc_html_e( '– price, brand, availability, rating and SKU per product', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( 'Intent routing (26 customer question types)', 'aiready-llms-txt-generator' ); ?></li>
-          <li><?php esc_html_e( 'Competitor comparison tables', 'aiready-llms-txt-generator' ); ?></li>
-          <li><?php esc_html_e( '5 file formats incl. llms-full.txt', 'aiready-llms-txt-generator' ); ?></li>
+          <li><?php esc_html_e( 'Categories and brands as separate sections', 'aiready-llms-txt-generator' ); ?></li>
+          <li><?php esc_html_e( 'llms.txt and llms-full.txt from a crawl of your pages', 'aiready-llms-txt-generator' ); ?></li>
           <li><?php esc_html_e( 'Auto-update on product changes', 'aiready-llms-txt-generator' ); ?></li>
         </ul>
         <div class="llmstxt-tier-overview">
