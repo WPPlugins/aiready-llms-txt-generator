@@ -37,7 +37,7 @@
 					}
 				} )
 				.fail( function () {
-					alert( 'Network error refreshing score.' );
+					alert( ( window.llmstxtAdmin && llmstxtAdmin.strings && llmstxtAdmin.strings.netErrScore ) || 'Network error refreshing score.' );
 					$btn.removeClass( 'is-spinning' ).prop( 'disabled', false );
 					if ( $labelEl.length ) $labelEl.text( originalLabel );
 				} );
@@ -77,7 +77,7 @@
 					}
 				} )
 				.fail( function () {
-					alert( 'Network error during generation.' );
+					alert( ( window.llmstxtAdmin && llmstxtAdmin.strings && llmstxtAdmin.strings.netErrGenerate ) || 'Network error during generation.' );
 					$btn.prop( 'disabled', false ).text( original );
 				} );
 		} );

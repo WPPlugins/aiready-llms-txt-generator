@@ -107,6 +107,6 @@ class LLMSTXT_API_Client {
 
         if ( is_wp_error( $response ) ) return $response;
         $body = json_decode( wp_remote_retrieve_body( $response ), true );
-        return $body ?: new WP_Error( 'api_error', 'Could not fetch usage data.' );
+        return $body ?: new WP_Error( 'api_error', __( 'Could not fetch usage data.', 'aiready-llms-txt-generator' ) );
     }
 }

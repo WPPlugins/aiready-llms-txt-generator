@@ -1,29 +1,33 @@
-=== LLMs.txt Generator – AI Visibility ===
+=== LLMs.txt Generator & AI Visibility by aiready.tools ===
 Contributors: aireadytools
-Tags: llms.txt, llm, ai, seo, woocommerce
+Tags: llms.txt, ai visibility, woocommerce, generative engine optimization, chatgpt
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.5
+Stable tag: 1.8.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Auto-generate llms.txt + AI Visibility Score for ChatGPT, Claude & Perplexity. Free for any WP site. Pro adds WooCommerce drill-down.
+llms.txt with real product data, prices and stock – plus an AI Visibility Score, live AI mention check and GEO audit. Free, no account.
 
 == Description ==
 
-**llms.txt** is the emerging standard for helping AI assistants understand your website — like robots.txt for search engines, but for ChatGPT, Claude, and Perplexity.
+**Most llms.txt plugins – and now your SEO plugin too – write a list of links. AI assistants cannot recommend a shop from a list of links.**
 
-Most llms.txt plugins generate a static list of links. This plugin goes further: it builds structured, AI-optimised content from your WordPress data — with real product prices, stock status, categories, and short descriptions included out of the box. In Pro mode the **Product Drill-Down** adds brand, availability and SKU for your top-selling products, taken straight from WooCommerce – plus an intent-routing section for 26 customer question types and separate sections for categories and brands.
+This plugin writes what ChatGPT, Claude and Perplexity actually need to recommend you: your products with **real prices, availability, brand and SKU** straight from WooCommerce, your categories, and the pages that answer customer questions. It then measures whether it worked.
 
-= What makes this plugin different? =
+= What you get that a link list cannot give you =
 
-* **WooCommerce-aware from the start:** Free mode already includes product names, prices, categories, and stock status — not just page links
-* **Dynamic serving via rewrite rules:** No physical file to manage. `/llms.txt` and `/llms-full.txt` are served directly through WordPress and cached for one hour
-* **Auto-regeneration:** Content updates trigger asynchronous regeneration via WP-Cron — zero manual maintenance
-* **REST API webhook:** External systems (CI/CD, cron, headless setups) can trigger regeneration via `POST /wp-json/llmstxt/v1/regenerate`
-* **Three Pro tiers:** Pick the size that matches your site — Solo for small sites, Business for shops, Agency for large operations
-* **Fully translatable:** Complete German (de_DE) and English support, all strings served via `wp_localize_script`
+* **Product data, not URLs** – prices, stock status, brands, SKUs and short descriptions in llms.txt and llms-full.txt. Free mode already includes product names, prices, categories and stock.
+* **AI Visibility Score (0–100)** – five measured sub-scores: Schema.org coverage, llms.txt health, AI crawler access in robots.txt, noindex compliance, content quality (Pro). Every check shows the measured value, not just a traffic light.
+* **Does any AI mention you?** – the connected platform asks ChatGPT, Claude and Perplexity one real industry question *without your brand name in it* and shows whether you are named and who is named instead (free, once a day, on aiready.tools).
+* **GEO audit of your whole site** – 8 analysis modules on aiready.tools with a prioritised action plan and ready-to-paste snippets; the plugin links straight to it.
+* **Drill-down & intent routing (Pro)** – your top products in depth and 26 customer question types mapped to the right pages.
+* **Weekly monitoring (Pro Business)** – asks the AI engines every week and e-mails you only when something changes.
+
+**Honest about results:** nobody can guarantee that an AI will cite you. The plugin makes you readable and measurable; whether mentions follow depends on your content and your market. That is why everything above is **free to try for 30 days** – no payment details, ends by itself, the same key continues in any plan afterwards.
+
+**Free for every WordPress site:** generation, serving at `/llms.txt` and `/llms-full.txt` via rewrite rules (no physical file), auto-regeneration via WP-Cron, noindex detection (Yoast, Rank Math, SEOPress, AIOSEO), robots.txt respect, REST webhook for CI/CD, German and English UI. No account, and in free mode no data leaves your server.
 
 = Free features =
 
@@ -50,8 +54,12 @@ The Pro mode offloads generation to a dedicated crawling API. This enables featu
 = Pro tiers — pick the right size =
 
 * **Pro Solo — €4.90/month** · up to 500 URLs per generation · 10 domains/month · ideal for small WordPress sites and single shops
-* **Pro Business — €9.90/month** · up to 2,000 URLs · unlimited domains · automatic cron updates · ideal for established shops
-* **Agency — €19.90/month** · up to 10,000 URLs · REST API access for automation · ideal for agencies managing multiple client sites
+* **Pro Business — €9.90/month** · up to 2,000 URLs · unlimited domains · automatic cron updates · weekly AI mention monitoring (1 domain, 10 questions) · ideal for established shops
+* **Agency — €19.90/month** · up to 10,000 URLs · REST API access · monitoring for 3 domains · white-label PDF reports · ideal for agencies managing multiple client sites
+
+GEO audits on aiready.tools are **unlimited in every paid plan** (fair use) and free once per domain and day without an account.
+
+**Try before you buy:** a free 30-day trial unlocks Pro Business – in the plugin, in the web generator and on aiready.tools – with no payment details. It ends automatically; the same key then continues in any plan. Start it at [llmstxtgenerator.de/en/trial/](https://llmstxtgenerator.de/en/trial/) (German: [/test/](https://llmstxtgenerator.de/test/)).
 
 The plugin auto-detects which tier your licence key belongs to and displays the active tier and URL limit in the admin sidebar after key verification.
 
@@ -142,10 +150,16 @@ The detail page (added in 1.5.0) is a separate sub-menu under LLMs.txt. The main
 It depends on your site size:
 
 * **Pro Solo (€4.90/month)** — small WordPress sites and single shops up to 500 URLs. Includes drill-down, intent routing and 10 domains/month.
-* **Pro Business (€9.90/month)** — established shops with up to 2,000 URLs. Adds unlimited domains and automatic cron updates.
-* **Agency (€19.90/month)** — large operations or agencies managing multiple client sites. Up to 10,000 URLs and REST API access.
+* **Pro Business (€9.90/month)** — established shops with up to 2,000 URLs. Adds unlimited domains, automatic cron updates and weekly AI mention monitoring for one domain.
+* **Agency (€19.90/month)** — large operations or agencies managing multiple client sites. Up to 10,000 URLs, REST API access, monitoring for 3 domains, white-label PDF.
+
+Audits on aiready.tools are unlimited in all paid plans (fair use).
 
 The plugin accepts all three key types and automatically detects which tier you bought.
+
+= Can I try Pro before buying? =
+
+Yes. The free 30-day trial gives you a Pro Business key with no payment details and no subscription – it simply ends after 30 days. Enter the key in the plugin like any Pro key; the sidebar shows the end date. To continue afterwards, pick a plan on llmstxtgenerator.de – the same key is unlocked again, nothing has to be set up twice.
 
 = How do I see which tier my key belongs to? =
 
@@ -173,6 +187,14 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.8.6 =
+* **New name and description.** The plugin is now "LLMs.txt Generator & AI Visibility by aiready.tools" (same slug, nothing to reinstall). The description now says plainly what sets it apart from link-list generators: real product data, a measured score, the live AI mention check and the GEO audit – and that nobody can guarantee AI citations.
+* **Five hard-coded English messages are now translatable** (loading/retry/network messages in the score pages, usage-data error) and translated into German, plus three previously missing key-error strings. Checked the whole UI for English text on German installs.
+* **Audit limits removed from the texts:** audits on aiready.tools are unlimited in all paid plans (fair use).
+* **Free 30-day trial.** The sidebar in Free mode now offers the trial (Pro Business, no payment details, ends automatically) next to the Pro plans. The trial is started on llmstxtgenerator.de; the key works in the plugin like any Pro key.
+* **Trial keys are recognised.** With a trial key the Pro card shows "30-day trial active – Pro Business", the end date and a link to continue with the same key. Key verification now stores the licence end date.
+* German translation for the new texts included. No change to generation, crawling or the data sent.
 
 = 1.8.5 =
 * **Accurate Pro feature list.** The plugin page and this readme no longer promise competitor comparison tables and five file formats. In Pro mode the plugin requests llms.txt and llms-full.txt; comparison tables and the other formats belong to the web generator on llmstxtgenerator.de. The list now names what Pro mode delivers: product data, intent routing, categories and brands, and the crawl of your other pages.
@@ -411,6 +433,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * REST API webhook endpoint for external triggers
 
 == Upgrade Notice ==
+
+= 1.8.6 =
+New name and description, free 30-day trial card, trial keys recognised with end date, five hard-coded English messages now translated. No change to generation or the data sent. Safe upgrade.
 
 = 1.8.5 =
 Corrected Pro feature list and a complete description of the data sent in Pro mode. No functional changes. Safe upgrade.

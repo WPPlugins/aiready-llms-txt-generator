@@ -419,9 +419,27 @@
                    : ( $tier === 'agency' ? __( 'Agency Active',     'aiready-llms-txt-generator' )
                                           : __( 'Pro Business Active', 'aiready-llms-txt-generator' ) );
         $domain_limit = $tier === 'solo' ? __( '10 domains/month', 'aiready-llms-txt-generator' ) : __( 'Unlimited domains', 'aiready-llms-txt-generator' );
+        // v1.8.6: 30-day trial keys (plan "trial-business") — show end date and the continue link (same key)
+        $is_trial   = ( stripos( (string) ( $opts['pro_plan'] ?? '' ), 'trial' ) !== false );
+        $expires    = (string) ( $opts['pro_expires'] ?? '' );
+        $expires_ts = $expires !== '' ? strtotime( $expires ) : false;
+        if ( $is_trial ) $tier_name = __( '30-day trial active – Pro Business', 'aiready-llms-txt-generator' );
+        $pro_url    = 'https://llmstxtgenerator.de/' . ( str_starts_with( get_locale(), 'de' ) ? 'pro/' : 'en/pro/' ) . '?trial=' . rawurlencode( (string) ( $opts['pro_key'] ?? '' ) );
       ?>
       <div class="llmstxt-card llmstxt-card--pro">
         <h3>⚡ <?php echo esc_html( $tier_name ); ?></h3>
+        <?php if ( $is_trial ) : ?>
+          <p class="llmstxt-tier-meta">
+            <?php if ( $expires_ts ) {
+              /* translators: %s: trial end date */
+              printf( esc_html__( 'Ends on %s – no payment details, nothing renews.', 'aiready-llms-txt-generator' ), '<strong>' . esc_html( date_i18n( get_option( 'date_format' ), $expires_ts ) ) . '</strong>' );
+            } else {
+              esc_html_e( 'No payment details, nothing renews.', 'aiready-llms-txt-generator' );
+            } ?>
+            <?php /* translators: %s: link to the plan page */
+            printf( wp_kses( __( '<a href="%s" target="_blank" rel="noopener">Continue afterwards with the same key →</a>', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true, 'rel' => true ] ] ), esc_url( $pro_url ) ); ?>
+          </p>
+        <?php endif; ?>
         <?php if ( $max_urls ) : ?>
           <p class="llmstxt-tier-meta">
             <?php /* translators: %s: URL limit number, formatted with thousands separator */
@@ -464,7 +482,15 @@
           <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Pro Business', 'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '2,000 URLs',  'aiready-llms-txt-generator' ); ?> · <strong>€9.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
           <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Agency',       'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '10,000 URLs', 'aiready-llms-txt-generator' ); ?> · <strong>€19.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
         </div>
-        <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="button button-primary llmstxt-upsell-btn">
+        <?php // v1.8.6: free 30-day trial (Pro Business, no payment details) — same key for plugin, generator and aiready.tools
+          $trial_url = 'https://llmstxtgenerator.de/' . ( str_starts_with( get_locale(), 'de' ) ? 'test/' : 'en/trial/' ) . '?ref=wp-plugin'; ?>
+        <a href="<?php echo esc_url( $trial_url ); ?>" target="_blank" rel="noopener" class="button button-primary llmstxt-upsell-btn">
+          <?php esc_html_e( 'Try everything free for 30 days →', 'aiready-llms-txt-generator' ); ?>
+        </a>
+        <p class="description" style="margin-top:8px">
+          <?php esc_html_e( 'Pro Business for 30 days, no payment details, ends automatically. The key also works in the web generator and on aiready.tools.', 'aiready-llms-txt-generator' ); ?>
+        </p>
+        <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="button llmstxt-upsell-btn" style="margin-top:6px">
           <?php esc_html_e( 'Get Pro – from €4.90/mo →', 'aiready-llms-txt-generator' ); ?>
         </a>
       </div>

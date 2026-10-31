@@ -94,6 +94,10 @@ class LLMSTXT_Admin {
                                     : ( $existing['pro_tier'] ?? '' );
         $clean['pro_max_urls']    = (int)               ( $input['pro_max_urls']    ?? $existing['pro_max_urls']    ?? 0 );
         $clean['pro_verified_at'] = sanitize_text_field( $input['pro_verified_at'] ?? $existing['pro_verified_at'] ?? '' );
+        // v1.8.6: licence end date (YYYY-MM-DD) for the trial/expiry notice in the sidebar
+        $clean['pro_expires']     = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $input['pro_expires'] ?? '' ) )
+                                    ? $input['pro_expires']
+                                    : ( $existing['pro_expires'] ?? '' );
         $clean['pro_email_mask']  = sanitize_text_field( $input['pro_email_mask']  ?? $existing['pro_email_mask']  ?? '' );
 
         return $clean;
@@ -145,6 +149,7 @@ class LLMSTXT_Admin {
                 'tierSolo'       => __( 'Pro Solo',            'aiready-llms-txt-generator' ),
                 'tierBusiness'   => __( 'Pro Business',        'aiready-llms-txt-generator' ),
                 'tierAgency'     => __( 'Agency',              'aiready-llms-txt-generator' ),
+                'tierTrial'      => __( '30-day trial (Pro Business)', 'aiready-llms-txt-generator' ),
                 'urlLimit'       => __( 'URL limit',           'aiready-llms-txt-generator' ),
                 'saving'         => __( 'Saving…',             'aiready-llms-txt-generator' ),
                 // v1.5.0 detail-page strings
@@ -152,6 +157,11 @@ class LLMSTXT_Admin {
                 'recrawlReady'   => __( 'Re-Crawl now',        'aiready-llms-txt-generator' ),
                 /* translators: %s: number of minutes until re-crawl is available */
                 'cooldownLeft'   => __( 'Available in %s min', 'aiready-llms-txt-generator' ),
+                // v1.8.6: previously hard-coded English strings in score-detail.js / visibility-score.js
+                'loadingDetail'  => __( 'Loading detail view…', 'aiready-llms-txt-generator' ),
+                'reloadRetry'    => __( 'Please reload the page to retry.', 'aiready-llms-txt-generator' ),
+                'netErrScore'    => __( 'Network error refreshing score.', 'aiready-llms-txt-generator' ),
+                'netErrGenerate' => __( 'Network error during generation.', 'aiready-llms-txt-generator' ),
                 'copied'         => __( 'Copied!',             'aiready-llms-txt-generator' ),
                 'exporting'      => __( 'Preparing export…',   'aiready-llms-txt-generator' ),
                 // v1.6.0 loading-screen step messages (cycled in score-detail.js while AJAX runs)
@@ -336,6 +346,8 @@ class LLMSTXT_Admin {
         $tier      = sanitize_text_field( wp_unslash( $_POST['tier']       ?? '' ) );
         $max_urls  = (int)               ( $_POST['max_urls']               ?? 0 );
         $email     = sanitize_text_field( wp_unslash( $_POST['email']      ?? '' ) );
+        $expires   = sanitize_text_field( wp_unslash( $_POST['expires']    ?? '' ) );
+        if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $expires ) ) $expires = '';
 
         if ( ! $key ) wp_send_json_error( 'No key.' );
 
@@ -351,6 +363,7 @@ class LLMSTXT_Admin {
         $opts['pro_tier']        = $tier;
         $opts['pro_max_urls']    = $max_urls;
         $opts['pro_email_mask']  = $email;
+        $opts['pro_expires']     = $expires;   // v1.8.6
         $opts['pro_verified_at'] = current_time( 'mysql' );
         update_option( 'llmstxt_settings', $opts );
 

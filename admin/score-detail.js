@@ -56,7 +56,7 @@
 				if ( response && response.success ) {
 					// Brief success indicator before reload
 					$step.text( strings.success || 'Done!' );
-					$msg.text( 'Loading detail view…' );
+					$msg.text( strings.loadingDetail || 'Loading detail view…' );
 					setTimeout( function() {
 						window.location.reload();
 					}, 600 );
@@ -64,7 +64,7 @@
 					const errMsg = ( response && response.data && response.data.message )
 						|| ( strings.error || 'Error' );
 					$step.text( errMsg );
-					$msg.text( 'Please reload the page to retry.' );
+					$msg.text( strings.reloadRetry || 'Please reload the page to retry.' );
 					$( '.lvc-loading-bar-fill' ).css( 'animation', 'none' )
 						.css( 'background', '#dc3232' );
 				}
@@ -75,7 +75,7 @@
 					errMsg = xhr.responseJSON.data.message;
 				}
 				$step.text( errMsg );
-				$msg.text( 'Please reload the page to retry.' );
+				$msg.text( strings.reloadRetry || 'Please reload the page to retry.' );
 				$( '.lvc-loading-bar-fill' ).css( 'animation', 'none' )
 					.css( 'background', '#dc3232' );
 			} );

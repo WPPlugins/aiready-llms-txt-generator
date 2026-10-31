@@ -94,8 +94,11 @@
         const features = data.features || {};
         const maxUrls  = features.maxUrls || 0;
         const email    = data.email || '';
+        const expires  = data.expires || '';
+        const isTrial  = /trial/i.test(plan);
 
-        const tierLabel = tier === 'solo'   ? (s.tierSolo     || 'Pro Solo')
+        const tierLabel = isTrial           ? (s.tierTrial    || '30-day trial (Pro Business)')
+                        : tier === 'solo'   ? (s.tierSolo     || 'Pro Solo')
                         : tier === 'agency' ? (s.tierAgency   || 'Agency')
                         :                     (s.tierBusiness || 'Pro Business');
         const urlLine = maxUrls ? ' · ' + (s.urlLimit || 'URL limit') + ': ' + maxUrls.toLocaleString() : '';
@@ -111,6 +114,7 @@
           tier:     tier,
           max_urls: maxUrls,
           email:    email,
+          expires:  expires,
         }).always(function () { location.reload(); });
       } else {
         $status.css('color', '#991b1b').text((s.keyInvalid || '❌ Invalid key') + ': ' + res.data);
