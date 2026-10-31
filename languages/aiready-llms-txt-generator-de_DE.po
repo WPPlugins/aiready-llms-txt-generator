@@ -1,9 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.8.6\n"
+"Project-Id-Version: LLMs.txt Generator 1.8.7\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
-"PO-Revision-Date: 2026-10-31T08:26:31+01:00\n"
+"PO-Revision-Date: 2026-10-31T19:05:00+01:00\n"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -1179,3 +1179,12 @@ msgstr "Netzwerkfehler während der Generierung."
 
 msgid "Could not fetch usage data."
 msgstr "Nutzungsdaten konnten nicht abgerufen werden."
+
+msgid "Open the full GEO audit on aiready.tools →"
+msgstr "Vollständiges GEO-Audit auf aiready.tools öffnen →"
+
+msgid "All 8 modules, prioritised actions with code templates, live AI mention check. Your key signs you in – no new account."
+msgstr "Alle 8 Module, priorisierte Maßnahmen mit Code-Vorlagen, Live-KI-Nennungs-Check. Ihr Schlüssel meldet Sie an – kein neues Konto."
+
+msgid "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">Questions your industry asks the AI (FAQ finder, free) →</a>"
+msgstr "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">Welche Fragen Ihre Branche der KI stellt (FAQ-Finder, kostenlos) →</a>"

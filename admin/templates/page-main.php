@@ -465,6 +465,24 @@
               esc_url( 'https://llmstxtgenerator.de/pro/' ) ); ?>
           </p>
         <?php endif; ?>
+        <?php // v1.8.7: full GEO audit on aiready.tools with the stored key — POST handoff (key in the request body, never in a URL)
+          $hand_key  = (string) ( $opts['pro_key'] ?? '' );
+          $hand_lang = str_starts_with( get_locale(), 'de' ) ? 'de' : 'en';
+          if ( preg_match( '/^LLMS-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/', $hand_key ) ) : ?>
+          <form method="post" action="https://llmstxtgenerator.de/api/license.php?action=handoff" target="_blank" rel="noopener" style="margin-top:12px">
+            <input type="hidden" name="key" value="<?php echo esc_attr( $hand_key ); ?>">
+            <input type="hidden" name="lang" value="<?php echo esc_attr( $hand_lang ); ?>">
+            <input type="hidden" name="ref" value="wp-plugin">
+            <input type="hidden" name="to" value="<?php echo esc_attr( '/audit.php?url=' . rawurlencode( home_url( '/' ) ) ); ?>">
+            <button type="submit" class="button button-primary llmstxt-upsell-btn"><?php esc_html_e( 'Open the full GEO audit on aiready.tools →', 'aiready-llms-txt-generator' ); ?></button>
+          </form>
+          <p class="description" style="margin-top:6px"><?php esc_html_e( 'All 8 modules, prioritised actions with code templates, live AI mention check. Your key signs you in – no new account.', 'aiready-llms-txt-generator' ); ?></p>
+        <?php endif; ?>
+        <p class="description" style="margin-top:10px">
+          <?php /* translators: %s: link to the free industry FAQ finder on aiready.tools */
+          printf( wp_kses( __( '<a href="%s" target="_blank" rel="noopener">Questions your industry asks the AI (FAQ finder, free) →</a>', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true, 'rel' => true ] ] ),
+            esc_url( 'https://aiready.tools/' . ( $hand_lang === 'de' ? 'de/' : '' ) . 'faq?url=' . rawurlencode( wp_parse_url( home_url(), PHP_URL_HOST ) ) ) ); ?>
+        </p>
       </div>
       <?php else : ?>
       <div class="llmstxt-card llmstxt-card--upsell">
@@ -493,6 +511,12 @@
         <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="button llmstxt-upsell-btn" style="margin-top:6px">
           <?php esc_html_e( 'Get Pro – from €4.90/mo →', 'aiready-llms-txt-generator' ); ?>
         </a>
+        <p class="description" style="margin-top:10px">
+          <?php // v1.8.7: free industry FAQ finder on aiready.tools (no account)
+          /* translators: %s: link to the free industry FAQ finder on aiready.tools */
+          printf( wp_kses( __( '<a href="%s" target="_blank" rel="noopener">Questions your industry asks the AI (FAQ finder, free) →</a>', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true, 'rel' => true ] ] ),
+            esc_url( 'https://aiready.tools/' . ( str_starts_with( get_locale(), 'de' ) ? 'de/' : '' ) . 'faq?url=' . rawurlencode( wp_parse_url( home_url(), PHP_URL_HOST ) ) ) ); ?>
+        </p>
       </div>
       <?php endif; ?>
 
