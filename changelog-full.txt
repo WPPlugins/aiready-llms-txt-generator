@@ -1,4 +1,12 @@
 == Changelog (vollständig) ==
+= 1.8.8 =
+* **Shorter name.** The plugin is now called "LLMs.txt Generator & AI Visibility" (same slug, nothing to reinstall).
+* **Licence key never in a URL.** Key verification now sends the key in the request body, and the "continue" link for trial keys no longer carries the key.
+* **Prices with VAT note.** Prices in the plugin and in this readme now say "incl. VAT".
+* **Privacy policy text.** The plugin adds a suggested text to the WordPress privacy policy guide (Settings → Privacy).
+* **"External services" completed.** aiready.tools (opened by the audit and FAQ buttons) and the AI providers behind the mention check and FAQ finder are now listed. What is sent has not changed.
+* German translation for the new texts included.
+
 = 1.8.7 =
 * **Full GEO audit from the plugin.** Pro users get a button that opens the complete audit of their own domain on aiready.tools, signed in with the stored key – the key travels in the request body, never in a URL.
 * **Industry FAQ finder.** Free and Pro cards link to the free FAQ finder on aiready.tools: 15 typical questions of your industry, checked against your own site text, with answer drafts that only use what your site says.

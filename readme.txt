@@ -1,10 +1,10 @@
-=== LLMs.txt Generator & AI Visibility by aiready.tools ===
+=== LLMs.txt Generator & AI Visibility ===
 Contributors: aireadytools
 Tags: llms.txt, ai visibility, woocommerce, generative engine optimization, chatgpt
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.7
+Stable tag: 1.8.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,9 +53,9 @@ The Pro mode offloads generation to a dedicated crawling API. This enables featu
 
 = Pro tiers — pick the right size =
 
-* **Pro Solo — €4.90/month** · up to 500 URLs per generation · 10 domains/month · ideal for small WordPress sites and single shops
-* **Pro Business — €9.90/month** · up to 2,000 URLs · unlimited domains · automatic cron updates · weekly AI mention monitoring (1 domain, 10 questions) · ideal for established shops
-* **Agency — €19.90/month** · up to 10,000 URLs · REST API access · monitoring for 3 domains · white-label PDF reports · ideal for agencies managing multiple client sites
+* **Pro Solo — €4.90/month incl. VAT** · up to 500 URLs per generation · 10 domains/month · ideal for small WordPress sites and single shops
+* **Pro Business — €9.90/month incl. VAT** · up to 2,000 URLs · unlimited domains · automatic cron updates · weekly AI mention monitoring (1 domain, 10 questions) · ideal for established shops
+* **Agency — €19.90/month incl. VAT** · up to 10,000 URLs · REST API access · monitoring for 3 domains · white-label PDF reports · ideal for agencies managing multiple client sites
 
 GEO audits on aiready.tools are **unlimited in every paid plan** (fair use) and free once per domain and day without an account.
 
@@ -99,7 +99,7 @@ When WooCommerce is active, the plugin automatically includes your product catal
 
 = Privacy =
 
-In free mode, no data leaves your server. In Pro mode, the plugin transmits your public website URL, your licence key and (since 1.8.0) the selected products with name, price, availability, brand, SKU and short description — only information your shop already shows publicly. No revenue or sales figures, no customer data and no personal data of your visitors are transmitted. See "External services" below for details.
+In free mode, no data leaves your server. In Pro mode, the plugin transmits your public website URL, your licence key and (since 1.8.0) the selected products with name, price, availability, brand, SKU and short description — only information your shop already shows publicly. No revenue or sales figures, no customer data and no personal data of your visitors are transmitted. The buttons for the full GEO audit and the FAQ finder open aiready.tools, the measuring platform of the same provider. The plugin adds a suggested text to the WordPress privacy policy guide (Settings → Privacy). See "External services" below for details.
 
 == External services ==
 
@@ -113,6 +113,16 @@ In **Pro mode**, this plugin connects to the llmstxtgenerator.de API to generate
 * **Service provider:** llmstxtgenerator.de, operated by André Hülsmann, Steinstr. 13, D-37242 Bad Sooden-Allendorf, Germany.
 * **Terms of service:** https://llmstxtgenerator.de/agb/
 * **Privacy policy:** https://llmstxtgenerator.de/datenschutz/
+
+**aiready.tools** (same provider, the measuring platform belonging to llmstxtgenerator.de) is only contacted when you click one of its buttons in the plugin:
+
+* **What the service does:** Shows the full GEO audit of your domain (Pro keys) and the free industry FAQ finder.
+* **What data is sent:** When you click "Open the full GEO audit", your Pro licence key is sent in the request body (never in a URL) to llmstxtgenerator.de, which signs you in on aiready.tools with a one-time token. The FAQ finder link contains the host name of your site. Nothing is sent without a click.
+* **Service provider:** aiready.tools, operated by André Hülsmann, Steinstr. 13, D-37242 Bad Sooden-Allendorf, Germany.
+* **Terms of service:** https://aiready.tools/terms
+* **Privacy policy:** https://aiready.tools/privacy.php
+
+**AI providers behind these services:** the live AI mention check, the FAQ finder and the FAQ answer drafts on llmstxtgenerator.de and aiready.tools send your domain and the industry questions – never personal data of your visitors – to OpenAI, Anthropic and Perplexity via their official APIs. The plugin itself does not contact these providers.
 
 == Installation ==
 
@@ -165,9 +175,9 @@ Yes. The free 30-day trial gives you a Pro Business key with no payment details 
 
 After clicking "Verify" with your Pro key, the admin sidebar shows your active tier (Pro Solo / Pro Business / Agency) and the URL limit per generation. The information comes directly from the licensing API.
 
-= Is the plugin GDPR-compliant? =
+= What data does the plugin send? =
 
-Yes. In free mode, no data leaves your server. In Pro mode, only your public website URL, your licence key and publicly visible product data (name, price, availability, brand, SKU, short description) are sent to the llmstxtgenerator.de API — never revenue figures or customer data. The plugin stores no personal data.
+In free mode, none – everything runs on your own server. In Pro mode, only your public website URL, your licence key and publicly visible product data (name, price, availability, brand, SKU, short description) are sent to the llmstxtgenerator.de API — never revenue figures or customer data. The plugin stores no personal data and adds a suggested text to the WordPress privacy policy guide (Settings → Privacy). Whether your site as a whole meets the GDPR depends on your own setup; the plugin describes its own part.
 
 = How do I trigger regeneration from an external system? =
 
@@ -187,6 +197,14 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
 
 == Changelog ==
+
+= 1.8.8 =
+* **Shorter name.** The plugin is now called "LLMs.txt Generator & AI Visibility" (same slug, nothing to reinstall).
+* **Licence key never in a URL.** Key verification now sends the key in the request body, and the "continue" link for trial keys no longer carries the key.
+* **Prices with VAT note.** Prices in the plugin and in this readme now say "incl. VAT".
+* **Privacy policy text.** The plugin adds a suggested text to the WordPress privacy policy guide (Settings → Privacy).
+* **"External services" completed.** aiready.tools (opened by the audit and FAQ buttons) and the AI providers behind the mention check and FAQ finder are now listed. What is sent has not changed.
+* German translation for the new texts included.
 
 = 1.8.7 =
 * **Full GEO audit from the plugin.** Pro users get a button that opens the complete audit of their own domain on aiready.tools, signed in with the stored key – the key travels in the request body, never in a URL.
@@ -244,14 +262,14 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 - **One-time review request in the plugin admin.** Seven days after your first successful generation, a single dismissible notice on the plugin's own pages asks for an honest review on WordPress.org – with "Maybe later" (asks again after 30 days) and "Already rated / don't ask again" (never again). It is never shown on other admin screens and never blocks anything. The plugin now remembers the date of the first generation and a generation counter; both options are removed on uninstall.
 - German translation for the new strings included.
 
-= 1.7.1 =
-- Product Drill-Down badge in the admin is now an HTML/CSS chip instead of a scaled SVG image – readable at every size (the 1.7.0 image rendered too small). No functional changes.
-
 = Older versions =
-* The full history (1.0.0 – 1.7.0) is in changelog-full.txt inside the plugin folder and at https://llmstxtgenerator.de/changelog/
+* The full history (1.0.0 – 1.7.1) is in changelog-full.txt inside the plugin folder and at https://llmstxtgenerator.de/changelog/
 
 
 == Upgrade Notice ==
+
+= 1.8.8 =
+Licence key no longer in URLs, prices with VAT note, privacy policy suggestion and a complete list of external services. No change to generation or the data sent. Safe upgrade.
 
 = 1.8.7 =
 New buttons only (full GEO audit for Pro keys, free industry FAQ finder) and a shorter changelog. No change to generation or the data sent. Safe upgrade.

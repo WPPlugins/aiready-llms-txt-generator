@@ -1,9 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.8.7\n"
+"Project-Id-Version: LLMs.txt Generator 1.8.8\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
-"PO-Revision-Date: 2026-10-31T19:05:00+01:00\n"
+"PO-Revision-Date: 2026-11-04T07:07:00+01:00
+"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -326,8 +327,8 @@ msgstr "Generierung läuft…"
 msgid "Generation failed."
 msgstr "Generierung fehlgeschlagen."
 
-msgid "Get Pro – from €4.90/mo →"
-msgstr "Pro holen – ab 4,90 €/Monat →"
+msgid "Get Pro – from €4.90/mo incl. VAT →"
+msgstr "Pro holen – ab 4,90 €/Monat inkl. MwSt. →"
 
 msgid "Get Pro – from €7.90/mo →"
 msgstr "Pro holen – ab 7,90 €/Monat →"
@@ -430,10 +431,10 @@ msgstr "Wichtigste Empfehlung"
 
 msgid ""
 "Need more? <a href=\"%s\" target=\"_blank\">Upgrade to Pro Business</a> "
-"(€9.90/mo, 2,000 URLs)."
+"(€9.90/mo incl. VAT, 2,000 URLs)."
 msgstr ""
 "Mehr benötigt? <a href=\"%s\" target=\"_blank\">Upgrade auf Pro Business</a>"
-" (9,90 €/Monat, 2.000 URLs)."
+" (9,90 €/Monat inkl. MwSt., 2.000 URLs)."
 
 msgid "Needs attention"
 msgstr "Verbesserungen empfohlen"
@@ -1188,3 +1189,19 @@ msgstr "Alle 8 Module, priorisierte Maßnahmen mit Code-Vorlagen, Live-KI-Nennun
 
 msgid "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">Questions your industry asks the AI (FAQ finder, free) →</a>"
 msgstr "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">Welche Fragen Ihre Branche der KI stellt (FAQ-Finder, kostenlos) →</a>"
+
+#: aiready-llms-txt-generator.php
+msgid "Suggested text for your privacy policy. It is only relevant if you use Pro mode or open aiready.tools from the plugin."
+msgstr "Textvorschlag für Ihre Datenschutzerklärung. Er ist nur relevant, wenn Sie den Pro-Modus nutzen oder aus dem Plugin heraus aiready.tools öffnen."
+
+#: aiready-llms-txt-generator.php
+msgid "In free mode, this plugin does not send any data to external services."
+msgstr "Im kostenlosen Modus übermittelt dieses Plugin keine Daten an externe Dienste."
+
+#: aiready-llms-txt-generator.php
+msgid "If Pro mode is enabled, the public URL of this website, the licence key and publicly visible product data (name, price, availability, brand, SKU, short description) are sent to llmstxtgenerator.de (André Hülsmann, Steinstr. 13, 37242 Bad Sooden-Allendorf, Germany) to create the llms.txt file. No personal data of visitors or customers is transmitted."
+msgstr "Ist der Pro-Modus aktiv, werden die öffentliche URL dieser Website, der Lizenzschlüssel und öffentlich sichtbare Produktdaten (Name, Preis, Verfügbarkeit, Marke, Artikelnummer, Kurzbeschreibung) an llmstxtgenerator.de (André Hülsmann, Steinstr. 13, 37242 Bad Sooden-Allendorf, Deutschland) übermittelt, um die llms.txt-Datei zu erstellen. Personenbezogene Daten von Besuchern oder Kunden werden nicht übermittelt."
+
+#: aiready-llms-txt-generator.php
+msgid "Privacy policy of the provider: %s"
+msgstr "Datenschutzerklärung des Anbieters: %s"

@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       LLMs.txt Generator & AI Visibility by aiready.tools
+ * Plugin Name:       LLMs.txt Generator & AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       llms.txt with real product data, prices and stock – plus an AI Visibility Score (0–100), live AI mention check and GEO audit on aiready.tools. Free for every WordPress site, no account. Pro adds WooCommerce drill-down, intent routing and weekly monitoring; 30-day free trial.
- * Version: 1.8.7
+ * Version: 1.8.8
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.8.7' );
+define( 'LLMSTXT_VERSION', '1.8.8' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
@@ -34,6 +34,24 @@ require_once LLMSTXT_DIR . 'includes/class-auto-update.php'; // v1.8.2
 require_once LLMSTXT_DIR . 'includes/class-api-client.php';
 require_once LLMSTXT_DIR . 'includes/class-visibility-score.php';
 require_once LLMSTXT_DIR . 'admin/class-admin.php';
+
+// v1.8.8: suggested text for the WordPress privacy policy guide (Settings > Privacy).
+add_action( 'admin_init', 'llmstxt_privacy_policy_content' );
+
+/**
+ * Add the plugin's part of the site privacy policy to the WordPress guide.
+ */
+function llmstxt_privacy_policy_content(): void {
+	if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+		return;
+	}
+	$content  = '<p class="privacy-policy-tutorial">' . esc_html__( 'Suggested text for your privacy policy. It is only relevant if you use Pro mode or open aiready.tools from the plugin.', 'aiready-llms-txt-generator' ) . '</p>';
+	$content .= '<p>' . esc_html__( 'In free mode, this plugin does not send any data to external services.', 'aiready-llms-txt-generator' ) . '</p>';
+	$content .= '<p>' . esc_html__( 'If Pro mode is enabled, the public URL of this website, the licence key and publicly visible product data (name, price, availability, brand, SKU, short description) are sent to llmstxtgenerator.de (André Hülsmann, Steinstr. 13, 37242 Bad Sooden-Allendorf, Germany) to create the llms.txt file. No personal data of visitors or customers is transmitted.', 'aiready-llms-txt-generator' ) . '</p>';
+	/* translators: %s: link to the provider's privacy policy */
+	$content .= '<p>' . sprintf( esc_html__( 'Privacy policy of the provider: %s', 'aiready-llms-txt-generator' ), '<a href="https://llmstxtgenerator.de/datenschutz/">https://llmstxtgenerator.de/datenschutz/</a>' ) . '</p>';
+	wp_add_privacy_policy_content( 'LLMs.txt Generator & AI Visibility', wp_kses_post( $content ) );
+}
 
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 add_action( 'plugins_loaded', 'llmstxt_init' );

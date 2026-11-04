@@ -424,7 +424,7 @@
         $expires    = (string) ( $opts['pro_expires'] ?? '' );
         $expires_ts = $expires !== '' ? strtotime( $expires ) : false;
         if ( $is_trial ) $tier_name = __( '30-day trial active – Pro Business', 'aiready-llms-txt-generator' );
-        $pro_url    = 'https://llmstxtgenerator.de/' . ( str_starts_with( get_locale(), 'de' ) ? 'pro/' : 'en/pro/' ) . '?trial=' . rawurlencode( (string) ( $opts['pro_key'] ?? '' ) );
+        $pro_url    = 'https://llmstxtgenerator.de/' . ( str_starts_with( get_locale(), 'de' ) ? 'pro/' : 'en/pro/' );
       ?>
       <div class="llmstxt-card llmstxt-card--pro">
         <h3>⚡ <?php echo esc_html( $tier_name ); ?></h3>
@@ -461,7 +461,7 @@
         <?php if ( $tier === 'solo' ) : ?>
           <p class="description" style="margin-top:12px">
             <?php /* translators: %s: link to upgrade page */
-            printf( wp_kses( __( 'Need more? <a href="%s" target="_blank">Upgrade to Pro Business</a> (€9.90/mo, 2,000 URLs).', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true ] ] ),
+            printf( wp_kses( __( 'Need more? <a href="%s" target="_blank">Upgrade to Pro Business</a> (€9.90/mo incl. VAT, 2,000 URLs).', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true ] ] ),
               esc_url( 'https://llmstxtgenerator.de/pro/' ) ); ?>
           </p>
         <?php endif; ?>
@@ -509,7 +509,7 @@
           <?php esc_html_e( 'Pro Business for 30 days, no payment details, ends automatically. The key also works in the web generator and on aiready.tools.', 'aiready-llms-txt-generator' ); ?>
         </p>
         <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="button llmstxt-upsell-btn" style="margin-top:6px">
-          <?php esc_html_e( 'Get Pro – from €4.90/mo →', 'aiready-llms-txt-generator' ); ?>
+          <?php esc_html_e( 'Get Pro – from €4.90/mo incl. VAT →', 'aiready-llms-txt-generator' ); ?>
         </a>
         <p class="description" style="margin-top:10px">
           <?php // v1.8.7: free industry FAQ finder on aiready.tools (no account)
