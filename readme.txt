@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, woocommerce, generative engine optimization, chat
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.8
+Stable tag: 1.8.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,8 @@ This plugin writes what ChatGPT, Claude and Perplexity actually need to recommen
 
 * **Product data, not URLs** – prices, stock status, brands, SKUs and short descriptions in llms.txt and llms-full.txt. Free mode already includes product names, prices, categories and stock.
 * **AI Visibility Score (0–100)** – five measured sub-scores: Schema.org coverage, llms.txt health, AI crawler access in robots.txt, noindex compliance, content quality (Pro). Every check shows the measured value, not just a traffic light.
-* **Does any AI mention you?** – the connected platform asks ChatGPT, Claude and Perplexity one real industry question *without your brand name in it* and shows whether you are named and who is named instead (free, once a day, on aiready.tools).
+* **Does any AI mention you?** – the connected platform asks ChatGPT, Claude and Perplexity one real industry question *without your brand name in it* and shows whether you are named and who is named instead (free, once a day, on aiready.tools). Pro checks five questions and shows separately how often you are named **with web search** and **from training knowledge alone**, and whether your own domain is cited as a source.
+* **Which questions does your industry ask the AI? (free)** – the FAQ finder on aiready.tools writes 15 typical customer questions for your topic, shows the Google search demand of each core term and further questions people ask on Google, checks every question against the text of your own pages and suggests where the answer belongs. Answer drafts only contain what is verifiably written on your site, with the source quote.
 * **GEO audit of your whole site** – 8 analysis modules on aiready.tools with a prioritised action plan and ready-to-paste snippets; the plugin links straight to it.
 * **Drill-down & intent routing (Pro)** – your top products in depth and 26 customer question types mapped to the right pages.
 * **Weekly monitoring (Pro Business)** – asks the AI engines every week and e-mails you only when something changes.
@@ -122,7 +123,7 @@ In **Pro mode**, this plugin connects to the llmstxtgenerator.de API to generate
 * **Terms of service:** https://aiready.tools/terms
 * **Privacy policy:** https://aiready.tools/privacy.php
 
-**AI providers behind these services:** the live AI mention check, the FAQ finder and the FAQ answer drafts on llmstxtgenerator.de and aiready.tools send your domain and the industry questions – never personal data of your visitors – to OpenAI, Anthropic and Perplexity via their official APIs. The plugin itself does not contact these providers.
+**Providers behind these services:** the live AI mention check, the FAQ finder and the FAQ answer drafts on llmstxtgenerator.de and aiready.tools send your domain, the industry questions and excerpts of your public page text – never personal data of your visitors – to OpenAI, Anthropic and Perplexity via their official APIs. For search demand and the questions people ask on Google, the FAQ finder sends short search terms derived from the questions (for example "solar panels") and your topic to DataForSEO (https://dataforseo.com/, terms: https://dataforseo.com/terms-of-service/, privacy: https://dataforseo.com/privacy-policy/). The plugin itself does not contact any of these providers.
 
 == Installation ==
 
@@ -198,6 +199,11 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.8.9 =
+* **Button labels wrap.** On narrow screens and in German the label of the "full GEO audit" button ran past the button. Long labels now wrap inside the button.
+* **Description updated.** The FAQ finder (search demand per question, questions from Google, suggested place for each answer) and the separate mention rates with web search and from training knowledge are now described.
+* **"External services" completed.** The FAQ finder on aiready.tools now also uses DataForSEO for search demand; this and the page excerpts sent to the AI providers are listed. The plugin itself still sends nothing new.
+
 = 1.8.8 =
 * **Shorter name.** The plugin is now called "LLMs.txt Generator & AI Visibility" (same slug, nothing to reinstall).
 * **Licence key never in a URL.** Key verification now sends the key in the request body, and the "continue" link for trial keys no longer carries the key.
@@ -258,15 +264,14 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * **`llmstxt_content` now also runs in Pro mode.** Previously the filter only applied to the free generator; Pro files were written unfiltered. Existing snippets that post-process the files can now use the filter directly.
 * **New action `llmstxt_after_write`** ( `$filename`, `$content`, `$mode` ) for your own checks, logs or cache purges.
 * Server side (no update needed for these): product titles now come from the product name without a site-name suffix, HTML entities are decoded, duplicate URLs are removed and sitemap URLs of other domains are ignored.
-= 1.7.2 =
-- **One-time review request in the plugin admin.** Seven days after your first successful generation, a single dismissible notice on the plugin's own pages asks for an honest review on WordPress.org – with "Maybe later" (asks again after 30 days) and "Already rated / don't ask again" (never again). It is never shown on other admin screens and never blocks anything. The plugin now remembers the date of the first generation and a generation counter; both options are removed on uninstall.
-- German translation for the new strings included.
 
 = Older versions =
-* The full history (1.0.0 – 1.7.1) is in changelog-full.txt inside the plugin folder and at https://llmstxtgenerator.de/changelog/
-
+* The full history (1.0.0 – 1.7.2) is in changelog-full.txt inside the plugin folder and at https://llmstxtgenerator.de/changelog/
 
 == Upgrade Notice ==
+
+= 1.8.9 =
+Button labels wrap inside the button, updated description and complete list of the services behind the FAQ finder. No change to generation or the data the plugin sends. Safe upgrade.
 
 = 1.8.8 =
 Licence key no longer in URLs, prices with VAT note, privacy policy suggestion and a complete list of external services. No change to generation or the data sent. Safe upgrade.

@@ -1,4 +1,9 @@
 == Changelog (vollständig) ==
+= 1.8.9 =
+* Button labels wrap inside the button (German "full GEO audit" label ran past the button).
+* Description: FAQ finder features and separate mention rates with web search / from training knowledge.
+* "External services": DataForSEO (search demand in the FAQ finder) and page excerpts sent to the AI providers are listed. The plugin itself sends nothing new.
+
 = 1.8.8 =
 * **Shorter name.** The plugin is now called "LLMs.txt Generator & AI Visibility" (same slug, nothing to reinstall).
 * **Licence key never in a URL.** Key verification now sends the key in the request body, and the "continue" link for trial keys no longer carries the key.

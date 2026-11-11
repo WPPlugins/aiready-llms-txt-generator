@@ -142,6 +142,9 @@
 .llmstxt-feature-list { margin: 10px 0; padding: 0; list-style: none; }
 .llmstxt-feature-list li { font-size: .85rem; padding: 4px 0; color: #374151; }
 .llmstxt-upsell-btn { width: 100%; justify-content: center; margin-top: 12px; text-align: center; }
+/* v1.8.9: long labels (e.g. German "Vollständiges GEO-Audit auf aiready.tools öffnen →") wrap inside the button
+   instead of running past it – WordPress core sets .button to white-space:nowrap and a fixed line-height */
+.wp-core-ui .button.llmstxt-upsell-btn { display: flex; align-items: center; white-space: normal; height: auto; min-height: 32px; line-height: 1.35; padding: 7px 12px; box-sizing: border-box; max-width: 100%; overflow-wrap: break-word; }
 
 /* URL list — v1.5.3: clear file labels + full path visible (no more ellipsis cut) */
 .llmstxt-url-list { display: flex; flex-direction: column; gap: 12px; }
