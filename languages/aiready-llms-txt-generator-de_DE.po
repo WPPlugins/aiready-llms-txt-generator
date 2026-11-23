@@ -1,10 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.8.8\n"
+"Project-Id-Version: LLMs.txt Generator 1.9.0\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
-"PO-Revision-Date: 2026-11-04T07:07:00+01:00
-"
+"PO-Revision-Date: 2026-11-23T10:00:00+01:00\n"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -884,8 +883,8 @@ msgstr "alle anzeigen →"
 msgid "short"
 msgstr "kurz"
 
-msgid "– price, brand, availability, rating and SKU per product"
-msgstr "– Preis, Marke, Verfügbarkeit, Bewertung und SKU pro Produkt"
+msgid "– price, brand, availability and SKU per product"
+msgstr "– Preis, Marke, Verfügbarkeit und SKU pro Produkt"
 
 msgid "★ Leave a review"
 msgstr "★ Jetzt bewerten"
@@ -1205,3 +1204,67 @@ msgstr "Ist der Pro-Modus aktiv, werden die öffentliche URL dieser Website, der
 #: aiready-llms-txt-generator.php
 msgid "Privacy policy of the provider: %s"
 msgstr "Datenschutzerklärung des Anbieters: %s"
+
+#: admin/templates/page-main.php
+msgid "Yearly plans: €46.80 / €99 / €190 per year incl. VAT."
+msgstr "Jahrespläne: 46,80 € / 99 € / 190 € pro Jahr inkl. MwSt."
+
+#: admin/templates/page-main.php
+msgid "30-day trial ended"
+msgstr "30-Tage-Test beendet"
+
+#: admin/templates/page-main.php
+msgid "Your trial ended on %s. The files you generated stay online. The same key continues in any plan – nothing has to be set up again."
+msgstr "Ihr Test endete am %s. Die erzeugten Dateien bleiben online. Derselbe Schlüssel läuft in jedem Plan weiter – Sie müssen nichts neu einrichten."
+
+#: admin/templates/page-main.php
+msgid "Continue with the same key →"
+msgstr "Mit demselben Schlüssel weitermachen →"
+
+#: admin/templates/page-main.php
+msgid "Already chosen a plan? Click Verify next to your key to update this card."
+msgstr "Schon einen Plan gewählt? Klicken Sie neben Ihrem Schlüssel auf „Prüfen“, um diese Karte zu aktualisieren."
+
+#: admin/templates/page-main.php
+msgid "Does an AI name you?"
+msgstr "Werden Sie von der KI genannt?"
+
+#: admin/templates/page-main.php
+msgid "ChatGPT, Claude and Perplexity are asked live for providers in your industry – your name is never in the question. You see who names you and who is named instead. For local businesses the question includes your region."
+msgstr "ChatGPT, Claude und Perplexity werden live nach Anbietern Ihrer Branche gefragt – Ihr Name steht nie in der Frage. Sie sehen, wer Sie nennt und wer stattdessen genannt wird. Bei regionalen Betrieben enthält die Frage Ihre Region."
+
+#: admin/templates/page-main.php
+msgid "Start the AI mention check →"
+msgstr "KI-Nennungs-Check starten →"
+
+#: admin/templates/page-main.php
+msgid "Free: one question to all three AIs, once a day, no account. Opens llmstxtgenerator.de; only your domain name is passed on, and only when you click."
+msgstr "Kostenlos: eine Frage an alle drei KIs, einmal am Tag, ohne Konto. Öffnet llmstxtgenerator.de; übergeben wird nur Ihr Domainname, und nur bei Klick."
+
+#: admin/templates/score-detail-section-crawler.php
+msgid "Not blocked"
+msgstr "Nicht gesperrt"
+
+#: admin/templates/score-detail-section-crawler.php
+msgid "Disallow rule found"
+msgstr "Disallow-Regel gefunden"
+
+#: admin/templates/score-detail-section-crawler.php
+msgid "Fetches a page when a user asks for it. Not scored: according to the provider, robots.txt rules may not apply to this agent."
+msgstr "Ruft eine Seite ab, wenn ein Nutzer danach fragt. Nicht gewertet: Laut Anbieter gelten robots.txt-Regeln für diesen Agenten unter Umständen nicht."
+
+#: includes/class-generator.php
+msgid "API returned data but file could not be written. Check uploads directory permissions."
+msgstr "Die API hat Daten geliefert, aber die Datei konnte nicht geschrieben werden. Bitte prüfen Sie die Schreibrechte des Upload-Verzeichnisses."
+
+#: includes/class-generator.php
+msgid "Could not write llms.txt. Check that the uploads directory is writable."
+msgstr "llms.txt konnte nicht geschrieben werden. Bitte prüfen Sie, ob das Upload-Verzeichnis beschreibbar ist."
+
+#: includes/class-visibility-score.php
+msgid "Add Schema.org markup: %s"
+msgstr "Schema.org-Markup ergänzen: %s"
+
+#: includes/class-visibility-score.php
+msgid "Improve Schema.org coverage"
+msgstr "Schema.org-Abdeckung verbessern"

@@ -1,4 +1,14 @@
 == Changelog (vollständig) ==
+= 1.9.0 =
+* **AI mention check from the plugin.** A new card in the sidebar (Free and Pro) opens the free mention check for your domain: ChatGPT, Claude and Perplexity are asked for providers in your industry without your name in the question. For local businesses the question includes the region. The link carries only your domain name and is opened on click.
+* **Crawler check rewritten.** robots.txt is now read group by group. Before, a `Disallow: /` for any later bot could mark the AI crawlers listed above it as blocked, and a block for all bots (`User-agent: *`) was not detected. Your crawler score can change after the update.
+* **More agents.** The crawler matrix now covers eleven scored agents, including the search crawlers OAI-SearchBot and Claude-SearchBot and Claude-User, with the weights of the audit on aiready.tools. ChatGPT-User and Perplexity-User are listed for information: their providers state that robots.txt rules may not apply to fetches a user asked for.
+* **Trial ended.** After a 30-day trial the Pro card says so and links to the plans; the same key continues.
+* **Corrected texts.** The readme said that no physical file is needed. The plugin writes llms.txt and llms-full.txt to the WordPress root and adds a UTF-8 rule for both files to .htaccess; this is now described in the FAQ. The upgrade card no longer lists "rating": ratings are not part of the product data.
+* Yearly plans, the monitoring details of Business and Agency and the regional mention check are described. FAQ finder links carry the marker `ref=wp-plugin`. Screenshot captions are English only.
+* **Recommendations in the site language (Pro).** In Pro mode the recommendations under the score came from the server in English. They now appear in the language of the signed-in user, and the links to the tools follow that language too.
+* German translation for the new texts included.
+
 = 1.8.9 =
 * Button labels wrap inside the button (German "full GEO audit" label ran past the button).
 * Description: FAQ finder features and separate mention rates with web search / from training knowledge.

@@ -80,6 +80,14 @@ $tier_col   = LLMSTXT_Visibility_Score::tier_color( $score );
 					</td>
 				</tr>
 			<?php endforeach; ?>
+			<?php // v1.9.0: user-triggered fetchers — shown for information, not part of the score
+			foreach ( (array) ( $detail['infoBots'] ?? [] ) as $bot => $is_allowed ) : ?>
+				<tr>
+					<td class="lvc-col-name"><code><?php echo esc_html( $bot ); ?></code></td>
+					<td class="lvc-col-check"><span class="lvc-no-action"><?php echo $is_allowed ? esc_html__( 'Not blocked', 'aiready-llms-txt-generator' ) : esc_html__( 'Disallow rule found', 'aiready-llms-txt-generator' ); ?></span></td>
+					<td><?php esc_html_e( 'Fetches a page when a user asks for it. Not scored: according to the provider, robots.txt rules may not apply to this agent.', 'aiready-llms-txt-generator' ); ?></td>
+				</tr>
+			<?php endforeach; ?>
 		</tbody>
 	</table>
 
