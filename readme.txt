@@ -1,34 +1,39 @@
-=== LLMs.txt Generator – AI Visibility ===
+=== LLMs.txt Generator & AI Visibility ===
 Contributors: aireadytools
-Tags: llms.txt, chatgpt, ai, schema, woocommerce
+Tags: llms.txt, ai visibility, woocommerce, generative engine optimization, chatgpt
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.6.2
+Stable tag: 1.9.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Auto-generate llms.txt + AI Visibility Score for ChatGPT, Claude & Perplexity. Free for any WP site. Pro adds WooCommerce drill-down.
+llms.txt with real product data, prices and stock – plus an AI Visibility Score, live AI mention check and GEO audit. Free, no account.
 
 == Description ==
 
-**llms.txt** is the emerging standard for helping AI assistants understand your website — like robots.txt for search engines, but for ChatGPT, Claude, and Perplexity.
+**Most llms.txt plugins – and now your SEO plugin too – write a list of links. AI assistants cannot recommend a shop from a list of links.**
 
-Most llms.txt plugins generate a static list of links. This plugin goes further: it builds structured, AI-optimised content from your WordPress data — with real product prices, stock status, categories, and short descriptions included out of the box. The Pro API adds capabilities no other plugin offers: per-product drill-down with SKU and specifications, intent routing for 26 customer question types, and auto-generated comparison tables.
+This plugin writes what ChatGPT, Claude and Perplexity actually need to recommend you: your products with **real prices, availability, brand and SKU** straight from WooCommerce, your categories, and the pages that answer customer questions. It then measures whether it worked.
 
-= What makes this plugin different? =
+= What you get that a link list cannot give you =
 
-* **WooCommerce-aware from the start:** Free mode already includes product names, prices, categories, and stock status — not just page links
-* **Dynamic serving via rewrite rules:** No physical file to manage. `/llms.txt` and `/llms-full.txt` are served directly through WordPress and cached for one hour
-* **Auto-regeneration:** Content updates trigger asynchronous regeneration via WP-Cron — zero manual maintenance
-* **REST API webhook:** External systems (CI/CD, cron, headless setups) can trigger regeneration via `POST /wp-json/llmstxt/v1/regenerate`
-* **Three Pro tiers:** Pick the size that matches your site — Solo for small sites, Business for shops, Agency for large operations
-* **Fully translatable:** Complete German (de_DE) and English support, all strings served via `wp_localize_script`
+* **Product data, not URLs** – prices, stock status, brands, SKUs and short descriptions in llms.txt and llms-full.txt. Free mode already includes product names, prices, categories and stock.
+* **AI Visibility Score (0–100)** – five measured sub-scores: Schema.org coverage, llms.txt health, AI crawler access in robots.txt, noindex compliance, content quality (Pro). Every check shows the measured value, not just a traffic light.
+* **Does any AI mention you?** – the connected platform asks ChatGPT, Claude and Perplexity one real industry question *without your brand name in it* and shows whether you are named and who is named instead (free, once a day; the plugin has a button for it). For local businesses the question includes your town or region. Pro checks five questions and shows separately how often you are named **with web search** and **from training knowledge alone**, and whether your own domain is cited as a source.
+* **Which questions does your industry ask the AI? (free)** – the FAQ finder on aiready.tools writes 15 typical customer questions for your topic, shows the Google search demand of each core term and further questions people ask on Google, checks every question against the text of your own pages and suggests where the answer belongs. Answer drafts only contain what is verifiably written on your site, with the source quote.
+* **GEO audit of your whole site** – 8 analysis modules on aiready.tools with a prioritised action plan and ready-to-paste snippets; the plugin links straight to it.
+* **Drill-down & intent routing (Pro)** – your top products in depth and 26 customer question types mapped to the right pages.
+* **Weekly monitoring (Pro Business)** – asks the AI engines every week and e-mails you only when something changes.
+
+**Honest about results:** nobody can guarantee that an AI will cite you. The plugin makes you readable and measurable; whether mentions follow depends on your content and your market. That is why everything above is **free to try for 30 days** – no payment details, ends by itself, the same key continues in any plan afterwards.
+
+**Free for every WordPress site:** generation, `/llms.txt` and `/llms-full.txt` written to your site root and also served via rewrite rules (nothing to upload), auto-regeneration via WP-Cron, noindex detection (Yoast, Rank Math, SEOPress, AIOSEO), robots.txt respect, REST webhook for CI/CD, German and English UI. No account, and in free mode no data leaves your server.
 
 = Free features =
 
 * Generates llms.txt from WordPress pages, posts, and WooCommerce products with prices and stock status
-* Serves `/llms.txt` and `/llms-full.txt` via WordPress rewrite rules — no physical file needed
+* Writes `llms.txt` and `llms-full.txt` to your WordPress root directory and also serves them via rewrite rules — nothing to upload
 * Auto-regenerates when posts or products are saved
 * Custom Markdown sections appended to output
 * Works with any WordPress theme
@@ -41,19 +46,25 @@ Most llms.txt plugins generate a static list of links. This plugin goes further:
 
 The Pro mode offloads generation to a dedicated crawling API. This enables features that require full-page analysis beyond what WordPress data alone provides:
 
-* **Product Drill-Down:** Price, SKU, specifications, and variants extracted per product page — AI assistants can answer "How much does X cost?" with your real price
+* **Product Drill-Down:** Price, brand, availability and SKU of your top-selling products, taken straight from WooCommerce (since 1.8.1) — so your llms.txt states your real prices
 * **Intent Routing:** 26 customer question types (price, comparison, availability, installation, warranty…) mapped to the correct pages on your site
-* **Competitor comparison tables:** Auto-generated from your product catalog so AI assistants can recommend your products in comparison queries
-* **5 file formats:** llms.txt, llms-full.txt, robots.txt snippet, JSON-LD, CSV — covering every AI integration scenario
+* **Categories and brands:** Product categories, brands, calculators and guides as separate sections
+* **Crawl of your other pages:** Home page, blog, FAQ and legal pages are crawled and described in llms.txt and llms-full.txt
 * **Priority email support**
 
 = Pro tiers — pick the right size =
 
-* **Pro Solo — €4.90/month** · up to 500 URLs per generation · 10 domains/month · ideal for small WordPress sites and single shops
-* **Pro Business — €9.90/month** · up to 2,000 URLs · unlimited domains · automatic cron updates · ideal for established shops
-* **Agency — €19.90/month** · up to 10,000 URLs · REST API access for automation · ideal for agencies managing multiple client sites
+* **Pro Solo — €4.90/month or €46.80/year incl. VAT** · 10 domains/month · ideal for small WordPress sites and single shops
+* **Pro Business — €9.90/month or €99/year incl. VAT** · unlimited domains · automatic cron updates · weekly AI mention monitoring (1 domain, 10 questions, e-mail when something changes) · WebMCP package (beta) · ideal for established shops
+* **Agency — €19.90/month or €190/year incl. VAT** · REST API access · monitoring for 3 domains (30 questions) · share of voice against three competitors of your choice · monthly white-label PDF report · ideal for agencies managing multiple client sites
 
-The plugin auto-detects which tier your licence key belongs to and displays the active tier and URL limit in the admin sidebar after key verification.
+**What a Pro run reads in the plugin – the same in every plan:** up to 200 pages per run (home page first, then content pages, categories and brands) plus up to 500 WooCommerce products, whose data the plugin sends from your shop. Up to 20 Pro runs per licence key and day. The URL limits of 500 / 2,000 / 10,000 per plan apply to the web generator at llmstxtgenerator.de, not to the plugin.
+
+GEO audits on aiready.tools are **unlimited in every paid plan** (fair use) and free once per domain and day without an account.
+
+**Try before you buy:** a free 30-day trial unlocks Pro Business – in the plugin, in the web generator and on aiready.tools – with no payment details. It ends automatically; the same key then continues in any plan. Start it at [llmstxtgenerator.de/en/trial/](https://llmstxtgenerator.de/en/trial/) (German: [/test/](https://llmstxtgenerator.de/test/)).
+
+The plugin auto-detects which tier your licence key belongs to and displays the active tier in the admin sidebar after key verification.
 
 Get your Pro key at [llmstxtgenerator.de/pro/](https://llmstxtgenerator.de/pro/)
 
@@ -62,7 +73,7 @@ Get your Pro key at [llmstxtgenerator.de/pro/](https://llmstxtgenerator.de/pro/)
 * **Lighthouse-style 0-100 score** with 5 weighted sub-scores
 * **Schema.org Coverage** (30%) — checks Product schema on WooCommerce products
 * **llms.txt Health** (25%) — file exists, has sections, fresh, has llms-full.txt
-* **AI Crawler Access** (15%) — robots.txt allows GPTBot, ClaudeBot, PerplexityBot etc.
+* **AI Crawler Access** (15%) — robots.txt allows the training and search crawlers of OpenAI, Anthropic, Perplexity, Google, Apple and Meta (weighted)
 * **Content Quality** (15%, Pro) — title length, meta-description, H1, alt-tags, OG-tags
 * **noindex Compliance** (15%) — Yoast/RankMath/AIOSEO noindex pages excluded from llms.txt
 * **Smart Recommendations** — top 3 actionable fixes with one-click buttons
@@ -73,7 +84,7 @@ A dedicated drill-down page accessible via **LLMs.txt → AI Visibility Score**:
 
 * **Schema.org drill-down** — table of every sampled product with @type / price / offers status, plus direct edit links for products with missing markup
 * **llms.txt diagnostic grid** — every health check (exists, hasTitle, hasSections, hasEnoughPages, fresh, hasFullVersion) with raw values and tooltip explanations
-* **Crawler matrix** — six AI bots (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, CCBot) with allow/block status, plus an auto-generated robots.txt snippet for the blocked ones, with one-click copy
+* **Crawler matrix** — eleven scored AI agents (GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, Bytespider, CCBot) with allow/block status, ChatGPT-User and Perplexity-User for information, plus an auto-generated robots.txt snippet for the blocked ones, with one-click copy
 * **Content Quality breakdown (Pro)** — 10/25/50 sample pages (Solo / Business / Agency) × 5 checks each (title length, meta description, H1, alt-tag ratio, Open-Graph tags) — every cell shows the precise value, not just pass/fail
 * **noindex conflicts** — every page flagged noindex by Yoast / Rank Math / AIOSEO / SEOPress / WooCommerce, with source badge and a flag whether the page still appears in your llms.txt
 * **30-day score history (Pro)** — SVG sparkline of your visibility score with daily snapshots, 7-day delta, and tier-coloured data points
@@ -91,7 +102,7 @@ When WooCommerce is active, the plugin automatically includes your product catal
 
 = Privacy =
 
-In free mode, no data leaves your server. In Pro mode, only your public website URL is transmitted to the llmstxtgenerator.de API to perform crawling. No personal data is processed or stored. The plugin is GDPR-compliant.
+In free mode, no data leaves your server. In Pro mode, the plugin transmits your public website URL, your licence key and (since 1.8.0) the selected products with name, price, availability, brand, SKU and short description — only information your shop already shows publicly. No revenue or sales figures, no customer data and no personal data of your visitors are transmitted. The buttons for the full GEO audit and the FAQ finder open aiready.tools, the measuring platform of the same provider; the AI mention check button opens llmstxtgenerator.de. The plugin adds a suggested text to the WordPress privacy policy guide (Settings → Privacy). See "External services" below for details.
 
 == External services ==
 
@@ -99,12 +110,24 @@ In **free mode**, this plugin operates entirely on your own server. No data is s
 
 In **Pro mode**, this plugin connects to the llmstxtgenerator.de API to generate an AI-optimised llms.txt file for your site, and (since 1.5.0) to fetch detailed Content Quality data for the AI Visibility Score detail page.
 
-* **What the service does:** Crawls your public website and generates a structured llms.txt output with product drill-down, intent routing, and comparison tables. For the score detail page, it crawls 10–50 sample pages (depending on your tier) to score titles, meta-descriptions, H1, alt-tags and OG-tags per page.
-* **What data is sent:** Your public website URL and your Pro licence key. No personal data of your visitors is transmitted.
-* **When data is sent:** Only when you click "Generate Now" or "Re-Crawl now" in Pro mode, or when auto-regeneration is triggered by a content update (if enabled).
+* **What the service does:** Crawls your public website and generates a structured llms.txt and llms-full.txt with product drill-down, intent routing, categories and brands. For the score detail page, it crawls 10–50 sample pages (depending on your tier) to score titles, meta-descriptions, H1, alt-tags and OG-tags per page.
+* **What data is sent:** Your public website URL and your Pro licence key. Since 1.8.0 also the ranked list of the selected product URLs, and since 1.8.1 for each selected product its name, price, currency, availability, brand, SKU and short description — data your shop already displays publicly. Revenue and sales figures, customer data and personal data of your visitors are never transmitted.
+* **When data is sent:** Only in Pro mode: when you verify your licence key, click "Generate Now" or "Re-Crawl now"; when the AI Visibility Score is computed (cached for six hours); and, if automatic updates are enabled, when a regeneration runs after content changes (bundled, at least two hours apart), during the nightly run between 01:00 and 04:00 site time and after a change of the site address.
 * **Service provider:** llmstxtgenerator.de, operated by André Hülsmann, Steinstr. 13, D-37242 Bad Sooden-Allendorf, Germany.
 * **Terms of service:** https://llmstxtgenerator.de/agb/
 * **Privacy policy:** https://llmstxtgenerator.de/datenschutz/
+
+**aiready.tools** (same provider, the measuring platform belonging to llmstxtgenerator.de) is only contacted when you click one of its buttons in the plugin:
+
+* **What the service does:** Shows the full GEO audit of your domain (Pro keys) and the free industry FAQ finder.
+* **What data is sent:** When you click "Open the full GEO audit", your Pro licence key is sent in the request body (never in a URL) to llmstxtgenerator.de, which signs you in on aiready.tools with a one-time token. The FAQ finder link contains the host name of your site and the marker `ref=wp-plugin`. Nothing is sent without a click.
+* **Service provider:** aiready.tools, operated by André Hülsmann, Steinstr. 13, D-37242 Bad Sooden-Allendorf, Germany.
+* **Terms of service:** https://aiready.tools/terms
+* **Privacy policy:** https://aiready.tools/privacy.php
+
+**AI mention check button (since 1.9.0):** opens the free mention check on llmstxtgenerator.de (same provider) in a new tab. The link contains the host name of your site and the marker `ref=wp-plugin`. Nothing is sent without a click.
+
+**Providers behind these services:** the live AI mention check, the FAQ finder and the FAQ answer drafts on llmstxtgenerator.de and aiready.tools send your domain, the industry questions and excerpts of your public page text – never personal data of your visitors – to OpenAI, Anthropic and Perplexity via their official APIs. For search demand and the questions people ask on Google, the FAQ finder sends short search terms derived from the questions (for example "solar panels") and your topic to DataForSEO (https://dataforseo.com/, terms: https://dataforseo.com/terms-of-service/, privacy: https://dataforseo.com/privacy-policy/). The plugin itself does not contact any of these providers.
 
 == Installation ==
 
@@ -139,25 +162,35 @@ The detail page (added in 1.5.0) is a separate sub-menu under LLMs.txt. The main
 
 = Which Pro tier do I need? =
 
-It depends on your site size:
+The plugin reads the same amount in every plan (up to 200 pages plus up to 500 WooCommerce products per run). The plans differ in what comes with it:
 
-* **Pro Solo (€4.90/month)** — small WordPress sites and single shops up to 500 URLs. Includes drill-down, intent routing and 10 domains/month.
-* **Pro Business (€9.90/month)** — established shops with up to 2,000 URLs. Adds unlimited domains and automatic cron updates.
-* **Agency (€19.90/month)** — large operations or agencies managing multiple client sites. Up to 10,000 URLs and REST API access.
+* **Pro Solo (€4.90/month)** — small WordPress sites and single shops. Includes drill-down, intent routing and 10 domains/month.
+* **Pro Business (€9.90/month)** — established shops. Adds unlimited domains, automatic cron updates and weekly AI mention monitoring for one domain.
+* **Agency (€19.90/month)** — large operations or agencies managing multiple client sites. REST API access, monitoring for 3 domains, white-label PDF.
+
+Audits on aiready.tools are unlimited in all paid plans (fair use).
 
 The plugin accepts all three key types and automatically detects which tier you bought.
 
+= Can I try Pro before buying? =
+
+Yes. The free 30-day trial gives you a Pro Business key with no payment details and no subscription – it simply ends after 30 days. Enter the key in the plugin like any Pro key; the sidebar shows the end date. To continue afterwards, pick a plan on llmstxtgenerator.de – the same key is unlocked again, nothing has to be set up twice.
+
 = How do I see which tier my key belongs to? =
 
-After clicking "Verify" with your Pro key, the admin sidebar shows your active tier (Pro Solo / Pro Business / Agency) and the URL limit per generation. The information comes directly from the licensing API.
+After clicking "Verify" with your Pro key, the admin sidebar shows your active tier (Pro Solo / Pro Business / Agency). The information comes directly from the licensing API.
 
-= Is the plugin GDPR-compliant? =
+= What data does the plugin send? =
 
-Yes. In free mode, no data leaves your server. In Pro mode, only your public website URL is sent to the llmstxtgenerator.de API. The plugin stores no personal data.
+In free mode, none – everything runs on your own server. In Pro mode, only your public website URL, your licence key and publicly visible product data (name, price, availability, brand, SKU, short description) are sent to the llmstxtgenerator.de API — never revenue figures or customer data. The plugin stores no personal data and adds a suggested text to the WordPress privacy policy guide (Settings → Privacy). Whether your site as a whole meets the GDPR depends on your own setup; the plugin describes its own part.
 
 = How do I trigger regeneration from an external system? =
 
 Enable a webhook secret in Settings > Advanced. Then POST to `/wp-json/llmstxt/v1/regenerate` with the header `X-LLMSTXT-Key: your-secret`.
+
+= Which files does the plugin write on my server? =
+
+`llms.txt` and `llms-full.txt` in the WordPress root directory, so that crawlers and CDN setups that bypass WordPress can read them, and a copy of both in `wp-content/uploads/llmstxt/`. It also adds a three-line block to the `.htaccess` file in the WordPress root (between its own markers) that declares UTF-8 for these two files. Deactivating the plugin removes the `.htaccess` block; deleting the plugin also removes the files.
 
 = What happens when I deactivate or delete the plugin? =
 
@@ -165,213 +198,154 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Screenshots ==
 
-1. Plugin-Dashboard — der llms.txt-Generator als zentrale Hero-Karte ganz oben (Dateistatus, Jetzt-generieren, Vorschau), darunter der KI-Sichtbarkeitsscore als ergänzende Übersicht; rechts die Tier-Erkennung (Pro Business) mit aktiven Features / Plugin dashboard — the llms.txt generator as the hero card at the top (file status, generate now, preview), with the AI Visibility Score as a complementary overview below; tier detection (Pro Business) with active features on the right
-2. Einstellungen — einzubeziehende Inhalte (Seiten, Posts, WooCommerce-Produkte), benutzerdefinierte Markdown-Sektionen, Auto-Regenerate, Webhook-Secret und URL-Exclusions mit Wildcard-Support / Settings — included content (pages, posts, WooCommerce products), custom Markdown sections, auto-regenerate, webhook secret, and URL exclusions with wildcard support
-3. AI Visibility Score Übersichtskarte — Lighthouse-artiger Halbkreis-Dial 0–100 mit fünf klickbaren Sub-Score-Bars (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality Pro, noindex Compliance) und den Top-3-Empfehlungen / AI Visibility Score overview card — Lighthouse-style half-circle dial 0–100 with five clickable sub-score bars (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality Pro, noindex Compliance) and the top three recommendations
-4. AI Visibility Score Detail-Seite (NEU in 1.5.0) — Header mit größerem Dial, Tier-Label und Action-Buttons (Export JSON, Export CSV als ZIP, Re-Crawl Pro), darunter alle fünf Drilldown-Sektionen mit Tabellen, Check-Grids und Snippet-Box / AI Visibility Score detail page (NEW in 1.5.0) — header with larger dial, tier label and action buttons (Export JSON, Export CSV ZIP, Re-Crawl Pro), followed by all five drilldown sections with tables, check grids and snippet box
-5. Content-Qualität-Drilldown (Pro) — pro Stichproben-Seite werden Titel-Länge, Meta-Description, H1, Alt-Tag-Quote und Open-Graph-Tags einzeln bewertet (10/25/50 Seiten je nach Tier) / Content quality drilldown (Pro) — per sampled page, title length, meta description, H1, alt-tag ratio and Open Graph tags are scored individually (10/25/50 pages by tier)
-6. Score-History-Sparkline (Pro) — SVG-Diagramm der letzten 30 Tage mit täglichen Snapshots, tier-farbcodierten Datenpunkten und Delta zur Vorwoche / Score history sparkline (Pro) — SVG chart of the last 30 days with daily snapshots, tier-coloured data points and delta vs. previous week
+1. Plugin page — the llms.txt generator at the top (file status, Generate now, preview), the AI Visibility Score below, plan and tools in the sidebar
+2. Settings — content to include, product selection, custom Markdown sections, automatic updates, webhook secret and URL exclusions with wildcards
+3. AI Visibility Score card — 0–100 dial with five clickable sub-scores and the top three recommendations
+4. Score detail page — larger dial, export as JSON or CSV ZIP, Re-Crawl (Pro) and all five drill-down sections with tables, check grids and snippet box
+5. Content quality drill-down (Pro) — title length, meta description, H1, alt-tag ratio and Open Graph tags for every sampled page
+6. Score history (Pro) — the last 30 days with daily snapshots and the change against the previous week
 
 == Changelog ==
 
-= 1.6.2 =
-* **i18n fix — mixed-language main page corrected.** 27 strings on the plugin's main page had no German translation and therefore showed up in English on German installs, producing a mixed German/English UI. Now translated: the Pro sidebar tier labels ("Pro Business aktiv", "Unbegrenzte Domains", "URL-Limit: %s pro Generierung", "REST-API-Zugang"), the entire URL-exclusions section, the SEO-plugin noindex-detection notice, the score-card strings ("Wichtigste Empfehlung", "alle anzeigen", "Score aktualisieren", "Prüfen Sie Ihren Score erneut…"), the tier-overview rows, and the llms.txt URL descriptions. de_DE.po grew from 222 to 249 entries, de_DE.mo recompiled.
-* No functional code changes — translation-only release. Safe upgrade.
+= 1.9.2 =
+* **Plugin header cleaned up.** "Tested up to" is now declared in the readme only, as Plugin Check requires.
+* **Uninstall removes everything.** Deleting the plugin now also removes the stored AI Visibility Score, its details and history, the time of the last re-crawl, the state of the review notice and the result of the last Pro run. Before, these seven options stayed in the database.
+* **Links follow your language.** With an English admin language, the links to the Pro plans and to the Schema.org guide now open the English pages. Before, they opened the German ones.
+* **Status line shows the lines of llms.txt.** After a Pro run it showed the line count of llms-full.txt.
+* **Smaller corrections.** The placeholder of the custom sections field can be translated; the crawler table no longer breaks agent names and status across lines; when no product matched, the product selection says so in a plain sentence.
+* Code hygiene for Plugin Check: one input is now cleaned with `absint()`, and eight database and security notices are documented in the code. No change to generation or the data the plugin sends.
 
-= 1.6.2 =
-i18n fix: 27 missing German translations on the main plugin page added (Pro sidebar, URL exclusions, noindex notice, score-card buttons, URL descriptions). German installs no longer show a mixed German/English UI. No functional changes.
+= 1.9.1 =
+* **Corrected texts: how much a Pro run reads.** The readme and the Pro card named URL limits of 500 / 2,000 / 10,000 per plan. Those limits belong to the web generator at llmstxtgenerator.de. In the plugin a Pro run reads the same amount in every plan: up to 200 pages plus up to 500 WooCommerce products, whose data the plugin sends from your shop. The Pro card shows this instead of a URL limit, and the plan overview names what the plans differ in.
+* No change to generation or the data the plugin sends.
 
-= 1.6.1 =
-* **WordPress.org discovery optimisation.** Reworked the plugin tags to the five terms that actually drive llms.txt-related searches (`llms.txt, chatgpt, ai, schema, woocommerce`) and rewrote the short description to lead with the two strongest hooks — the AI Visibility Score and "free for any WP site" — within the 150-character limit. No code or behaviour change; this only affects how the plugin is found and presented in the directory.
-* **Refreshed screenshots — generator first.** Screenshot 1 now leads with the llms.txt generator (File Status + Generate Now as a hero card at the top) instead of the AI Visibility Score; the score follows below as a complementary overview, matching the actual v1.5.3+ admin layout. The settings screenshot now shows a masked licence key, and the captions were corrected (the former "Schema drilldown" caption now correctly describes the Content Quality drilldown).
-* No functional code changes. Safe upgrade.
+= 1.9.0 =
+* **AI mention check from the plugin.** A new card in the sidebar (Free and Pro) opens the free mention check for your domain: ChatGPT, Claude and Perplexity are asked for providers in your industry without your name in the question. For local businesses the question includes the region. The link carries only your domain name and is opened on click.
+* **Crawler check rewritten.** robots.txt is now read group by group. Before, a `Disallow: /` for any later bot could mark the AI crawlers listed above it as blocked, and a block for all bots (`User-agent: *`) was not detected. Your crawler score can change after the update.
+* **More agents.** The crawler matrix now covers eleven scored agents, including the search crawlers OAI-SearchBot and Claude-SearchBot and Claude-User, with the weights of the audit on aiready.tools. ChatGPT-User and Perplexity-User are listed for information: their providers state that robots.txt rules may not apply to fetches a user asked for.
+* **Trial ended.** After a 30-day trial the Pro card says so and links to the plans; the same key continues.
+* **Corrected texts.** The readme said that no physical file is needed. The plugin writes llms.txt and llms-full.txt to the WordPress root and adds a UTF-8 rule for both files to .htaccess; this is now described in the FAQ. The upgrade card no longer lists "rating": ratings are not part of the product data.
+* Yearly plans, the monitoring details of Business and Agency and the regional mention check are described. FAQ finder links carry the marker `ref=wp-plugin`. Screenshot captions are English only.
+* **Recommendations in the site language (Pro).** In Pro mode the recommendations under the score came from the server in English. They now appear in the language of the signed-in user, and the links to the tools follow that language too.
+* German translation for the new texts included.
 
-= 1.6.1 =
-WordPress.org discovery tune-up (tags + short description) and refreshed screenshots that lead with the llms.txt generator instead of the AI Visibility Score. No functional changes — safe upgrade.
+= 1.8.9 =
+* **Button labels wrap.** On narrow screens and in German the label of the "full GEO audit" button ran past the button. Long labels now wrap inside the button.
+* **Description updated.** The FAQ finder (search demand per question, questions from Google, suggested place for each answer) and the separate mention rates with web search and from training knowledge are now described.
+* **"External services" completed.** The FAQ finder on aiready.tools now also uses DataForSEO for search demand; this and the page excerpts sent to the AI providers are listed. The plugin itself still sends nothing new.
 
-= 1.6.0 =
-* **Minor version bump – WordPress 7.0 compatibility verified.** WordPress 7.0 has been released today (May 20, 2026, introducing the AI foundation across the platform). The plugin was live-tested on a real WP 7.0 install at authortools.de: Plugin Main Page, Score Detail Page (incl. cache-miss loading screen), AJAX endpoints, REST API and frontend `/llms.txt` and `/llms-full.txt` outputs all work without regressions. `Tested up to` is now honestly bumped from 6.9 to 7.0 in both the plugin header and readme.txt.
-* **i18n: JavaScript step messages now translatable.** The 6 loading-screen step messages cycled through by score-detail.js ("Checking Schema.org markup on sample products…", "Reading llms.txt and llms-full.txt…", "Probing AI crawler access (GPTBot, Claude, Perplexity)…", "Auditing content quality (Pro)…", "Compiling noindex compliance report…", "Almost done…") used to be hardcoded English strings in the JS file. v1.6.0 routes them through `wp_localize_script`: 6 new `__()` calls in `llmstxtAdmin.strings.loadingSteps`, the JS falls back gracefully to English if the localized array is missing. German translations added in de_DE.po (222 entries, was 216), de_DE.mo recompiled.
-* **Combined effect:** German WordPress users now see the entire loading screen – titles, body text, AND the cycling step messages – in German. Other locale translators can pick up de_DE.po as a template to translate the 6 new strings into their language.
-* No other functional changes. Safe upgrade.
+= 1.8.8 =
+* **Shorter name.** The plugin is now called "LLMs.txt Generator & AI Visibility" (same slug, nothing to reinstall).
+* **Licence key never in a URL.** Key verification now sends the key in the request body, and the "continue" link for trial keys no longer carries the key.
+* **Prices with VAT note.** Prices in the plugin and in this readme now say "incl. VAT".
+* **Privacy policy text.** The plugin adds a suggested text to the WordPress privacy policy guide (Settings → Privacy).
+* **"External services" completed.** aiready.tools (opened by the audit and FAQ buttons) and the AI providers behind the mention check and FAQ finder are now listed. What is sent has not changed.
+* German translation for the new texts included.
 
-= 1.6.0 =
-WordPress 7.0 compatibility verified live, "Tested up to" honestly bumped to 7.0. JS-i18n: the 6 loading-screen step messages are now translatable via wp_localize_script, German translations included. No functional changes. Recommended upgrade for everyone on WP 7.0.
+= 1.8.7 =
+* **Full GEO audit from the plugin.** Pro users get a button that opens the complete audit of their own domain on aiready.tools, signed in with the stored key – the key travels in the request body, never in a URL.
+* **Industry FAQ finder.** Free and Pro cards link to the free FAQ finder on aiready.tools: 15 typical questions of your industry, checked against your own site text, with answer drafts that only use what your site says.
+* **Shorter changelog.** The readme now lists the last 12 versions; the full history is in changelog-full.txt inside the plugin folder and at llmstxtgenerator.de/changelog/ (wordpress.org limits this section to 5,000 words).
 
-= 1.5.9 =
-* **i18n: German translation for the loading screen.** The v1.5.5 Loading-Screen on the "AI Visibility Score" detail page was rendered in English even on German WordPress installs because the new strings ("Computing AI Visibility Score…", "Analyzing your Schema.org markup…", "Starting…", "The page will reload automatically…" etc.) had never been added to the de_DE.po file. v1.5.9 closes that gap — 5 new strings translated, de_DE.mo recompiled (216 entries). German users now see the loading screen fully localized.
-* The 6 step messages cycled through by JavaScript ("Checking Schema.org markup on sample products…", "Reading llms.txt…", "Probing AI crawler access (GPTBot, Claude, Perplexity)…" etc.) are still English — they are JS-hardcoded and need a wp_localize_script refactor planned for v1.6.0.
-* No functional code changes.
+= 1.8.6 =
+* **New name and description.** The plugin is now "LLMs.txt Generator & AI Visibility by aiready.tools" (same slug, nothing to reinstall). The description now says plainly what sets it apart from link-list generators: real product data, a measured score, the live AI mention check and the GEO audit – and that nobody can guarantee AI citations.
+* **Five hard-coded English messages are now translatable** (loading/retry/network messages in the score pages, usage-data error) and translated into German, plus three previously missing key-error strings. Checked the whole UI for English text on German installs.
+* **Audit limits removed from the texts:** audits on aiready.tools are unlimited in all paid plans (fair use).
+* **Free 30-day trial.** The sidebar in Free mode now offers the trial (Pro Business, no payment details, ends automatically) next to the Pro plans. The trial is started on llmstxtgenerator.de; the key works in the plugin like any Pro key.
+* **Trial keys are recognised.** With a trial key the Pro card shows "30-day trial active – Pro Business", the end date and a link to continue with the same key. Key verification now stores the licence end date.
+* German translation for the new texts included. No change to generation, crawling or the data sent.
 
-= 1.5.9 =
-i18n fix: 5 missing German translations for the loading screen on the AI Visibility Score detail page added. Affects only German WP installs. No functional changes.
+= 1.8.5 =
+* **Accurate Pro feature list.** The plugin page and this readme no longer promise competitor comparison tables and five file formats. In Pro mode the plugin requests llms.txt and llms-full.txt; comparison tables and the other formats belong to the web generator on llmstxtgenerator.de. The list now names what Pro mode delivers: product data, intent routing, categories and brands, and the crawl of your other pages.
+* **"External services" completed.** Since 1.8.0/1.8.1 Pro mode also sends the ranked product URLs and the public product data (name, price, availability, brand, SKU, short description). The readme now lists this data and every occasion on which it is sent, including automatic and nightly runs and the Pro score check. What is sent has not changed.
+* German translation for the changed texts included.
 
-= 1.5.8 =
-* **Plugin Check residual cleanup:** Fixes the final 7 errors that remained after v1.5.7 — 6× MissingTranslatorsComment (the translators-comments now sit INSIDE printf() directly before the translation function, not on the line before printf), 1× mismatched_tested_up_to_header (the plugin-file header still said 7.0 while readme.txt already said 6.9), and CRLF/LF line-ending normalization in two admin files.
-* **Plugin Check verdict:** 19 → 0 ERRORS, 177 → ~5 WARNINGS (remaining warnings are False-Positives or accepted by design).
-* No functional code changes.
+= 1.8.4 =
+* **Clean product descriptions.** List items and paragraphs from WooCommerce short descriptions were glued together ("…weightBifacial: …"). They are now separated, in Pro and Free mode, and in page and post excerpts as well.
+* **SEO descriptions with a percent sign are used.** A Yoast, Rank Math or SEOPress description such as "20 % more runtime" was discarded because of the "%" and the raw short description was sent instead. Only real template variables (`%%excerpt%%`, `%title%`) are skipped now; Yoast templates are resolved where Yoast is active.
 
-= 1.5.8 =
-Final Plugin Check cleanup. All 19 errors that the official WP Plugin Check tool reported are now fixed (zero errors remaining). No functional changes.
+= 1.8.3 =
+* **German translation on sites set to "Deutsch (Sie)".** The plugin ships its German texts in the formal form, but loaded them only for `de_DE`. Sites using `de_DE_formal` (and `de_AT`) fell back to the incomplete language pack and showed all newer texts in English. Both now use the bundled translation.
+* After "Generate now" only the first status line is updated; the Product Drill-Down and automatic-update lines keep their content.
 
-= 1.5.7 =
-* **Compatibility correction:** Reverted "Tested up to" from 7.0 back to 6.9. The 7.0 bump in v1.5.4 was a premature version assumption – WordPress 7.0 has not been released yet (current stable is 6.9.4). The plugin works correctly against 6.9.x; the false 7.0 declaration is corrected to comply with the WordPress.org plugin directory rules.
-* No functional code changes from v1.5.6.
+= 1.8.2 =
+* **Automatic updates are bundled and quota-aware.** Previously every save started its own regeneration – and WooCommerce saves the product with every order to lower the stock, so a busy shop could use up the daily Pro quota by midday and keep an outdated file until midnight. Now changes mark the file as outdated and one regeneration runs 10 minutes after the last change (at the latest 60 minutes after the first one). In Pro mode automatic runs are at least 2 hours apart.
+* **Only changes that are visible in llms.txt count:** name, price, sale dates, stock status, descriptions, visibility, categories, SKU and attributes. A stock quantity changing from 12 to 11 no longer triggers a run; a product selling out does.
+* **Nightly run** at a fixed time between 01:00 and 04:00 (spread per site) picks up shifts in the revenue ranking from new orders.
+* **Status on the plugin page:** last automatic run with reason, errors if any, and the next scheduled run.
+* Readme: removed two duplicated changelog entries (1.6.3, 1.6.4).
+= 1.8.1 =
+* **Pro mode: product data comes straight from WooCommerce.** The plugin now sends name, price, availability, brand, SKU and short description of the selected products — only what your shop already shows publicly, never revenue or sales figures. The generator no longer has to crawl product pages, so on slow shops the time limit is left for your other pages. In 1.8.0 slow shops could end up with products only and no home page, blog, FAQ or legal pages.
+* **The home page is always fetched first**, so the file title and description never depend on the crawl budget.
+* **Honest partial-result notice.** The old text said the remaining pages would follow on the next run — there is no such follow-up run. The notice now says what happened and that products are always complete.
+* **German interface texts are complete again.** WordPress only used the language pack from translate.wordpress.org, so texts added since 1.7.3 appeared in English. The plugin now loads its bundled translations; the German texts consistently use the formal "Sie".
+= 1.8.0 =
+* **Products are now ranked by net revenue instead of units sold.** Until now the product list followed WooCommerce "popularity" (units sold), so metre goods and small parts pushed the real best sellers out of llms.txt — 5,000 metres of cable counted as 5,000 sales. The plugin now uses the net revenue from WooCommerce Analytics for the last 3, 6, 12 or 24 months (default 12). Cancelled, failed and refunded orders do not count. If the analytics tables hold no data for the period, units sold × current price is used as an estimate; the settings page shows which source was used.
+* **New filters:** only products in stock (default on), minimum price incl. tax (default off), exclude product categories. Accessory-like categories are suggested but never excluded automatically. Products hidden from the catalogue are always left out. New products never win a tie against proven sellers.
+* **Separate limits** for llms.txt and llms-full.txt (default 50 / 30).
+* **Pro mode:** the plugin sends the ranked list of product URLs to the generator — no revenue figures leave your site. The server crawls exactly these products first, so the list no longer depends on the crawl budget or sitemap order.
+* **New developer filters** `llmstxt_product_query_args` and `llmstxt_product_list`.
+= 1.7.4 =
+* **Fix: icons on the plugin screens showed as broken images** on some sites. WordPress replaces emoji with images from s.w.org on Windows; where that external request is blocked (privacy or consent plugins, CSP, offline admin), the icons broke. The plugin screens now let the browser draw them natively — no external request. Other admin screens are unchanged.
 
-= 1.5.7 =
-Compatibility correction: "Tested up to" reverted from 7.0 to 6.9, since WP 7.0 has not yet been released. No functional changes. Recommended upgrade for everyone on v1.5.4–v1.5.6.
-
-= 1.5.6 =
-* **Code Quality:** Cleaned up all 19 errors reported by the official WordPress.org Plugin Check tool. The plugin now passes the WP.org review without ERRORS in Allgemein, Plugin-Repository, Security, Performance and Accessibility categories.
-* **i18n:** Added "translators:" comments above all 8 `__()`/`esc_html__()`/`_n()` calls that contain `%d`/`%s`/`%1\$d` placeholders, so translators understand what each placeholder means.
-* **Security:** All 7 output-escape gaps in the score detail templates fixed. Numeric `%d`-printf arguments are now properly `(int)` cast and the sub-score-link `href` attribute is wrapped in `esc_url()`.
-* **Filesystem:** `@unlink()` replaced with WordPress' `wp_delete_file()` for the score-export ZIP. The unavoidable `readfile()` and `fopen('php://temp')` calls (no WP_Filesystem equivalent for streaming downloads or in-memory PHP streams) are now annotated with phpcs:ignore + justification.
-* No user-visible behaviour change. Safe upgrade from v1.5.5.
-
-= 1.5.6 =
-Code quality release. All 19 errors reported by the official WordPress.org Plugin Check tool fixed (i18n translators-comments, output escaping, filesystem operations). No user-visible behaviour change. Safe upgrade.
-
-= 1.5.5 =
-* **UX fix:** Clicking "AI Visibility Score" in the sub-menu no longer shows a blank page for many seconds. When the details cache is empty (first visit or after 15-min TTL expiry), the page now renders a clear loading screen with a circular spinner, animated progress bar and rotating status messages ("Checking Schema.org markup on sample products…", "Reading llms.txt…", etc.). The detail data is fetched asynchronously and the page reloads automatically when ready. Previously the page render blocked synchronously for up to 60 seconds during the first compute (10 local HTTP probes for Schema sampling + 1 Pro API crawl) with no visual feedback, making the plugin look broken.
-* No backend or API changes — pure UX improvement around the existing detail-page render flow.
-
-= 1.5.4 =
-* **Compatibility:** Tested with WordPress 7.0 (released May 20, 2026) including the new "Modern" admin theme. No code changes required ‒ all custom admin UI (AI Visibility Score card, Score Detail page, settings panels) continues to work correctly in the new theme.
-* No functional changes from 1.5.3.
-
-= 1.5.3 =
-* **UX:** Score-refresh button in the AI Visibility Score card header is now a clearly labelled secondary button ("Refresh") instead of a tiny icon — the loading state (spinner + "Refreshing…" label) is much easier to see.
-* **UX:** Added a second score-refresh control at the bottom of the main column, so users can re-check the score after editing settings without scrolling back up.
-* **UX:** The "Your llms.txt URLs" sidebar card now labels each file clearly (📄 llms.txt — compact overview · 📑 llms-full.txt — full page listing) with one-line descriptions, and the full URL path is no longer truncated by an ellipsis cut.
-* **UX:** Generator card (File Status + Generate Now button) moved to the TOP of the main column as a prominent hero card — the plugin's primary purpose is llms.txt generation, so it now leads the UI. The AI Visibility Score card moves below it, complementary rather than dominant. Score-card recommendation list reduced from 3 to 1 with a "see all" link to the detail page, keeping the card itself compact.
-* No backend or API changes — purely UI/UX refinements based on user feedback.
-
-= 1.5.2 =
-* **Critical bugfix:** Generate failed with "Pro or Agency licence required" even after a valid Pro key was successfully verified. Root cause: `sanitize_settings()` was wiping the verified-tier metadata (`pro_tier`, `pro_max_urls`, `pro_verified_at`, `pro_email_mask`) on every `update_option()` call from `ajax_save_key` because it read these fields from the OLD database state (pre-update). The plugin then submitted the stale, empty key on Generate. Fix: accept `pro_*` values from `\` first (the freshly-set ajax values), fall back to `\` only when `\` is missing them (normal Settings-form save without hidden pro_* fields).
-* Tier-whitelist in `ajax_save_key` now includes `business` — the license API returns `business` for Pro Business plans, which was previously silently downgraded to `pro` causing UI label mismatches.
-* `in_array(..., 'mode')` check now uses strict comparison (third argument `true`) to defend against PHP 7 loose-comparison quirks where `0 == 'free'` could evaluate truthy.
-* API client surfaces the actual server-provided error message on HTTP 401 (e.g., "Key not found", "Missing X-LLMSTXT-Key header") instead of a generic "Invalid key" message, making misconfigurations much faster to diagnose.
-
-= 1.5.1 =
-* **UX-Fix — AI Visibility Score now top of main column**: Score card moved from bottom of main column (below Settings form) to the very top, directly under the plugin header. The feature was hard to find — users had to scroll past File Status, Settings, Content selection, Custom Sections, Advanced, URL Exclusions and Save Settings before the score appeared. It is now the first thing visible.
-* **Fix — stale "Last error" banner removed**: A red "Last error: ..." notice could persist at the top of the page from stale `llmstxt_last_error` option values left behind by earlier versions, even when the licence was valid and no error had occurred. The option is now cleaned up on every page render and no longer displayed.
-* Internal: `\$last_err` variable kept in template scope for backward compatibility but is now always empty (the plugin never sets the underlying option).
-
-= 1.5.0 =
-* **NEW: AI Visibility Score detail page** — dedicated sub-menu under LLMs.txt → AI Visibility Score with full drill-down for every sub-score
-* **NEW: Schema.org product table** — every sampled product listed with @type / price / offers status and direct WordPress edit links for products with missing markup
-* **NEW: llms.txt diagnostic grid** — six health checks visualised individually (exists, hasTitle, hasSections, hasEnoughPages, fresh, hasFullVersion) with tooltip explanations
-* **NEW: Crawler matrix with snippet generator** — six AI bots listed with allow/block status; for blocked bots, a copy-paste-ready robots.txt snippet is generated automatically
-* **NEW: Content Quality breakdown (Pro)** — 10/25/50 sample pages by tier (Solo/Business/Agency) × 5 per-page checks (title length, meta description, H1, alt-tag ratio, Open-Graph tags); each cell shows the actual value, not just pass/fail
-* **NEW: noindex conflicts table** — every noindex-flagged page (Yoast, Rank Math, AIOSEO, SEOPress, WooCommerce) listed with source badge and a flag whether it currently appears in llms.txt
-* **NEW: 30-day score history sparkline (Pro)** — SVG chart with daily snapshots, tier-coloured data points, and delta vs. 7 days ago
-* **NEW: Export JSON / Export CSV (ZIP)** — full audit downloadable as a single JSON file or as a ZIP archive containing five separate CSVs, one per sub-score
-* **NEW: Re-Crawl now button (Pro)** — force a fresh Pro-API crawl with a 30-minute cooldown to prevent abuse
-* **NEW: Clickable sub-score bars on the main card** — jump from the overview directly to the matching drilldown section via auto-scroll and focus highlight
-* Improved: Score history is now recorded automatically for all users (Free and Pro). Free users do not see the chart but their data is preserved if they upgrade later.
-* Improved: Detail-page cache TTL is shorter than the main card (15 min vs. 6 h) so debugging remains responsive.
-* Internal: New backend API endpoint `visibility-score-details.php` for Pro Content Quality crawls.
-* Internal: 25+ new translation strings added to `de_DE.po` (full DE coverage of detail page).
-
-= 1.4.8 =
-* Updated screenshots to reflect v1.4.7+ UI: Pro Business active dashboard, settings panel with custom sections and URL exclusions, and the new AI Visibility Score introduced in 1.4.0.
-* Removed outdated WooCommerce-section and tier-comparison screenshots — both are now covered by the main dashboard view.
-* Removed orphaned screenshot-5 reference that had no corresponding image file.
-
-= 1.4.7 =
-* Layout fix: AI Visibility Score card moved to END of main column (after generator settings) — llms.txt generator is the primary feature, score is supplementary.
-= 1.4.6 =
-* **Spec-conform main card restored**: AI Visibility Score is back as the main card above the file status section, exactly as designed in the v1.4.0 spec — SVG half-circle dial on the left, five sub-score bars on the right (Schema.org Coverage 30%, llms.txt Health 25%, AI Crawler Access 15%, Content Quality 15% Pro, noindex Compliance 15%), and the top three recommendations below as boxes with action buttons (Read guide / Re-generate now / Show snippet).
-* Card sized to ~380–420px so file status, generator form and the llms.txt / llms-full.txt URL list stay visible in the same 1200×800 viewport without scrolling.
-* The minimal sidebar widget from 1.4.5 is removed — the sidebar contains only the Pro card, "Your llms.txt URLs", and Documentation again.
-
-= 1.4.5 =
-* **Plugin focus restored**: AI Visibility Score is no longer the dominant element on the plugin page. The Visibility Score card has been moved out of the main content area into the right sidebar (where the Pro card, "Your llms.txt URLs", and Documentation cards live), as a small widget showing the score, tier, top recommendation, and a "Learn more" link.
-* The plugin page now opens with the file status (llms.txt is live / size / modified / pages count), generator form, and llms.txt / llms-full.txt URL list immediately visible — exactly as in versions before 1.4.0.
-* Sub-score bars and detail breakdown were removed from the sidebar widget — they belong on a dedicated detail page (planned for 1.5.x).
-
-= 1.4.4 =
-* **Spec-conform layout**: Visibility Score card now matches the original spec — half-circle dial on the left, five sub-score bars on the right, and the top three recommendations as one-line items below. Card height kept compact (around 320px) so the file status, generator form, llms.txt and llms-full.txt sections stay visible above the fold without scrolling.
-* Removed the v1.4.3 "Show details" toggle — full content is shown immediately, in a smaller and tighter format. Sub-score bars are 6px high, recommendation rows are single-line with truncation.
-
-= 1.4.3 =
-* **UX rebuild**: AI Visibility Score card now opens in a compact single-row view (score, tier, recommendation count, refresh, "Show details"). The full sub-scores and recommendations only appear after the user clicks "Show details". This puts the file status, generator form, llms.txt and llms-full.txt sections back at the top of the screen where users expect them.
-* Score card detail view restyled: thinner sub-score bars, smaller recommendation rows, footer condensed to a single line.
-
-= 1.4.2 =
-* **Layout fix**: AI Visibility Score card was rendered inside the page header flex container, which pushed file status, generator form and llms.txt sections below the visible area. The card is now a standalone section between header and main layout — all existing plugin features (llms.txt status, generator, Pro key, WooCommerce integration) are visible again.
-* **AJAX fix**: Re-generate / Generate-now buttons in the Visibility Score recommendations returned "Network error". The button JS sent the security nonce under the wrong parameter name (_nonce instead of nonce), causing WordPress to reject the request with 403. Aligned the Visibility Score JS and the refresh-score handler with the plugin nonce convention.
-
-= 1.4.1 =
-* **Hotfix**: Fixed PHP fatal error on the AI Visibility Score card. The template called a helper function before its conditional declaration, causing a critical-error notice on first render. The helper now uses the existing static class method.
-
-= 1.4.0 =
-* **NEW**: AI Visibility Score — Lighthouse-style 0-100 score with 5 sub-scores (Schema.org Coverage, llms.txt Health, AI Crawler Access, Content Quality, noindex Compliance)
-* **NEW**: Smart Recommendations — top 3 actionable fixes with one-click action buttons (re-generate, copy robots.txt snippet, etc.)
-* **NEW**: Multi-SEO-plugin noindex detection — recognises Yoast, RankMath, AIOSEO and excludes flagged pages from llms.txt
-* **NEW**: WooCommerce Schema.org sampling — checks up to 10 products for valid Product schema with price
-* **NEW**: Pro mode calls llmstxtgenerator.de API for full Content Quality crawl (10 sample pages: titles, meta, H1, alt-tags, OG-tags)
-* Improved: Score is cached for 6 hours; manual refresh button bypasses cache
-* Improved: Free mode delivers a real local score (no paywall) — re-distributes Pro-only weight across other sub-scores
-
-= 1.3.0 =
-* Added: Three Pro tiers (Solo €4.90, Business €9.90, Agency €19.90 per month) — plugin auto-detects which tier your licence belongs to
-* Added: Tier-aware admin sidebar — shows active tier name (Pro Solo / Pro Business / Agency) and URL limit per generation after key verification
-* Added: New options stored after Pro key verification (`pro_plan`, `pro_tier`, `pro_max_urls`, `pro_email_mask`, `pro_verified_at`) so the dashboard can render tier-specific UI without re-querying the API
-* Added: Tier overview card in upsell sidebar — visualises Solo/Business/Agency at a glance with prices and URL limits
-* Changed: Upgrade-CTA price updated from "from €7.90/mo" to "from €4.90/mo" (Solo entry tier)
-* Changed: Pro mode label clarifies that Solo, Business or Agency keys are all accepted
-* Improved: Existing customers with previous Pro/Agency keys (€7.90 / €29) continue to work unchanged — backward compatibility preserved at the licensing API
-* Internal: New localized strings (`tierSolo`, `tierBusiness`, `tierAgency`, `urlLimit`, `saving`) added to `wp_localize_script` for translators
-
-= 1.2.7 =
-* Added: noindex detection — pages/posts marked noindex in Yoast SEO, Rank Math, SEOPress, or All in One SEO are automatically excluded from llms.txt
-* Added: URL exclusion list — manually exclude specific URLs or path patterns (supports wildcards, e.g. /shop/*)
-* Added: robots.txt Disallow respect — optionally exclude all paths blocked by robots.txt Disallow rules for User-agent: *
-* Fixed: Pro licence key is now automatically saved and settings reloaded after successful key verification — no separate "Save Settings" click required
-* Fixed: Plugin URLs corrected to non-www canonical (llmstxtgenerator.de/agb/ and llmstxtgenerator.de/datenschutz/)
-
-= 1.2.5 =
-* Fixed: German umlauts and all non-ASCII characters now display correctly — Apache serves text/plain as ISO-8859-1 by default; plugin now inserts a FilesMatch rule into .htaccess on activation and on every generate to declare UTF-8 charset for llms.txt and llms-full.txt
-* Fixed: .htaccess rule is removed cleanly on plugin deactivation and uninstall
-
-= 1.2.4 =
-* Fixed: Plugin now always writes physical llms.txt and llms-full.txt to the WordPress site root so AI crawlers and external checkers (e.g. llmstxtgenerator.de) can access them directly — independent of rewrite rules or caching plugins
-* Fixed: Uninstall now also removes root copies of llms.txt and llms-full.txt
-
-= 1.2.3 =
-* Fixed: Middle dot (·) used by SEO plugins as tagline separator no longer appears in output
-* Fixed: Robust fallback in title cleaning: uses both regex and explicit str_replace to handle all separator variants (–, —, |, -)
-* Fixed: Page and post titles stripped of SEO-plugin-appended site-name suffix
-* Fixed: HTML entities in WooCommerce prices and descriptions decoded correctly
-* Fixed: /llms-full.txt now cached in free mode
-* Fixed: Free mode reports error when uploads directory not writable
-* Fixed: Pro mode API URL corrected (www → non-www) to prevent POST redirect stripping auth headers
-* Fixed: Key verification correctly rejects invalid keys
-
-= 1.2.0 =
-* Added: External services documentation in readme (llmstxtgenerator.de API)
-* Removed: "Write physical file to site root" option — llms.txt is served dynamically via rewrite rules; no ABSPATH writes required
-
-= 1.1.0 =
-* Fixed: Pro mode "Generate Now" now uses correct API endpoint and response format
-* Added: Full German (de_DE) translation for all UI strings, including JavaScript labels
-* Added: `uninstall.php` for clean removal of all plugin data
-* Changed: File I/O now uses WP_Filesystem API instead of direct PHP functions
-* Changed: Replaced deprecated `get_page_by_title()` with `get_posts()` equivalent
-* Changed: Minimum PHP version raised to 8.0 to reflect actual code requirements
-* Improved: All JavaScript labels are now served via `wp_localize_script` — fully translatable
-* Improved: Plugin header updated with all recommended fields
-
-= 1.0.0 =
-* Initial release
-* Free standalone mode for WordPress + WooCommerce
-* Pro API mode with product drill-down
-* Auto-regeneration on content changes
-* Custom Markdown sections support
-* REST API webhook endpoint for external triggers
+= Older versions =
+* The full history (1.0.0 – 1.7.3) is in changelog-full.txt inside the plugin folder and at https://llmstxtgenerator.de/changelog/
 
 == Upgrade Notice ==
+
+= 1.9.2 =
+Maintenance release: uninstall removes all stored options, links follow the admin language, the status line shows the line count of llms.txt, smaller text and layout corrections. No change to generation or the data the plugin sends.
+
+= 1.9.1 =
+Corrected texts: the Pro card and the readme state what a Pro run reads in the plugin (up to 200 pages plus up to 500 products, the same in every plan). No change to generation or the data the plugin sends.
+
+= 1.9.0 =
+New AI mention check card, crawler check rewritten (more agents, robots.txt read group by group – your crawler score can change), notice when a trial has ended, corrected texts. No change to generation or the data the plugin sends.
+
+= 1.8.9 =
+Button labels wrap inside the button, updated description and complete list of the services behind the FAQ finder. No change to generation or the data the plugin sends. Safe upgrade.
+
+= 1.8.8 =
+Licence key no longer in URLs, prices with VAT note, privacy policy suggestion and a complete list of external services. No change to generation or the data sent. Safe upgrade.
+
+= 1.8.7 =
+New buttons only (full GEO audit for Pro keys, free industry FAQ finder) and a shorter changelog. No change to generation or the data sent. Safe upgrade.
+
+= 1.8.6 =
+New name and description, free 30-day trial card, trial keys recognised with end date, five hard-coded English messages now translated. No change to generation or the data sent. Safe upgrade.
+
+= 1.8.5 =
+Corrected Pro feature list and a complete description of the data sent in Pro mode. No functional changes. Safe upgrade.
+
+= 1.8.4 =
+Cleaner product descriptions in llms.txt: no more glued list items, and SEO descriptions containing "%" are used. Safe upgrade.
+
+= 1.8.3 =
+Complete German texts on sites using "Deutsch (Sie)" and Austrian German. Safe upgrade.
+
+= 1.8.2 =
+Automatic updates are bundled (one run after a burst of changes, at most every 2 hours in Pro mode) plus a nightly run – no more used-up daily quota from orders. Recommended for all shops.
+
+= 1.8.1 =
+Fixes missing pages on slow shops in Pro mode (products no longer need to be crawled), corrects the partial-result notice and restores complete German texts. Recommended for everyone on 1.8.0.
+
+= 1.8.0 =
+Products ranked by net revenue instead of units sold, with in-stock, minimum price and category filters. Recommended for all WooCommerce shops.
+
+= 1.7.4 =
+Fixes broken icons on the plugin screens when images from s.w.org are blocked. Safe upgrade.
+
+= 1.7.3 =
+Domain check before writing, automatic regeneration after a domain move, `llmstxt_content` filter now also in Pro mode. Recommended for everyone.
+
+= 1.7.2 =
+Adds a single, dismissible review request on the plugin pages (7 days after first generation). No functional changes – safe upgrade.
+
+= 1.6.4 =
+WordPress 7.1 compatibility verified; "Tested up to" bumped to 7.1. No functional changes — safe upgrade.
+
+= 1.6.3 =
+New: a polite, one-time, fully dismissible review request on the plugin's own admin pages (admins only, after 14 days of use). No functional changes. Safe upgrade.
 
 = 1.6.2 =
 i18n fix: the main plugin page is now fully German on German installs (27 previously-English strings translated). No functional changes — safe upgrade.

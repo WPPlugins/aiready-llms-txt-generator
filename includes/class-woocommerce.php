@@ -9,12 +9,10 @@ class LLMSTXT_WooCommerce {
     public static function build_section( int $max = 50 ): string {
         if ( ! class_exists( 'WooCommerce' ) ) return '';
 
-        $products = wc_get_products( [
-            'status'   => 'publish',
-            'limit'    => $max,
-            'orderby'  => 'popularity',
-            'order'    => 'DESC',
-        ] );
+        // v1.8.0: ranked by net revenue with stock / price / category filters (was: units sold).
+        $selection = LLMSTXT_Product_Selector::select( get_option( 'llmstxt_settings', [] ), $max );
+        LLMSTXT_Product_Selector::remember( $selection, 'free' );
+        $products  = array_filter( array_map( 'wc_get_product', $selection['ids'] ) );
 
         if ( empty( $products ) ) return '';
 
@@ -49,7 +47,7 @@ class LLMSTXT_WooCommerce {
         // Short description or excerpt
         $desc = $product->get_short_description();
         if ( ! $desc ) $desc = wp_trim_words( $product->get_description(), 15 );
-        $desc = html_entity_decode( wp_strip_all_tags( $desc ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+        $desc = LLMSTXT_Product_Selector::plain( $desc ); // v1.8.4: no glued list items
         if ( $desc ) $parts[] = $desc;
 
         // SKU

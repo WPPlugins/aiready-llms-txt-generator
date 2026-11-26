@@ -192,6 +192,23 @@
 	text-align: right;
 }
 
+/* v1.9.2: crawler table – agent names and status stay on one line (German labels are longer) */
+.lvc-crawler-table .lvc-col-name,
+.lvc-crawler-table .lvc-col-check {
+	white-space: nowrap;
+}
+
+.lvc-crawler-table .lvc-col-check {
+	width: 1%;
+}
+
+@media (max-width: 480px) {
+	.lvc-crawler-table .lvc-col-name,
+	.lvc-crawler-table .lvc-col-check {
+		white-space: normal;
+	}
+}
+
 .lvc-row-warn .lvc-col-name a {
 	color: #1d2327;
 }
