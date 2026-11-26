@@ -150,7 +150,6 @@ class LLMSTXT_Admin {
                 'tierBusiness'   => __( 'Pro Business',        'aiready-llms-txt-generator' ),
                 'tierAgency'     => __( 'Agency',              'aiready-llms-txt-generator' ),
                 'tierTrial'      => __( '30-day trial (Pro Business)', 'aiready-llms-txt-generator' ),
-                'urlLimit'       => __( 'URL limit',           'aiready-llms-txt-generator' ),
                 'saving'         => __( 'Saving…',             'aiready-llms-txt-generator' ),
                 // v1.5.0 detail-page strings
                 'recrawling'     => __( 'Re-crawling…',        'aiready-llms-txt-generator' ),

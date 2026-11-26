@@ -450,12 +450,11 @@
             printf( wp_kses( __( '<a href="%s" target="_blank" rel="noopener">Continue afterwards with the same key →</a>', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true, 'rel' => true ] ] ), esc_url( $pro_url ) ); ?>
           </p>
         <?php endif; ?>
-        <?php if ( $max_urls ) : ?>
+        <?php if ( ! $trial_over ) : // v1.9.1: what a Pro run reads in the plugin, the same in every plan (the per-plan URL limit belongs to the web generator) ?>
           <p class="llmstxt-tier-meta">
-            <?php /* translators: %s: URL limit number, formatted with thousands separator */
-            printf( esc_html__( 'URL limit: %s per generation', 'aiready-llms-txt-generator' ),
-              '<strong>' . esc_html( number_format_i18n( $max_urls ) ) . '</strong>'
-            ); ?>
+            <?php echo esc_html( class_exists( 'WooCommerce' )
+              ? __( 'Per run: up to 200 pages plus up to 500 products – in every plan', 'aiready-llms-txt-generator' )
+              : __( 'Per run: up to 200 pages – in every plan', 'aiready-llms-txt-generator' ) ); ?>
           </p>
         <?php endif; ?>
         <?php if ( ! $trial_over ) : ?>
@@ -473,7 +472,7 @@
         <?php if ( $tier === 'solo' ) : ?>
           <p class="description" style="margin-top:12px">
             <?php /* translators: %s: link to upgrade page */
-            printf( wp_kses( __( 'Need more? <a href="%s" target="_blank">Upgrade to Pro Business</a> (€9.90/mo incl. VAT, 2,000 URLs).', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true ] ] ),
+            printf( wp_kses( __( 'Need more? <a href="%s" target="_blank">Upgrade to Pro Business</a> (€9.90/mo incl. VAT: unlimited domains, weekly AI mention monitoring).', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true ] ] ),
               esc_url( 'https://llmstxtgenerator.de/pro/' ) ); ?>
           </p>
         <?php endif; ?>
@@ -508,9 +507,9 @@
           <li><?php esc_html_e( 'Auto-update on product changes', 'aiready-llms-txt-generator' ); ?></li>
         </ul>
         <div class="llmstxt-tier-overview">
-          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Pro Solo',     'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '500 URLs',    'aiready-llms-txt-generator' ); ?> · <strong>€4.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
-          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Pro Business', 'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '2,000 URLs',  'aiready-llms-txt-generator' ); ?> · <strong>€9.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
-          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Agency',       'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '10,000 URLs', 'aiready-llms-txt-generator' ); ?> · <strong>€19.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
+          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Pro Solo',     'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( '10 domains/month', 'aiready-llms-txt-generator' ); ?> · <strong>€4.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
+          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Pro Business', 'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( 'Unlimited domains', 'aiready-llms-txt-generator' ); ?> · <strong>€9.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
+          <div class="llmstxt-tier-row"><strong><?php esc_html_e( 'Agency',       'aiready-llms-txt-generator' ); ?></strong> · <?php esc_html_e( 'REST API access', 'aiready-llms-txt-generator' ); ?> · <strong>€19.90</strong>/<?php esc_html_e( 'mo', 'aiready-llms-txt-generator' ); ?></div>
         </div>
         <p class="description" style="margin-top:6px"><?php esc_html_e( 'Yearly plans: €46.80 / €99 / €190 per year incl. VAT.', 'aiready-llms-txt-generator' ); ?></p>
         <?php // v1.8.6: free 30-day trial (Pro Business, no payment details) — same key for plugin, generator and aiready.tools

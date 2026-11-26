@@ -1,9 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.9.0\n"
+"Project-Id-Version: LLMs.txt Generator 1.9.1\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
-"PO-Revision-Date: 2026-11-23T10:00:00+01:00\n"
+"PO-Revision-Date: 2026-11-24T17:00:00+01:00\n"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -59,17 +59,8 @@ msgstr "/llms.txt ist im Site-Root erreichbar."
 msgid "10 domains/month"
 msgstr "10 Domains/Monat"
 
-msgid "10,000 URLs"
-msgstr "10.000 URLs"
-
-msgid "2,000 URLs"
-msgstr "2.000 URLs"
-
 msgid "llms.txt and llms-full.txt from a crawl of your pages"
 msgstr "llms.txt und llms-full.txt aus einem Crawl Ihrer Seiten"
-
-msgid "500 URLs"
-msgstr "500 URLs"
 
 msgid "A fresh llms.txt helps AI crawlers index your latest content."
 msgstr ""
@@ -430,10 +421,19 @@ msgstr "Wichtigste Empfehlung"
 
 msgid ""
 "Need more? <a href=\"%s\" target=\"_blank\">Upgrade to Pro Business</a> "
-"(€9.90/mo incl. VAT, 2,000 URLs)."
+"(€9.90/mo incl. VAT: unlimited domains, weekly AI mention monitoring)."
 msgstr ""
 "Mehr benötigt? <a href=\"%s\" target=\"_blank\">Upgrade auf Pro Business</a>"
-" (9,90 €/Monat inkl. MwSt., 2.000 URLs)."
+" (9,90 €/Monat inkl. MwSt.: unbegrenzte Domains, wöchentliches KI-Nennungs-Monitoring)."
+
+msgid "Per run: up to 200 pages plus up to 500 products – in every plan"
+msgstr "Je Lauf: bis zu 200 Seiten und bis zu 500 Produkte – in jedem Plan"
+
+msgid "Per run: up to 200 pages – in every plan"
+msgstr "Je Lauf: bis zu 200 Seiten – in jedem Plan"
+
+msgid "REST API access"
+msgstr "REST-API-Zugang"
 
 msgid "Needs attention"
 msgstr "Verbesserungen empfohlen"
@@ -764,12 +764,6 @@ msgstr "Top-Empfehlungen"
 
 msgid "URL Exclusions"
 msgstr "URL-Ausschlüsse"
-
-msgid "URL limit"
-msgstr "URL-Limit"
-
-msgid "URL limit: %s per generation"
-msgstr "URL-Limit: %s pro Generierung"
 
 msgid "Unknown API error."
 msgstr "Unbekannter API-Fehler."

@@ -2,9 +2,9 @@
 Contributors: aireadytools
 Tags: llms.txt, ai visibility, woocommerce, generative engine optimization, chatgpt
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.9.0
+Stable tag: 1.9.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,15 +54,17 @@ The Pro mode offloads generation to a dedicated crawling API. This enables featu
 
 = Pro tiers — pick the right size =
 
-* **Pro Solo — €4.90/month or €46.80/year incl. VAT** · up to 500 URLs per generation · 10 domains/month · ideal for small WordPress sites and single shops
-* **Pro Business — €9.90/month or €99/year incl. VAT** · up to 2,000 URLs · unlimited domains · automatic cron updates · weekly AI mention monitoring (1 domain, 10 questions, e-mail when something changes) · WebMCP package (beta) · ideal for established shops
-* **Agency — €19.90/month or €190/year incl. VAT** · up to 10,000 URLs · REST API access · monitoring for 3 domains (30 questions) · share of voice against three competitors of your choice · monthly white-label PDF report · ideal for agencies managing multiple client sites
+* **Pro Solo — €4.90/month or €46.80/year incl. VAT** · 10 domains/month · ideal for small WordPress sites and single shops
+* **Pro Business — €9.90/month or €99/year incl. VAT** · unlimited domains · automatic cron updates · weekly AI mention monitoring (1 domain, 10 questions, e-mail when something changes) · WebMCP package (beta) · ideal for established shops
+* **Agency — €19.90/month or €190/year incl. VAT** · REST API access · monitoring for 3 domains (30 questions) · share of voice against three competitors of your choice · monthly white-label PDF report · ideal for agencies managing multiple client sites
+
+**What a Pro run reads in the plugin – the same in every plan:** up to 200 pages per run (home page first, then content pages, categories and brands) plus up to 500 WooCommerce products, whose data the plugin sends from your shop. Up to 20 Pro runs per licence key and day. The URL limits of 500 / 2,000 / 10,000 per plan apply to the web generator at llmstxtgenerator.de, not to the plugin.
 
 GEO audits on aiready.tools are **unlimited in every paid plan** (fair use) and free once per domain and day without an account.
 
 **Try before you buy:** a free 30-day trial unlocks Pro Business – in the plugin, in the web generator and on aiready.tools – with no payment details. It ends automatically; the same key then continues in any plan. Start it at [llmstxtgenerator.de/en/trial/](https://llmstxtgenerator.de/en/trial/) (German: [/test/](https://llmstxtgenerator.de/test/)).
 
-The plugin auto-detects which tier your licence key belongs to and displays the active tier and URL limit in the admin sidebar after key verification.
+The plugin auto-detects which tier your licence key belongs to and displays the active tier in the admin sidebar after key verification.
 
 Get your Pro key at [llmstxtgenerator.de/pro/](https://llmstxtgenerator.de/pro/)
 
@@ -160,11 +162,11 @@ The detail page (added in 1.5.0) is a separate sub-menu under LLMs.txt. The main
 
 = Which Pro tier do I need? =
 
-It depends on your site size:
+The plugin reads the same amount in every plan (up to 200 pages plus up to 500 WooCommerce products per run). The plans differ in what comes with it:
 
-* **Pro Solo (€4.90/month)** — small WordPress sites and single shops up to 500 URLs. Includes drill-down, intent routing and 10 domains/month.
-* **Pro Business (€9.90/month)** — established shops with up to 2,000 URLs. Adds unlimited domains, automatic cron updates and weekly AI mention monitoring for one domain.
-* **Agency (€19.90/month)** — large operations or agencies managing multiple client sites. Up to 10,000 URLs, REST API access, monitoring for 3 domains, white-label PDF.
+* **Pro Solo (€4.90/month)** — small WordPress sites and single shops. Includes drill-down, intent routing and 10 domains/month.
+* **Pro Business (€9.90/month)** — established shops. Adds unlimited domains, automatic cron updates and weekly AI mention monitoring for one domain.
+* **Agency (€19.90/month)** — large operations or agencies managing multiple client sites. REST API access, monitoring for 3 domains, white-label PDF.
 
 Audits on aiready.tools are unlimited in all paid plans (fair use).
 
@@ -176,7 +178,7 @@ Yes. The free 30-day trial gives you a Pro Business key with no payment details 
 
 = How do I see which tier my key belongs to? =
 
-After clicking "Verify" with your Pro key, the admin sidebar shows your active tier (Pro Solo / Pro Business / Agency) and the URL limit per generation. The information comes directly from the licensing API.
+After clicking "Verify" with your Pro key, the admin sidebar shows your active tier (Pro Solo / Pro Business / Agency). The information comes directly from the licensing API.
 
 = What data does the plugin send? =
 
@@ -204,6 +206,10 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 6. Score history (Pro) — the last 30 days with daily snapshots and the change against the previous week
 
 == Changelog ==
+
+= 1.9.1 =
+* **Corrected texts: how much a Pro run reads.** The readme and the Pro card named URL limits of 500 / 2,000 / 10,000 per plan. Those limits belong to the web generator at llmstxtgenerator.de. In the plugin a Pro run reads the same amount in every plan: up to 200 pages plus up to 500 WooCommerce products, whose data the plugin sends from your shop. The Pro card shows this instead of a URL limit, and the plan overview names what the plans differ in.
+* No change to generation or the data the plugin sends.
 
 = 1.9.0 =
 * **AI mention check from the plugin.** A new card in the sidebar (Free and Pro) opens the free mention check for your domain: ChatGPT, Claude and Perplexity are asked for providers in your industry without your name in the question. For local businesses the question includes the region. The link carries only your domain name and is opened on click.
@@ -278,6 +284,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * The full history (1.0.0 – 1.7.3) is in changelog-full.txt inside the plugin folder and at https://llmstxtgenerator.de/changelog/
 
 == Upgrade Notice ==
+
+= 1.9.1 =
+Corrected texts: the Pro card and the readme state what a Pro run reads in the plugin (up to 200 pages plus up to 500 products, the same in every plan). No change to generation or the data the plugin sends.
 
 = 1.9.0 =
 New AI mention check card, crawler check rewritten (more agents, robots.txt read group by group – your crawler score can change), notice when a trial has ended, corrected texts. No change to generation or the data the plugin sends.

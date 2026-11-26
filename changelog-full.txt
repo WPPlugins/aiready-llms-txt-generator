@@ -1,4 +1,7 @@
 == Changelog (vollständig) ==
+= 1.9.1 =
+* **Corrected texts: how much a Pro run reads.** The readme and the Pro card named URL limits of 500 / 2,000 / 10,000 per plan. Those limits belong to the web generator at llmstxtgenerator.de. In the plugin a Pro run reads the same amount in every plan: up to 200 pages plus up to 500 WooCommerce products, whose data the plugin sends from your shop. The Pro card shows this instead of a URL limit, and the plan overview names what the plans differ in.
+* No change to generation or the data the plugin sends.
 = 1.9.0 =
 * **AI mention check from the plugin.** A new card in the sidebar (Free and Pro) opens the free mention check for your domain: ChatGPT, Claude and Perplexity are asked for providers in your industry without your name in the question. For local businesses the question includes the region. The link carries only your domain name and is opened on click.
 * **Crawler check rewritten.** robots.txt is now read group by group. Before, a `Disallow: /` for any later bot could mark the AI crawlers listed above it as blocked, and a block for all bots (`User-agent: *`) was not detected. Your crawler score can change after the update.

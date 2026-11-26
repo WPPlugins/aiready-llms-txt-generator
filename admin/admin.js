@@ -101,7 +101,7 @@
                         : tier === 'solo'   ? (s.tierSolo     || 'Pro Solo')
                         : tier === 'agency' ? (s.tierAgency   || 'Agency')
                         :                     (s.tierBusiness || 'Pro Business');
-        const urlLine = maxUrls ? ' · ' + (s.urlLimit || 'URL limit') + ': ' + maxUrls.toLocaleString() : '';
+        const urlLine = ''; // v1.9.1: no per-plan URL limit in the plugin (a Pro run reads the same amount in every plan)
 
         $status.css('color', '#166534').text(
           (s.keyValid || '✅ Pro key valid') + ' · ' + tierLabel + urlLine + ' · ' + (s.saving || 'Saving…')

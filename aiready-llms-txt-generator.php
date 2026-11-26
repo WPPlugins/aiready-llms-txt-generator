@@ -3,7 +3,7 @@
  * Plugin Name:       LLMs.txt Generator & AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       llms.txt with real product data, prices and stock – plus an AI Visibility Score (0–100), live AI mention check and GEO audit on aiready.tools. Free for every WordPress site, no account. Pro adds WooCommerce drill-down, intent routing and weekly monitoring; 30-day free trial.
- * Version: 1.9.0
+ * Version: 1.9.1
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      8.0
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.9.0' );
+define( 'LLMSTXT_VERSION', '1.9.1' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
