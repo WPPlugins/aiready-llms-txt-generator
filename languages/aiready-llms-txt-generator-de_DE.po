@@ -1,9 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: LLMs.txt Generator 1.9.1\n"
+"Project-Id-Version: LLMs.txt Generator 1.9.2\n"
 "Report-Msgid-Bugs-To: info@llmstxtgenerator.de\n"
-"PO-Revision-Date: 2026-11-24T17:00:00+01:00\n"
+"PO-Revision-Date: 2026-11-26T18:00:00+01:00\n"
 "Last-Translator: LLMs.txt Generator <info@llmstxtgenerator.de>\n"
 "Language-Team: German <info@llmstxtgenerator.de>\n"
 "Language: de_DE\n"
@@ -434,6 +434,18 @@ msgstr "Je Lauf: bis zu 200 Seiten – in jedem Plan"
 
 msgid "REST API access"
 msgstr "REST-API-Zugang"
+
+msgid "My Custom Section"
+msgstr "Mein eigener Abschnitt"
+
+msgid "Item 1"
+msgstr "Punkt 1"
+
+msgid "Item 2"
+msgstr "Punkt 2"
+
+msgid "Last selection: no matching products (%s)."
+msgstr "Letzte Auswahl: keine passenden Produkte (%s)."
 
 msgid "Needs attention"
 msgstr "Verbesserungen empfohlen"

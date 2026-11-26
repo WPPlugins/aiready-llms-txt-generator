@@ -4,7 +4,7 @@ Tags: llms.txt, ai visibility, woocommerce, generative engine optimization, chat
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.9.1
+Stable tag: 1.9.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -207,6 +207,14 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 
 == Changelog ==
 
+= 1.9.2 =
+* **Plugin header cleaned up.** "Tested up to" is now declared in the readme only, as Plugin Check requires.
+* **Uninstall removes everything.** Deleting the plugin now also removes the stored AI Visibility Score, its details and history, the time of the last re-crawl, the state of the review notice and the result of the last Pro run. Before, these seven options stayed in the database.
+* **Links follow your language.** With an English admin language, the links to the Pro plans and to the Schema.org guide now open the English pages. Before, they opened the German ones.
+* **Status line shows the lines of llms.txt.** After a Pro run it showed the line count of llms-full.txt.
+* **Smaller corrections.** The placeholder of the custom sections field can be translated; the crawler table no longer breaks agent names and status across lines; when no product matched, the product selection says so in a plain sentence.
+* Code hygiene for Plugin Check: one input is now cleaned with `absint()`, and eight database and security notices are documented in the code. No change to generation or the data the plugin sends.
+
 = 1.9.1 =
 * **Corrected texts: how much a Pro run reads.** The readme and the Pro card named URL limits of 500 / 2,000 / 10,000 per plan. Those limits belong to the web generator at llmstxtgenerator.de. In the plugin a Pro run reads the same amount in every plan: up to 200 pages plus up to 500 WooCommerce products, whose data the plugin sends from your shop. The Pro card shows this instead of a URL limit, and the plan overview names what the plans differ in.
 * No change to generation or the data the plugin sends.
@@ -284,6 +292,9 @@ Deactivating removes the rewrite rules and stops scheduled regeneration. Deletin
 * The full history (1.0.0 – 1.7.3) is in changelog-full.txt inside the plugin folder and at https://llmstxtgenerator.de/changelog/
 
 == Upgrade Notice ==
+
+= 1.9.2 =
+Maintenance release: uninstall removes all stored options, links follow the admin language, the status line shows the line count of llms.txt, smaller text and layout corrections. No change to generation or the data the plugin sends.
 
 = 1.9.1 =
 Corrected texts: the Pro card and the readme state what a Pro run reads in the plugin (up to 200 pages plus up to 500 products, the same in every plan). No change to generation or the data the plugin sends.

@@ -223,6 +223,7 @@ class LLMSTXT_Admin {
         $details = LLMSTXT_Visibility_Score::get_details();
         $history = LLMSTXT_Visibility_Score::get_history();
         $recrawl = LLMSTXT_Visibility_Score::can_recrawl();
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display parameter (the section to scroll to), run through sanitize_key().
         $focus   = sanitize_key( $_GET['focus'] ?? '' );
         $export_json_url = wp_nonce_url(
             admin_url( 'admin.php?page=aiready-llms-txt-generator-score&action=export&format=json' ),
@@ -343,7 +344,7 @@ class LLMSTXT_Admin {
         $key       = sanitize_text_field( wp_unslash( $_POST['key']        ?? '' ) );
         $plan      = sanitize_text_field( wp_unslash( $_POST['plan']       ?? '' ) );
         $tier      = sanitize_text_field( wp_unslash( $_POST['tier']       ?? '' ) );
-        $max_urls  = (int)               ( $_POST['max_urls']               ?? 0 );
+        $max_urls  = absint( wp_unslash( $_POST['max_urls'] ?? 0 ) ); // v1.9.2
         $email     = sanitize_text_field( wp_unslash( $_POST['email']      ?? '' ) );
         $expires   = sanitize_text_field( wp_unslash( $_POST['expires']    ?? '' ) );
         if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $expires ) ) $expires = '';

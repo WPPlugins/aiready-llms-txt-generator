@@ -52,7 +52,7 @@ $tier_col   = LLMSTXT_Visibility_Score::tier_color( $score );
 		?>
 	</p>
 
-	<table class="lvc-detail-table widefat striped">
+	<table class="lvc-detail-table lvc-crawler-table widefat striped">
 		<thead>
 			<tr>
 				<th><?php esc_html_e( 'Crawler', 'aiready-llms-txt-generator' ); ?></th>

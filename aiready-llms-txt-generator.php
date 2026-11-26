@@ -3,9 +3,8 @@
  * Plugin Name:       LLMs.txt Generator & AI Visibility
  * Plugin URI:        https://llmstxtgenerator.de/wordpress-plugin/
  * Description:       llms.txt with real product data, prices and stock – plus an AI Visibility Score (0–100), live AI mention check and GEO audit on aiready.tools. Free for every WordPress site, no account. Pro adds WooCommerce drill-down, intent routing and weekly monitoring; 30-day free trial.
- * Version: 1.9.1
+ * Version: 1.9.2
  * Requires at least: 6.0
- * Tested up to:      7.1
  * Requires PHP:      8.0
  * Author:            André Hülsmann
  * Author URI:        https://llmstxtgenerator.de/
@@ -19,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LLMSTXT_VERSION', '1.9.1' );
+define( 'LLMSTXT_VERSION', '1.9.2' );
 define( 'LLMSTXT_FILE',    __FILE__ );
 define( 'LLMSTXT_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'LLMSTXT_URL',     plugin_dir_url( __FILE__ ) );
@@ -432,6 +431,23 @@ function llmstxt_native_emoji( $screen ): void {
 	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 	remove_action( 'admin_print_styles', 'print_emoji_styles' );
 	remove_action( 'admin_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+}
+
+// ── Links to llmstxtgenerator.de in the language of the current user (v1.9.2) ─
+
+/**
+ * Returns the address of a page on llmstxtgenerator.de in the language of the current user.
+ * German locales get the German page, every other locale the English one.
+ *
+ * @param string $page 'pro' or 'schema-guide'.
+ */
+function llmstxt_site_url( string $page ): string {
+	$pages = array(
+		'pro'          => array( 'pro/', 'en/pro/' ),
+		'schema-guide' => array( 'wissen/schema-org-online-shops/', 'en/knowledge/schema-org-online-stores/' ),
+	);
+	$paths = $pages[ $page ] ?? array( '', 'en/' );
+	return 'https://llmstxtgenerator.de/' . $paths[ str_starts_with( get_user_locale(), 'de' ) ? 0 : 1 ];
 }
 
 // ── REST API: external regeneration trigger ───────────────────────────────────

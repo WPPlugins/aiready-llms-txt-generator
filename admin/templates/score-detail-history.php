@@ -37,7 +37,7 @@ $has_data = is_array( $history ) && count( $history ) >= 2;
 				<p>
 					<?php esc_html_e( 'Pro displays a 30-day sparkline of your visibility score so you can monitor improvements over time. Snapshots are recorded automatically — no manual action needed.', 'aiready-llms-txt-generator' ); ?>
 				</p>
-				<a href="https://llmstxtgenerator.de/pro/" target="_blank" rel="noopener" class="button button-primary">
+				<a href="<?php echo esc_url( llmstxt_site_url( 'pro' ) ); ?>" target="_blank" rel="noopener" class="button button-primary">
 					<?php esc_html_e( 'See Pro plans →', 'aiready-llms-txt-generator' ); ?>
 				</a>
 			</div>

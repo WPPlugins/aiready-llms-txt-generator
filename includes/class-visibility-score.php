@@ -101,6 +101,10 @@ class LLMSTXT_Visibility_Score {
 				if ( isset( $rec['action']['text'] ) ) {
 					$rec['action']['text'] = __( 'Read guide', 'aiready-llms-txt-generator' );
 				}
+				// v1.9.2: the guide link follows the language of the current user as well.
+				if ( str_contains( (string) ( $rec['action']['href'] ?? '' ), '/wissen/schema-org-online-shops' ) ) {
+					$rec['action']['href'] = llmstxt_site_url( 'schema-guide' );
+				}
 			} elseif ( isset( $local[ $id ] ) ) {
 				$rec = $local[ $id ];
 			}
@@ -402,6 +406,7 @@ class LLMSTXT_Visibility_Score {
 		$meta_keys = [ '_yoast_wpseo_meta-robots-noindex', 'rank_math_robots', '_aioseo_noindex' ];
 		$count = 0;
 		foreach ( $meta_keys as $mk ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- fixed meta keys, no user input; the count is part of the score, which is cached as a whole.
 			$c = (int) $wpdb->get_var( $wpdb->prepare(
 				"SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta}
 				 WHERE meta_key = %s AND meta_value != '' AND meta_value != '0'",
@@ -417,6 +422,7 @@ class LLMSTXT_Visibility_Score {
 	 */
 	private static function count_wp_noindex_in_llms( string $llms ): int {
 		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- fixed meta keys, no user input; the count is part of the score, which is cached as a whole.
 		$ids = $wpdb->get_col( "
 			SELECT DISTINCT pm.post_id FROM {$wpdb->postmeta} pm
 			WHERE pm.meta_key IN ( '_yoast_wpseo_meta-robots-noindex', 'rank_math_robots', '_aioseo_noindex' )
@@ -459,7 +465,7 @@ class LLMSTXT_Visibility_Score {
 				'severity'    => 'high',
 				'action'      => [
 					'type' => 'link',
-					'href' => 'https://llmstxtgenerator.de/wissen/schema-org-online-shops/',
+					'href' => llmstxt_site_url( 'schema-guide' ),
 					'text' => __( 'Read guide', 'aiready-llms-txt-generator' ),
 				],
 			];
@@ -549,7 +555,7 @@ class LLMSTXT_Visibility_Score {
 				'severity'    => 'low',
 				'action'      => [
 					'type' => 'link',
-					'href' => 'https://llmstxtgenerator.de/pro/',
+					'href' => llmstxt_site_url( 'pro' ),
 					'text' => __( 'See Pro plans', 'aiready-llms-txt-generator' ),
 				],
 			];

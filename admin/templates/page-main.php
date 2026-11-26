@@ -26,7 +26,7 @@
     <?php if ( $mode === 'pro' ) : ?>
       <span class="llmstxt-badge llmstxt-badge--pro">⚡ <?php esc_html_e( 'Pro', 'aiready-llms-txt-generator' ); ?></span>
     <?php else : ?>
-      <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="llmstxt-badge llmstxt-badge--free"><?php esc_html_e( 'Free → Upgrade to Pro', 'aiready-llms-txt-generator' ); ?></a>
+      <a href="<?php echo esc_url( llmstxt_site_url( 'pro' ) ); ?>" target="_blank" class="llmstxt-badge llmstxt-badge--free"><?php esc_html_e( 'Free → Upgrade to Pro', 'aiready-llms-txt-generator' ); ?></a>
     <?php endif; ?>
   </div>
 
@@ -189,7 +189,7 @@
             <?php printf(
               // translators: %s: link to the Pro key purchase page
               esc_html__( 'Get your Pro key at %s', 'aiready-llms-txt-generator' ),
-              '<a href="https://llmstxtgenerator.de/pro/" target="_blank">llmstxtgenerator.de/pro/</a>'
+              '<a href="' . esc_url( llmstxt_site_url( 'pro' ) ) . '" target="_blank">' . esc_html( str_replace( 'https://', '', llmstxt_site_url( 'pro' ) ) ) . '</a>'
             ); ?>
           </p>
           <span id="llmstxt-key-status" class="llmstxt-key-status"></span>
@@ -308,13 +308,21 @@
           ?>
           <p class="description" style="margin-top:8px">
             <?php
-            printf(
-              /* translators: 1: number of products, 2: ranking source, 3: date and time */
-              esc_html__( 'Last selection: %1$d products, ranked by %2$s (%3$s).', 'aiready-llms-txt-generator' ),
-              (int) $llmstxt_last['count'],
-              esc_html( $llmstxt_src[ $llmstxt_last['source'] ] ?? $llmstxt_src['none'] ),
-              esc_html( (string) $llmstxt_last['time'] )
-            );
+            if ( (int) $llmstxt_last['count'] < 1 ) { // v1.9.2: plain sentence when nothing matched
+              printf(
+                /* translators: %s: date and time */
+                esc_html__( 'Last selection: no matching products (%s).', 'aiready-llms-txt-generator' ),
+                esc_html( (string) $llmstxt_last['time'] )
+              );
+            } else {
+              printf(
+                /* translators: 1: number of products, 2: ranking source, 3: date and time */
+                esc_html__( 'Last selection: %1$d products, ranked by %2$s (%3$s).', 'aiready-llms-txt-generator' ),
+                (int) $llmstxt_last['count'],
+                esc_html( $llmstxt_src[ $llmstxt_last['source'] ] ?? $llmstxt_src['none'] ),
+                esc_html( (string) $llmstxt_last['time'] )
+              );
+            }
             if ( $llmstxt_skip > 0 ) {
               echo ' ';
               printf(
@@ -336,7 +344,7 @@
           <label class="llmstxt-label" for="llmstxt_custom_sections"><?php esc_html_e( 'Custom sections', 'aiready-llms-txt-generator' ); ?></label>
           <textarea id="llmstxt_custom_sections" name="llmstxt_settings[custom_sections]"
                     rows="5" class="large-text"
-                    placeholder="## My Custom Section&#10;- Item 1&#10;- Item 2"><?php echo esc_textarea( $opts['custom_sections'] ?? '' ); ?></textarea>
+                    placeholder="<?php echo esc_attr( '## ' . __( 'My Custom Section', 'aiready-llms-txt-generator' ) . "\n- " . __( 'Item 1', 'aiready-llms-txt-generator' ) . "\n- " . __( 'Item 2', 'aiready-llms-txt-generator' ) ); ?>"><?php echo esc_textarea( $opts['custom_sections'] ?? '' ); ?></textarea>
           <p class="description"><?php esc_html_e( 'Add extra Markdown sections that will be appended to your llms.txt.', 'aiready-llms-txt-generator' ); ?></p>
         </div>
 
@@ -427,7 +435,7 @@
         // v1.9.0: trial over — say so and show the way to continue with the same key
         $trial_over = ( $is_trial && $expires_ts && ( $expires_ts + DAY_IN_SECONDS ) < time() );
         if ( $trial_over ) $tier_name = __( '30-day trial ended', 'aiready-llms-txt-generator' );
-        $pro_url    = 'https://llmstxtgenerator.de/' . ( str_starts_with( get_user_locale(), 'de' ) ? 'pro/' : 'en/pro/' );
+        $pro_url    = llmstxt_site_url( 'pro' );
       ?>
       <div class="llmstxt-card llmstxt-card--pro">
         <h3>⚡ <?php echo esc_html( $tier_name ); ?></h3>
@@ -473,7 +481,7 @@
           <p class="description" style="margin-top:12px">
             <?php /* translators: %s: link to upgrade page */
             printf( wp_kses( __( 'Need more? <a href="%s" target="_blank">Upgrade to Pro Business</a> (€9.90/mo incl. VAT: unlimited domains, weekly AI mention monitoring).', 'aiready-llms-txt-generator' ), [ 'a' => [ 'href' => true, 'target' => true ] ] ),
-              esc_url( 'https://llmstxtgenerator.de/pro/' ) ); ?>
+              esc_url( llmstxt_site_url( 'pro' ) ) ); ?>
           </p>
         <?php endif; ?>
         <?php // v1.8.7: full GEO audit on aiready.tools with the stored key — POST handoff (key in the request body, never in a URL)
@@ -520,7 +528,7 @@
         <p class="description" style="margin-top:8px">
           <?php esc_html_e( 'Pro Business for 30 days, no payment details, ends automatically. The key also works in the web generator and on aiready.tools.', 'aiready-llms-txt-generator' ); ?>
         </p>
-        <a href="https://llmstxtgenerator.de/pro/" target="_blank" class="button llmstxt-upsell-btn" style="margin-top:6px">
+        <a href="<?php echo esc_url( llmstxt_site_url( 'pro' ) ); ?>" target="_blank" class="button llmstxt-upsell-btn" style="margin-top:6px">
           <?php esc_html_e( 'Get Pro – from €4.90/mo incl. VAT →', 'aiready-llms-txt-generator' ); ?>
         </a>
         <p class="description" style="margin-top:10px">

@@ -231,7 +231,7 @@ class LLMSTXT_Product_Selector {
 		$out    = array();
 		$wanted = array_flip( $ids );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names from $wpdb->prefix; values prepared.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table names from $wpdb->prefix; values prepared.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT l.product_id AS id, SUM(l.product_net_revenue) AS rev
@@ -267,7 +267,7 @@ class LLMSTXT_Product_Selector {
 		$out = array();
 		foreach ( array_chunk( $ids, 1000 ) as $chunk ) {
 			$in = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders built above.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- one %d placeholder per id is built above and filled by prepare().
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT p.ID AS id,
@@ -299,7 +299,7 @@ class LLMSTXT_Product_Selector {
 		$out = array();
 		foreach ( array_chunk( $ids, 1000 ) as $chunk ) {
 			$in = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders built above.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- one %d placeholder per id is built above and filled by prepare().
 			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT ID AS id, post_date AS d FROM {$wpdb->posts} WHERE ID IN ({$in})", $chunk ) );
 			foreach ( (array) $rows as $r ) {
 				$out[ (int) $r->id ] = (string) $r->d . sprintf( '%012d', (int) $r->id );
